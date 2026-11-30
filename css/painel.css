@@ -368,39 +368,53 @@ body.technical-help-open{overflow:hidden}
 #community-list .community-record>.technical-help-trigger{grid-column:1/-1;justify-self:start;margin:0 0 2px}
 
 
-/* 2026-11-29 — Ícones de ajuda discretos e alinhados ao dado explicado. */
+/* 2026-11-29 — Ícones de ajuda 30% menores, com mais respiro e área de toque preservada. */
 .technical-help-trigger{
+  position:relative;
   display:inline-grid;
   place-items:center;
-  flex:0 0 15px;
-  width:15px;
-  height:15px;
-  margin:0 0 0 4px;
+  flex:0 0 19px;
+  width:19px;
+  height:19px;
+  margin:0 0 0 5px;
   padding:0;
-  border:1px solid rgba(120,63,50,.58);
+  border:0;
   border-radius:50%;
   background:transparent;
   color:#783F32;
-  font:600 9px/1 'DM Sans',sans-serif;
+  font:600 7px/1 'DM Sans',sans-serif;
   vertical-align:middle;
   opacity:.78;
 }
+.technical-help-trigger::before{
+  content:"";
+  position:absolute;
+  width:11px;
+  height:11px;
+  border:1px solid rgba(120,63,50,.58);
+  border-radius:50%;
+  pointer-events:none;
+}
 .technical-help-trigger:hover,.technical-help-trigger:focus-visible{
   opacity:1;
-  background:#783F32;
-  color:#FBF8F1;
+  background:transparent;
+  color:#783F32;
   outline:2px solid rgba(120,63,50,.16);
-  outline-offset:2px;
+  outline-offset:0;
+}
+.technical-help-trigger:hover::before,.technical-help-trigger:focus-visible::before{
+  border-color:#783F32;
+  background:rgba(120,63,50,.08);
 }
 .community-record-resident-cell{
   display:flex;
   align-items:center;
   justify-content:center;
-  gap:2px;
+  gap:3px;
   min-width:0;
 }
 .community-record-resident-cell .technical-help-trigger,
-.community-record-locality-cell .technical-help-trigger{margin:0}
+.community-record-locality-cell .technical-help-trigger{margin:0 0 0 3px}
 .community-record-fcp-line{
   grid-column:1/-1;
   display:flex;
@@ -415,7 +429,7 @@ body.technical-help-open{overflow:hidden}
   margin-top:4px;
 }
 .community-record-fcp-line .technical-help-trigger{
-  flex:0 0 15px;
-  margin:4px 0 0 5px;
+  flex:0 0 19px;
+  margin:4px 0 0 7px;
 }
 #community-list .community-record>.technical-help-trigger{display:none}
