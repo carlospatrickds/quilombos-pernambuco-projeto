@@ -1,5 +1,18 @@
 ## 2026-11-29
 
+### 21:30 — Sistema de explicações técnicas contextuais
+- Implementados ícones de ajuda nas fichas municipais para correspondência exata por processo, vínculo misto, associação nominal manual, vínculo não identificado, população individual sem dado disponível (SDI) e quantidade de localidades.
+- Criado modal contextual com explicação resumida e link para a definição correspondente no guia “Como ler o Atlas”.
+- Acrescentados identificadores de âncora às definições do guia e efeito temporário de destaque no conceito de destino; a animação respeita a preferência por movimento reduzido.
+- O modal pode ser fechado pelo controle próprio ou pela tecla Escape; a ficha municipal permanece no contexto.
+- Atualizadas as versões de cache dos módulos e estilos.
+- Nenhuma geometria, coordenada, projeção, camada, enquadramento ou interação cartográfica foi alterada.
+
+**Arquivos alterados:** `js/panel.js`, `css/painel.css`, `js/app.js`, `index.html`, `como-ler-o-atlas.html`, `css/guia.css`, `CHANGELOG.md`.
+**Validação:** conteúdo dos arquivos atualizado no repositório; validar funcionamento visual após publicação em dispositivos móveis e desktop.
+
+## 2026-11-29
+
 ### 21:00 — Esclarecimento dos tipos de vínculo IBGE × FCP no guia de leitura
 - Acrescentada explicação de que a quantidade de localidades do Censo 2022 não determina a classificação do vínculo com a FCP.
 - Definido vínculo misto como situação em que um identificador-base reúne registros cartográficos com e sem vínculo identificado por processo.
