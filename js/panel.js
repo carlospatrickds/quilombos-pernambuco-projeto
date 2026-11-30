@@ -266,10 +266,22 @@ export function openMunicipality(feature) {
   const outsideValue = $('#population-quilombola-outside');
   insideValue.textContent = formatNumber(data.populationQuilombolaInside);
   outsideValue.textContent = formatNumber(data.populationQuilombolaOutside);
-  insideValue.parentElement.querySelector('[data-technical-help="populationInside"]')?.remove();
-  outsideValue.parentElement.querySelector('[data-technical-help="populationOutside"]')?.remove();
-  insideValue.after(createTechnicalHelpButton('populationInside'));
-  outsideValue.after(createTechnicalHelpButton('populationOutside'));
+  [insideValue, outsideValue].forEach(valueNode => {
+    const card = valueNode.closest('.data-card');
+    const label = card.querySelector(':scope > span');
+    let labelRow = card.querySelector(':scope > .data-card-label-row');
+    if (!labelRow) {
+      labelRow = document.createElement('div');
+      labelRow.className = 'data-card-label-row';
+      label.before(labelRow);
+      labelRow.append(label);
+    }
+    labelRow.querySelector('.technical-help-trigger')?.remove();
+    const key = valueNode === insideValue ? 'populationInside' : 'populationOutside';
+    const help = createTechnicalHelpButton(key);
+    help.textContent = '!';
+    labelRow.append(help);
+  });
 
   const share = (Number.isFinite(data.populationTotal) && data.populationTotal > 0 &&
     Number.isFinite(data.populationQuilombola))
