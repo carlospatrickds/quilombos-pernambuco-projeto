@@ -5,7 +5,7 @@
 - Criado modal contextual com explicação resumida e link para a definição correspondente no guia “Como ler o Atlas”.
 - Acrescentados identificadores de âncora às definições do guia e efeito temporário de destaque no conceito de destino; a animação respeita a preferência por movimento reduzido.
 - O modal pode ser fechado pelo controle próprio ou pela tecla Escape; a ficha municipal permanece no contexto.
-- Atualizadas as versões de cache dos módulos e estilos.
+- Atualizadas as versões de cache dos módulos e estilos (painel v127).
 - Nenhuma geometria, coordenada, projeção, camada, enquadramento ou interação cartográfica foi alterada.
 
 **Arquivos alterados:** `js/panel.js`, `css/painel.css`, `js/app.js`, `index.html`, `como-ler-o-atlas.html`, `css/guia.css`, `CHANGELOG.md`.
