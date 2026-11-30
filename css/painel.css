@@ -382,15 +382,15 @@ body.technical-help-open{overflow:hidden}
   border-radius:50%;
   background:transparent;
   color:#783F32;
-  font:600 7px/1 'DM Sans',sans-serif;
+  font:600 5px/1 'DM Sans',sans-serif;
   vertical-align:middle;
   opacity:.78;
 }
 .technical-help-trigger::before{
   content:"";
   position:absolute;
-  width:11px;
-  height:11px;
+  width:8px;
+  height:8px;
   border:1px solid rgba(120,63,50,.58);
   border-radius:50%;
   pointer-events:none;
@@ -414,7 +414,7 @@ body.technical-help-open{overflow:hidden}
   min-width:0;
 }
 .community-record-resident-cell .technical-help-trigger,
-.community-record-locality-cell .technical-help-trigger{margin:0 0 0 3px}
+.community-record-locality-cell .technical-help-trigger{margin:0 0 0 6px}
 .community-record-fcp-line{
   grid-column:1/-1;
   display:flex;
@@ -430,6 +430,6 @@ body.technical-help-open{overflow:hidden}
 }
 .community-record-fcp-line .technical-help-trigger{
   flex:0 0 19px;
-  margin:4px 0 0 7px;
+  margin:4px 0 0 9px;
 }
 #community-list .community-record>.technical-help-trigger{display:none}
