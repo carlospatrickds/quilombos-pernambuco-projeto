@@ -1,6 +1,6 @@
 ## 2026-11-29
 
-### 23:20 — Navegação persistente, botão inicial transparente e identificação no rodapé
+### 23:03 — Navegação persistente, botão inicial transparente e identificação no rodapé
 - Tornado o cabeçalho superior persistente durante a rolagem nas páginas do Atlas, do guia e das bibliotecas.
 - Incluído o ícone de casa nas páginas internas, substituindo a navegação textual de retorno na página de reconhecimentos; o ícone retorna ao Atlas principal.
 - Removido o fundo/caixa visual do agrupamento do ícone de início, mantendo apenas o desenho vazado na cor terracota e a área de toque acessível.
