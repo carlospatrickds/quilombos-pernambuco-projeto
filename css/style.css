@@ -1120,8 +1120,9 @@ body::after{
 /* Cabeçalho persistente e navegação discreta entre páginas. */
 .topbar{position:sticky;top:0;z-index:1000;background:rgba(243,235,221,.97);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 .topbar-quick-actions{flex:0 0 auto}
-.topbar-quick-button{background:transparent!important;border-color:transparent!important;box-shadow:none!important}
-.topbar-quick-button:hover,.topbar-quick-button:focus-visible{background:rgba(233,221,203,.55)!important}
+.topbar-quick-button{width:42px;height:42px;border:1px solid rgba(120,63,50,.28)!important;background:transparent!important;border-radius:0;box-shadow:none!important}
+.topbar-quick-button:hover,.topbar-quick-button:focus-visible{background:transparent!important;border-color:rgba(120,63,50,.62)!important;color:#3D2500}
+@media(max-width:720px){.topbar-quick-button{width:38px;height:38px}.topbar-quick-button svg{width:16px;height:16px}}
 .site-footer{align-items:center;letter-spacing:.45px}
 .footer-credit{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:7px 13px;text-align:right}
 .footer-status,.footer-author{white-space:nowrap}
