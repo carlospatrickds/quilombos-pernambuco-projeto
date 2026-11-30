@@ -344,3 +344,20 @@
 .community-record-fcp.is-mixed{border-left-color:#8A7657}
 .community-record-fcp-process,.community-record-fcp-note{display:block;color:#705F4B;font-size:10px;line-height:1.5}
 .community-record-fcp-note{font-style:italic}
+
+
+/* Sistema de explicações técnicas contextuais nas fichas municipais. */
+.technical-help-trigger{display:inline-flex;align-items:center;justify-content:center;width:19px;height:19px;margin:2px 0 2px 5px;padding:0;border:1px solid #A66A42;border-radius:50%;background:#FBF8F1;color:#783F32;font:700 11px/1 'DM Sans',sans-serif;cursor:pointer;vertical-align:middle}
+.technical-help-trigger:hover,.technical-help-trigger:focus-visible{background:#783F32;color:#FBF8F1;outline:2px solid rgba(120,63,50,.2);outline-offset:2px}
+.technical-help-modal[hidden]{display:none}
+.technical-help-modal{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:20px}
+.technical-help-backdrop{position:absolute;inset:0;background:rgba(27,20,14,.62);backdrop-filter:blur(2px)}
+.technical-help-dialog{position:relative;width:min(100%,440px);max-height:min(82vh,620px);overflow:auto;padding:26px 23px 22px;background:#F7F2E8;border:1px solid rgba(120,63,50,.28);border-top:4px solid #783F32;box-shadow:0 20px 65px rgba(0,0,0,.28);color:#3D2500}
+.technical-help-close{position:absolute;top:9px;right:12px;width:34px;height:34px;border:0;background:transparent;color:#783F32;font:28px/1 Georgia,serif;cursor:pointer}
+.technical-help-kicker{display:block;margin:0 35px 10px 0;color:#8A5A43;font-size:9px;font-weight:700;letter-spacing:1.4px}
+.technical-help-dialog h3{margin:0 28px 12px 0;color:#3D2500;font:clamp(23px,5vw,30px)/1.15 Fraunces,Georgia,serif}
+.technical-help-description{margin:0 0 20px;color:#51483D;font-size:13px;line-height:1.75}
+.technical-help-guide-link{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 13px;border:1px solid rgba(120,63,50,.25);background:#EFE5D6;color:#783F32;font-size:11px;font-weight:700;line-height:1.5;text-decoration:none}
+.technical-help-guide-link:hover,.technical-help-guide-link:focus-visible{background:#E4D2BC;text-decoration:underline}
+body.technical-help-open{overflow:hidden}
+@media(max-width:420px){.technical-help-modal{padding:13px}.technical-help-dialog{padding:24px 18px 18px}.technical-help-description{font-size:12px}}
