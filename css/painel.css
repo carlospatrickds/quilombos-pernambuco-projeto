@@ -366,3 +366,56 @@ body.technical-help-open{overflow:hidden}
 .community-record-locality-cell .community-record-localities{display:inline-block}
 .community-record-locality-cell .technical-help-trigger{flex:0 0 18px;width:18px;height:18px;margin:0}
 #community-list .community-record>.technical-help-trigger{grid-column:1/-1;justify-self:start;margin:0 0 2px}
+
+
+/* 2026-11-29 — Ícones de ajuda discretos e alinhados ao dado explicado. */
+.technical-help-trigger{
+  display:inline-grid;
+  place-items:center;
+  flex:0 0 15px;
+  width:15px;
+  height:15px;
+  margin:0 0 0 4px;
+  padding:0;
+  border:1px solid rgba(120,63,50,.58);
+  border-radius:50%;
+  background:transparent;
+  color:#783F32;
+  font:600 9px/1 'DM Sans',sans-serif;
+  vertical-align:middle;
+  opacity:.78;
+}
+.technical-help-trigger:hover,.technical-help-trigger:focus-visible{
+  opacity:1;
+  background:#783F32;
+  color:#FBF8F1;
+  outline:2px solid rgba(120,63,50,.16);
+  outline-offset:2px;
+}
+.community-record-resident-cell{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  min-width:0;
+}
+.community-record-resident-cell .technical-help-trigger,
+.community-record-locality-cell .technical-help-trigger{margin:0}
+.community-record-fcp-line{
+  grid-column:1/-1;
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:0;
+  min-width:0;
+}
+.community-record-fcp-line .community-record-fcp{
+  flex:0 1 auto;
+  min-width:0;
+  margin-top:4px;
+}
+.community-record-fcp-line .technical-help-trigger{
+  flex:0 0 15px;
+  margin:4px 0 0 5px;
+}
+#community-list .community-record>.technical-help-trigger{display:none}
