@@ -136,13 +136,13 @@ function createTechnicalHelpButton(key) {
   return button;
 }
 
-function openTechnicalHelp(key) {
+function openTechnicalHelp(key, contextOverride = null) {
   const item = TECHNICAL_HELP[key];
   if (!item) return;
+  const ctx = contextOverride || currentMunicipalityContext;
   let description = item.text;
-  if (!currentMunicipalityContext && (key === 'populationInside' || key === 'populationOutside')) description = 'Abra este indicador a partir do detalhe de um município para visualizar a explicação com os dados correspondentes.';
-  if (currentMunicipalityContext && (key === 'populationInside' || key === 'populationOutside')) {
-    const ctx = currentMunicipalityContext;
+  if (!ctx && (key === 'populationInside' || key === 'populationOutside')) description = 'Abra este indicador a partir do detalhe de um município para visualizar a explicação com os dados correspondentes.';
+  if (ctx && (key === 'populationInside' || key === 'populationOutside')) {
     const total = formatNumber(ctx.populationQuilombola);
     const inside = formatNumber(ctx.populationQuilombolaInside);
     const outside = formatNumber(ctx.populationQuilombolaOutside);
@@ -177,7 +177,7 @@ function openTechnicalHelp(key) {
       visualButton.className = 'technical-help-visual-button';
       visualButton.innerHTML = '<span>Ver representação gráfica</span><span aria-hidden="true">▧</span>';
       modal.querySelector('.technical-help-description').after(visualButton);
-      visualButton.addEventListener('click', () => openTerritoryVisual());
+      visualButton.addEventListener('click', () => openTerritoryVisual(ctx));
     }
     visualButton.hidden = false;
   } else if (visualButton) {
@@ -190,8 +190,9 @@ function openTechnicalHelp(key) {
 }
 
 
-function openTerritoryVisual() {
-  const ctx = currentMunicipalityContext || {};
+function openTerritoryVisual(contextOverride = null) {
+  const ctx = contextOverride || currentMunicipalityContext || null;
+  if (!ctx || ctx.populationQuilombola === undefined || ctx.populationQuilombolaInside === undefined || ctx.populationQuilombolaOutside === undefined) return;
   let modal = document.getElementById('territory-visual-modal');
   if (!modal) {
     modal = document.createElement('div');
@@ -208,7 +209,7 @@ function openTerritoryVisual() {
     });
   }
   modal.querySelector('.territory-visual-intro').textContent =
-    'Exemplo referente a ' + (ctx.name || 'este município') + '. As duas parcelas estão dentro do mesmo município e compõem a população quilombola municipal.';
+    'No município de ' + ctx.name + ', o Censo Demográfico 2022 registrou ' + formatNumber(ctx.populationQuilombola) + ' pessoas quilombolas. Veja como esse total se distribui dentro do próprio município.';
   const visual = modal.querySelector('.technical-help-territory-visual');
   visual.replaceChildren();
   const makeBlock = (className, label, value, note) => {
@@ -387,6 +388,7 @@ export function openMunicipality(feature) {
     const key = valueNode === insideValue ? 'populationInside' : 'populationOutside';
     const help = createTechnicalHelpButton(key);
     help.textContent = '!';
+    help.dataset.municipalityContext = JSON.stringify(currentMunicipalityContext);
     footer.append(help);
   });
 
@@ -588,7 +590,11 @@ export function closePanel() {
 export function initPanel(onClose) {
   document.addEventListener('click', event => {
     const trigger = event.target.closest('[data-technical-help]');
-    if (trigger) openTechnicalHelp(trigger.dataset.technicalHelp);
+    if (trigger) {
+      let context = null;
+      try { context = trigger.dataset.municipalityContext ? JSON.parse(trigger.dataset.municipalityContext) : null; } catch (_) {}
+      openTechnicalHelp(trigger.dataset.technicalHelp, context);
+    }
   });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape') {
@@ -599,6 +605,12 @@ export function initPanel(onClose) {
   $('#panel-close').addEventListener('click', onClose);
   backdrop.addEventListener('click', onClose);
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') onClose();
+    if (event.key === 'Escape') {
+      const help = document.getElementById('technical-help-modal');
+      const visual = document.getElementById('territory-visual-modal');
+      if (visual && !visual.hidden) return;
+      if (help && !help.hidden) return;
+      onClose();
+    }
   });
 }
