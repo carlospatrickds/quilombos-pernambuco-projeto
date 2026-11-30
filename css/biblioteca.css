@@ -35,3 +35,7 @@
 
 /* Nkyinkyim: proporção vertical integral da referência enviada. */
 .symbol-art img[src*="nkyinkyim"]{width:104px;height:150px;object-fit:contain;max-width:100%}
+
+
+/* Pronúncia de Sankofa: controle de áudio integrado à ficha do símbolo. */
+.symbol-title-row{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin:9px 0 2px}.symbol-title-row h3{margin:0}.sankofa-audio-button{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:999px;padding:7px 11px;background:transparent;color:var(--terra);font:600 11px 'DM Sans',sans-serif;cursor:pointer;transition:background .18s ease,border-color .18s ease}.sankofa-audio-button:hover,.sankofa-audio-button[aria-pressed="true"]{background:rgba(233,221,203,.7);border-color:var(--terra)}.sankofa-audio-icon{font-size:10px}.sankofa-pronunciation{margin:9px 0 4px!important;color:var(--text)!important;font-size:12px!important}.sankofa-pronunciation strong{color:var(--terra)}.sankofa-audio-status{display:block;min-height:0;color:var(--muted);font-size:11px}.sankofa-audio-status:not(:empty){margin:4px 0 8px}
