@@ -120,7 +120,7 @@ const TECHNICAL_HELP = {
   },
   populationOutside: {
     title: 'Quilombolas fora de territórios oficialmente delimitados',
-    text: 'Este número mostra quantas pessoas se declararam quilombolas no Censo 2022, mas moravam fora dos limites dos territórios oficialmente delimitados considerados pelo IBGE. Elas continuam fazendo parte da população quilombola do município. Por exemplo: se um município tem 1.204 pessoas quilombolas, sendo 856 dentro de territórios delimitados e 348 fora, as 348 também são quilombolas; apenas moram fora desses perímetros oficialmente delimitados. Estar fora do território delimitado não significa não pertencer a uma comunidade quilombola.',
+    text: 'Este número corresponde às pessoas quilombolas que residiam fora dos limites dos territórios oficialmente delimitados considerados pelo IBGE. Elas continuam fazendo parte da população quilombola do município: estão dentro do município, mas fora desses perímetros territoriais.',
     href: 'como-ler-o-atlas.html#quilombolas-fora-de-territorios-delimitados'
   }
 };
@@ -167,6 +167,48 @@ function openTechnicalHelp(key) {
   }
   modal.querySelector('#technical-help-title').textContent = item.title;
   modal.querySelector('.technical-help-description').textContent = description;
+  let visual = modal.querySelector('.technical-help-territory-visual');
+  if (key === 'populationInside' || key === 'populationOutside') {
+    if (!visual) {
+      visual = document.createElement('section');
+      visual.className = 'technical-help-territory-visual';
+      visual.setAttribute('aria-label', 'Esquema da população quilombola dentro do município');
+      modal.querySelector('.technical-help-description').after(visual);
+    }
+    const ctx = currentMunicipalityContext || {};
+    const makeBlock = (className, label, value, note) => {
+      const block = document.createElement('div');
+      block.className = 'territory-visual-block ' + className;
+      const heading = document.createElement('span');
+      heading.className = 'territory-visual-label';
+      heading.textContent = label;
+      const number = document.createElement('strong');
+      number.textContent = formatNumber(value);
+      const detail = document.createElement('small');
+      detail.textContent = note;
+      block.append(heading, number, detail);
+      return block;
+    };
+    visual.replaceChildren();
+    const outerLabel = document.createElement('div');
+    outerLabel.className = 'territory-visual-municipality-label';
+    outerLabel.textContent = 'MUNICÍPIO DE ' + String(ctx.name || 'MUNICÍPIO').toLocaleUpperCase('pt-BR');
+    const total = document.createElement('div');
+    total.className = 'territory-visual-total';
+    const totalLabel = document.createElement('span');
+    totalLabel.textContent = 'População quilombola no município';
+    const totalValue = document.createElement('strong');
+    totalValue.textContent = formatNumber(ctx.populationQuilombola);
+    total.append(totalLabel, totalValue);
+    const inside = makeBlock('territory-visual-inside', 'Dentro de territórios oficialmente delimitados', ctx.populationQuilombolaInside, 'Moram dentro desses limites');
+    const outside = makeBlock('territory-visual-outside', 'Fora de territórios oficialmente delimitados', ctx.populationQuilombolaOutside, 'Moram em outras partes do mesmo município');
+    const note = document.createElement('p');
+    note.className = 'territory-visual-note';
+    note.textContent = 'As duas parcelas fazem parte da população quilombola deste município.';
+    visual.append(outerLabel, total, inside, outside, note);
+  } else if (visual) {
+    visual.remove();
+  }
   modal.querySelector('.technical-help-guide-link').href = item.href;
   modal.hidden = false;
   document.body.classList.add('technical-help-open');
