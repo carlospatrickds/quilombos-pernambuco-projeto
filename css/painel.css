@@ -648,3 +648,19 @@ body.technical-help-open{overflow:hidden}
   .territory-visual-total strong{font-size:21px}
   .territory-visual-block{padding:9px}
 }
+
+
+/* 2026-11-30 — Modal gráfico complementar, sobreposto sem substituir a referência técnica. */
+.technical-help-visual-button{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:0 0 18px;padding:13px 14px;border:1px solid rgba(120,63,50,.28);background:#EFE5D6;color:#783F32;font:700 12px/1.4 'DM Sans',sans-serif;text-align:left;cursor:pointer}
+.technical-help-visual-button:hover,.technical-help-visual-button:focus-visible{background:#E4D2BC;outline:2px solid rgba(120,63,50,.25);outline-offset:2px}
+.technical-help-visual-button[hidden],.territory-visual-modal[hidden]{display:none!important}
+.territory-visual-modal{position:fixed;inset:0;z-index:10002;display:grid;place-items:center;padding:20px}
+.territory-visual-backdrop{position:absolute;inset:0;background:rgba(27,20,14,.72);backdrop-filter:blur(3px)}
+.territory-visual-dialog{position:relative;width:min(100%,520px);max-height:min(86vh,720px);overflow:auto;padding:27px 24px 22px;background:#F7F2E8;border:1px solid rgba(104,115,77,.45);border-top:4px solid #68734D;box-shadow:0 22px 70px rgba(0,0,0,.35);color:#3D2500}
+.territory-visual-dialog h3{margin:0 35px 10px 0;font:clamp(23px,5vw,30px)/1.15 Fraunces,Georgia,serif}
+.territory-visual-intro{margin:0 0 17px;color:#51483D;font-size:13px;line-height:1.65}
+.territory-visual-dialog .technical-help-territory-visual{margin:0}
+.territory-visual-close{position:absolute;top:9px;right:12px;width:34px;height:34px;border:0;background:transparent;color:#783F32;font:28px/1 Georgia,serif;cursor:pointer}
+.territory-visual-return{display:block;width:100%;margin-top:17px;padding:12px;border:1px solid rgba(120,63,50,.25);background:#EFE5D6;color:#783F32;font:700 12px/1.4 'DM Sans',sans-serif;cursor:pointer}
+body.territory-visual-open{overflow:hidden}
+@media(max-width:420px){.territory-visual-modal{padding:13px}.territory-visual-dialog{padding:24px 18px 18px}.territory-visual-intro{font-size:12px}}
