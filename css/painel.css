@@ -446,26 +446,35 @@ body.technical-help-open{overflow:hidden}
 }
 
 
-/* 2026-11-29 — Alinhamento dos títulos e ícones nos cartões de população. */
+/* 2026-11-29 — Alinhamento definitivo: título à esquerda e exclamação fixa à direita. */
 .data-card .data-card-label-row{
-  display:flex;
-  align-items:flex-start;
-  justify-content:space-between;
-  gap:10px;
-  width:100%;
-  min-width:0;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) 19px!important;
+  align-items:start!important;
+  justify-content:initial!important;
+  column-gap:9px!important;
+  width:100%!important;
+  min-width:0!important;
 }
 .data-card .data-card-label-row>span{
-  display:block;
-  flex:1 1 auto;
-  min-width:0;
-  min-height:0;
-  margin:0;
-  line-height:1.4;
+  display:block!important;
+  grid-column:1!important;
+  grid-row:1!important;
+  width:auto!important;
+  min-width:0!important;
+  min-height:0!important;
+  margin:0!important;
+  line-height:1.4!important;
 }
 .data-card .data-card-label-row>.technical-help-trigger{
-  flex:0 0 19px;
-  margin:1px 0 0;
-  align-self:flex-start;
+  display:inline-grid!important;
+  grid-column:2!important;
+  grid-row:1!important;
+  justify-self:end!important;
+  align-self:start!important;
+  flex:none!important;
+  width:19px!important;
+  height:19px!important;
+  margin:1px 0 0!important;
 }
-.data-card .data-card-label-row+.technical-help-trigger{display:none}
+.data-card .data-card-label-row+.technical-help-trigger{display:none!important}
