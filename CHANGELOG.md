@@ -1,5 +1,16 @@
 ## 2026-11-29
 
+### 22:10 — Ações rápidas na tela inicial do Atlas
+- Adicionado um pequeno agrupamento de ícones imediatamente à esquerda do menu sanduíche, exclusivamente na tela inicial (Atlas territorial).
+- Ícone de casa: retorna à página inicial do Atlas territorial.
+- Ícone de atualização: recarrega a página para reiniciar a interface e buscar os recursos novamente.
+- Os controles possuem rótulos acessíveis, títulos explicativos e estados de foco para teclado.
+- Nenhuma outra página ou componente cartográfico foi alterado.
+
+**Arquivos alterados:** `index.html`, `css/style.css`, `CHANGELOG.md`.
+
+## 2026-11-29
+
 ### 21:30 — Sistema de explicações técnicas contextuais
 - Implementados ícones de ajuda nas fichas municipais para correspondência exata por processo, vínculo misto, associação nominal manual, vínculo não identificado, população individual sem dado disponível (SDI) e quantidade de localidades.
 - Criado modal contextual com explicação resumida e link para a definição correspondente no guia “Como ler o Atlas”.
