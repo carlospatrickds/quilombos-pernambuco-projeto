@@ -444,3 +444,28 @@ body.technical-help-open{overflow:hidden}
   vertical-align:middle;
   margin:0 0 0 8px;
 }
+
+
+/* 2026-11-29 — Alinhamento dos títulos e ícones nos cartões de população. */
+.data-card .data-card-label-row{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:10px;
+  width:100%;
+  min-width:0;
+}
+.data-card .data-card-label-row>span{
+  display:block;
+  flex:1 1 auto;
+  min-width:0;
+  min-height:0;
+  margin:0;
+  line-height:1.4;
+}
+.data-card .data-card-label-row>.technical-help-trigger{
+  flex:0 0 19px;
+  margin:1px 0 0;
+  align-self:flex-start;
+}
+.data-card .data-card-label-row+.technical-help-trigger{display:none}
