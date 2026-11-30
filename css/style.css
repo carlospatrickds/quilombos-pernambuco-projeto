@@ -1100,3 +1100,18 @@ body::after{
     font-size:11px;
   }
 }
+
+
+/* Ações rápidas da tela inicial: retorno ao Atlas e atualização da página. */
+.topbar-quick-actions{display:flex;align-items:center;gap:5px;margin-left:auto;margin-right:10px;padding:4px;border:1px solid var(--line);background:rgba(251,248,241,.72)}
+.topbar-quick-button{display:grid;place-items:center;width:34px;height:34px;padding:0;border:1px solid transparent;background:transparent;color:var(--terra);text-decoration:none;cursor:pointer;transition:background .18s ease,color .18s ease,border-color .18s ease}
+.topbar-quick-button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.topbar-quick-button:hover,.topbar-quick-button:focus-visible{background:#E9DDCB;border-color:rgba(120,63,50,.22);color:#3D2500;outline:none}
+.topbar-quick-button:focus-visible{outline:2px solid var(--terra-light);outline-offset:2px}
+.topbar .site-menu{margin-left:0}
+@media(max-width:720px){
+ .topbar{gap:7px}
+ .topbar-quick-actions{gap:2px;margin-right:3px;padding:3px}
+ .topbar-quick-button{width:30px;height:32px}
+ .topbar-quick-button svg{width:16px;height:16px}
+}
