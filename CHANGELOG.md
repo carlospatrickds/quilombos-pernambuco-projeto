@@ -1,5 +1,17 @@
 ## 2026-11-29
 
+### 23:20 — Navegação persistente, botão inicial transparente e identificação no rodapé
+- Tornado o cabeçalho superior persistente durante a rolagem nas páginas do Atlas, do guia e das bibliotecas.
+- Incluído o ícone de casa nas páginas internas, substituindo a navegação textual de retorno na página de reconhecimentos; o ícone retorna ao Atlas principal.
+- Removido o fundo/caixa visual do agrupamento do ícone de início, mantendo apenas o desenho vazado na cor terracota e a área de toque acessível.
+- Atualizado o rodapé do Atlas para “Protótipo educacional em desenvolvimento” e “Por Patrick da Silva”.
+- Incluídos ícones discretos de WhatsApp, Instagram e e-mail com links diretos; LinkedIn aparece apenas como ícone, sem destino, pois o perfil não foi informado.
+- Preservados os dados, as geometrias, as projeções, os enquadramentos, as camadas e a lógica cartográfica.
+
+**Arquivos alterados:** `index.html`, `reconhecimentos.html`, `como-ler-o-atlas.html`, `biblioteca.html`, `biblioteca-documental.html`, `css/style.css`, `css/guia.css`, `CHANGELOG.md`.
+
+## 2026-11-29
+
 ### 22:10 — Ações rápidas na tela inicial do Atlas
 - Adicionado um pequeno agrupamento de ícones imediatamente à esquerda do menu sanduíche, exclusivamente na tela inicial (Atlas territorial).
 - Ícone de casa: retorna à página inicial do Atlas territorial.
