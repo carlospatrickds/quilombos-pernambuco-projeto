@@ -111,6 +111,16 @@ const TECHNICAL_HELP = {
     title: 'Localidades quilombolas',
     text: 'O quantitativo indica os registros de localidades quilombolas associados à denominação comunitária na base estadual do IBGE para o Censo 2022. Não corresponde à população da comunidade e não determina a classificação do vínculo com a FCP.',
     href: 'como-ler-o-atlas.html#localidades-quilombolas'
+  },
+  populationInside: {
+    title: 'Quilombolas em territórios oficialmente delimitados',
+    text: 'Este número mostra quantas pessoas quilombolas moravam dentro dos limites de territórios que tinham alguma delimitação formal reconhecida pelos órgãos competentes e considerada pelo IBGE no Censo 2022. Em outras palavras: são pessoas que se declararam quilombolas e cujo domicílio fica dentro de um desses territórios. O número não representa a quantidade de territórios e não significa, por si só, que a área já tenha sido titulada.',
+    href: 'como-ler-o-atlas.html#quilombolas-em-territorios-delimitados'
+  },
+  populationOutside: {
+    title: 'Quilombolas fora de territórios oficialmente delimitados',
+    text: 'Este número mostra quantas pessoas se declararam quilombolas no Censo 2022, mas moravam fora dos limites dos territórios oficialmente delimitados considerados pelo IBGE. Elas continuam fazendo parte da população quilombola do município. Por exemplo: se um município tem 1.204 pessoas quilombolas, sendo 856 dentro de territórios delimitados e 348 fora, as 348 também são quilombolas; apenas moram fora desses perímetros oficialmente delimitados. Estar fora do território delimitado não significa não pertencer a uma comunidade quilombola.',
+    href: 'como-ler-o-atlas.html#quilombolas-fora-de-territorios-delimitados'
   }
 };
 
@@ -252,8 +262,14 @@ export function openMunicipality(feature) {
   $('#panel-code').textContent = `Código IBGE: ${p._app_code || 'A confirmar'}`;
   $('#population-total').textContent = formatNumber(data.populationTotal);
   $('#population-quilombola').textContent = formatNumber(data.populationQuilombola);
-  $('#population-quilombola-inside').textContent = formatNumber(data.populationQuilombolaInside);
-  $('#population-quilombola-outside').textContent = formatNumber(data.populationQuilombolaOutside);
+  const insideValue = $('#population-quilombola-inside');
+  const outsideValue = $('#population-quilombola-outside');
+  insideValue.textContent = formatNumber(data.populationQuilombolaInside);
+  outsideValue.textContent = formatNumber(data.populationQuilombolaOutside);
+  insideValue.parentElement.querySelector('[data-technical-help="populationInside"]')?.remove();
+  outsideValue.parentElement.querySelector('[data-technical-help="populationOutside"]')?.remove();
+  insideValue.after(createTechnicalHelpButton('populationInside'));
+  outsideValue.after(createTechnicalHelpButton('populationOutside'));
 
   const share = (Number.isFinite(data.populationTotal) && data.populationTotal > 0 &&
     Number.isFinite(data.populationQuilombola))
