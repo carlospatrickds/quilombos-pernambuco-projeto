@@ -1,5 +1,19 @@
 ## 2026-11-29
 
+### 23:12 — Molduras vazadas nos botões de navegação e link do LinkedIn
+- Restabelecida a moldura quadrada discreta dos botões de casa e atualizar, com fundo transparente em estado normal e ao passar o cursor.
+- Padronizado o enquadramento dos botões rápidos em relação ao menu sanduíche; em telas móveis, utilizada dimensão ligeiramente menor para preservar o espaço do cabeçalho.
+- Mantidos os ícones em contorno terracota e os estados de foco acessíveis.
+- Ativado o ícone do LinkedIn no rodapé do Atlas com o perfil informado por Patrick da Silva.
+- Mantido o botão de casa nas páginas internas, direcionando ao Atlas territorial.
+- Atualizadas as referências de cache do CSS nas cinco páginas.
+- Nenhum dado, GeoJSON, geometria, coordenada, projeção, enquadramento, camada ou lógica cartográfica foi alterado.
+
+**Arquivos alterados:** `css/style.css`, `index.html`, `reconhecimentos.html`, `como-ler-o-atlas.html`, `biblioteca.html`, `biblioteca-documental.html`, `CHANGELOG.md`.
+**Validação:** alterações aplicadas ao HTML/CSS e referências de cache atualizadas; conferência visual após publicação recomendada.
+
+## 2026-11-29
+
 ### 23:03 — Navegação persistente, botão inicial transparente e identificação no rodapé
 - Tornado o cabeçalho superior persistente durante a rolagem nas páginas do Atlas, do guia e das bibliotecas.
 - Incluído o ícone de casa nas páginas internas, substituindo a navegação textual de retorno na página de reconhecimentos; o ícone retorna ao Atlas principal.
