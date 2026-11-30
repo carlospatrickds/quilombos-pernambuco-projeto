@@ -433,3 +433,14 @@ body.technical-help-open{overflow:hidden}
   margin:4px 0 0 9px;
 }
 #community-list .community-record>.technical-help-trigger{display:none}
+
+
+/* 2026-11-29 — Ajuda contextual nos indicadores de população dentro/fora dos territórios. */
+.data-card #population-quilombola-inside,
+.data-card #population-quilombola-outside{display:inline-block;vertical-align:middle;margin-right:0}
+.data-card #population-quilombola-inside+.technical-help-trigger,
+.data-card #population-quilombola-outside+.technical-help-trigger{
+  display:inline-grid;
+  vertical-align:middle;
+  margin:0 0 0 8px;
+}
