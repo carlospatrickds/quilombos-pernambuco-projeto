@@ -1,3 +1,16 @@
+## 2026-11-29
+
+### 21:00 — Esclarecimento dos tipos de vínculo IBGE × FCP no guia de leitura
+- Acrescentada explicação de que a quantidade de localidades do Censo 2022 não determina a classificação do vínculo com a FCP.
+- Definido vínculo misto como situação em que um identificador-base reúne registros cartográficos com e sem vínculo identificado por processo.
+- Incluído o exemplo de AREIAS, em Custódia, e as distinções entre correspondência exata, vínculo misto, nominal manual e vínculo não identificado.
+- Reforçada a orientação para interpretar conjuntamente situação FCP, processo e códigos CD_LQ.
+- Atualizada a versão de cache do CSS do guia.
+- Nenhuma geometria, coordenada, projeção, camada, enquadramento ou interação cartográfica foi alterada.
+
+**Arquivos alterados:** `como-ler-o-atlas.html`, `CHANGELOG.md`.
+**Validação:** conteúdo e ponto de inserção conferidos no arquivo publicado no repositório; validação visual após deploy pendente.
+
 ## 2026-11-28
 
 ### 09:23 — Integração do cruzamento IBGE × FCP às fichas municipais
