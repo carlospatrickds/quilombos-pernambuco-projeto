@@ -42,3 +42,5 @@
 
 /* Contextualização da presença de Sankofa no Brasil. */
 .sankofa-brazil-presence{margin:18px 0 16px;padding:15px 16px;border-left:3px solid var(--terra);background:rgba(233,221,203,.38)}.sankofa-brazil-presence h4{margin:0 0 9px;color:var(--brown-deep);font:600 17px Fraunces,Georgia,serif}.sankofa-brazil-presence ul{margin:0;padding-left:18px}.sankofa-brazil-presence li{margin:0 0 8px;color:var(--text);font-size:12px;line-height:1.65}.sankofa-brazil-presence li:last-child{margin-bottom:0}.sankofa-context-note{margin:10px 0 0!important;color:var(--muted)!important;font-size:10.5px!important;line-height:1.55!important;font-style:italic}
+
+.sankofa-pronunciation-source{margin:2px 0 8px!important;color:var(--muted)!important;font-size:10.5px!important;line-height:1.5!important}.sankofa-pronunciation-source a{color:var(--terra);font-weight:700;text-decoration:underline;text-underline-offset:2px}
