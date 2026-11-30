@@ -167,7 +167,7 @@ export function addMunicipalLayer(map, geojson) {
   }
 }
 
-// Atribui a cada município a cor correspondente ao total quilombola de sua mesorregião.
+// Atribui a cada município a cor correspondente ao total quilombola de sua recorte territorial.
 export function applyMesorregionColors(geojson) {
   const counts={};
   geojson.features.forEach(feature=>{
@@ -275,7 +275,7 @@ export function setPernambucoMapMode(map, mode) {
   if (map.getLayer('municipios-labels')) map.setLayoutProperty('municipios-labels','visibility',subregions?'none':'visible');
 
   const mesh = document.querySelector('#map-mesh-label');
-  if (mesh) mesh.textContent = subregions ? 'MESORREGIÕES DE PERNAMBUCO' : 'MALHA MUNICIPAL';
+  if (mesh) mesh.textContent = subregions ? 'RECORTES TERRITORIAIS DE PERNAMBUCO' : 'MALHA MUNICIPAL';
 
   const legend = document.querySelector('#mesoregion-legend');
   if (legend) legend.style.display = subregions ? 'flex' : 'none';
@@ -284,17 +284,17 @@ export function setPernambucoMapMode(map, mode) {
   document.querySelectorAll('.map-footer .legend').forEach((item,index)=>{
     item.style.display='flex';
     item.lastChild.textContent=subregions
-      ? (index===0?'Mesorregião':'Mesorregião selecionada')
+      ? (index===0?'Recorte territorial':'Recorte territorial selecionado')
       : (index===0?'Município':'Município selecionado');
   });
 
   const hint = document.querySelector('#map-selection-hint');
   if (hint) hint.textContent = subregions
-    ? 'Passe o cursor e selecione uma mesorregião'
+    ? 'Passe o cursor e selecione uma recorte territorial'
     : 'Passe o cursor e selecione um município';
 }
 
-// Camada de Pernambuco dentro do mapa do Nordeste: alterna leitura municipal e mesorregional.
+// Camada de Pernambuco dentro do mapa do Nordeste: alterna leitura municipal e de recorte territorial.
 export function addPernambucoNortheastOverlay(map, geojson) {
   if (!map.getSource('municipios-pe')) throw new Error('A malha municipal de Pernambuco ainda não foi carregada.');
   map.addLayer({
@@ -311,7 +311,7 @@ export function addPernambucoNortheastOverlay(map, geojson) {
     paint:{'line-color':'#F3EBDD','line-width':1.8,'line-opacity':1}
   });
   // Nesta escala, Pernambuco é selecionado como Unidade da Federação.
-  // A sobreposição mesorregional é somente visual; o clique exibe o total estadual.
+  // A sobreposição de recorte territorial é somente visual; o clique exibe o total estadual.
   map.setLayoutProperty('ne-pe-municipios-fill','visibility','none');
   map.setLayoutProperty('ne-pe-municipios-lines','visibility','none');
   map.setLayoutProperty('ne-pe-outline','visibility','none');
@@ -325,9 +325,9 @@ export function setNortheastPeMode(map, mode) {
   });
   if(map.getLayer('ne-pe-municipios-lines'))map.setLayoutProperty('ne-pe-municipios-lines','visibility',mode==='off'||subregions?'none':'visible');
   const hint=document.querySelector('#map-selection-hint');
-  if(hint&&mode!=='off')hint.textContent=subregions?'Selecione uma sub-região de Pernambuco para obter dados':'Selecione um município de Pernambuco para obter dados';
+  if(hint&&mode!=='off')hint.textContent=subregions?'Selecione uma recorte territorial de Pernambuco para obter dados':'Selecione um município de Pernambuco para obter dados';
   const mesh=document.querySelector('#map-mesh-label');
-  if(mesh&&mode!=='off')mesh.textContent=subregions?'MESORREGIÕES DE PERNAMBUCO':'MALHA MUNICIPAL DE PERNAMBUCO';
+  if(mesh&&mode!=='off')mesh.textContent=subregions?'RECORTES TERRITORIAIS DE PERNAMBUCO':'MALHA MUNICIPAL DE PERNAMBUCO';
   const legend=document.querySelector('#mesoregion-legend');
   if(legend)legend.style.display=mode==='off'?'none':'flex';
 }
@@ -390,7 +390,7 @@ export function addMesorregionBoundaries(map, geojson) {
   legend.id='mesoregion-legend';
   legend.className='mesoregion-legend';
   const heading=document.createElement('strong');
-  heading.textContent='População quilombola por região';
+  heading.textContent='População quilombola por recorte territorial';
   legend.append(heading);
   Object.entries(MESOREGION_QUILOMBOLA_2022).sort((a,b)=>a[1].rank-b[1].rank).forEach(([name,stats])=>{
     const item=document.createElement('div');item.className='mesoregion-legend-item';
