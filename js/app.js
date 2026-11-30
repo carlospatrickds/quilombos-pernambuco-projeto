@@ -150,7 +150,7 @@ async function start() {
           : (brazilMapMode === 'regioes' ? 'MALHA DAS GRANDES REGIÕES' : 'MALHA DAS UNIDADES DA FEDERAÇÃO');
       if (hint && region === 'nordeste') hint.textContent = 'Selecione um estado para obter dados';
       if (hint && region === 'pernambuco') hint.textContent = pernambucoMapMode === 'subregioes'
-        ? 'Selecione uma sub-região para obter dados'
+        ? 'Selecione um recorte territorial para obter dados'
         : 'Selecione um município para explorar';
 
       if (region === 'pernambuco') {
