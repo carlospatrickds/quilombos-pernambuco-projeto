@@ -121,7 +121,7 @@ function createTechnicalHelpButton(key) {
   button.dataset.technicalHelp = key;
   button.setAttribute('aria-label', 'Explicação: ' + (TECHNICAL_HELP[key]?.title || 'termo técnico'));
   button.title = 'Ver explicação';
-  button.textContent = 'i';
+  button.textContent = '?';
   return button;
 }
 
@@ -304,13 +304,15 @@ export function openMunicipality(feature) {
       const residents = document.createElement('span');
       residents.className = 'community-record-residents';
       residents.textContent = 'ND';
-      residents.title = 'População individual por comunidade não disponível na base consultada.';
+
+      const residentCell = document.createElement('div');
+      residentCell.className = 'community-record-resident-cell';
+      residentCell.append(residents, createTechnicalHelpButton('sdi'));
 
       const localityCell = document.createElement('div');
       localityCell.className = 'community-record-locality-cell';
       localityCell.append(localities, createTechnicalHelpButton('localities'));
-      li.append(identity, localityCell, residents);
-      li.append(createTechnicalHelpButton('sdi'));
+      li.append(identity, localityCell, residentCell);
       const fcp = FCP_MATCHES_BY_IBGE_COMMUNITY[id + ':' + item.id] || FCP_BY_IBGE_COMMUNITY[id + ':' + item.id];
       const certification = document.createElement('small');
       certification.className = 'community-record-fcp';
@@ -328,9 +330,11 @@ export function openMunicipality(feature) {
           certification.textContent = 'FCP: ' + (isCertified ? 'certificada' : (fcp.label || 'situação não identificada')) + (fcp.snapshot ? ' · posição ' + fcp.snapshot : '');
           if (isMixed) certification.textContent += ' · vínculo misto no identificador';
         }
-        li.append(certification);
         const helpKey = isMixed ? 'mixed' : isManual ? 'manual' : isExact ? 'exact' : 'noMatch';
-        li.append(createTechnicalHelpButton(helpKey));
+        const certificationLine = document.createElement('div');
+        certificationLine.className = 'community-record-fcp-line';
+        certificationLine.append(certification, createTechnicalHelpButton(helpKey));
+        li.append(certificationLine);
         if (fcp.fcpName) {
           const fcpName = document.createElement('small');
           fcpName.className = 'community-record-fcp-process';
@@ -361,8 +365,10 @@ export function openMunicipality(feature) {
       } else {
         certification.classList.add('is-unverified', 'is-no-match');
         certification.textContent = 'FCP: vínculo não identificado nas bases cruzadas (posição 14/04/2025). Isso não significa ausência de certificação.';
-        li.append(certification);
-        li.append(createTechnicalHelpButton('noMatch'));
+        const certificationLine = document.createElement('div');
+        certificationLine.className = 'community-record-fcp-line';
+        certificationLine.append(certification, createTechnicalHelpButton('noMatch'));
+        li.append(certificationLine);
       }
       if (item.territories?.length) {
         const territory = document.createElement('small');
