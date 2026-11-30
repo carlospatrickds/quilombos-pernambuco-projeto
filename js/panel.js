@@ -168,52 +168,81 @@ function openTechnicalHelp(key) {
   }
   modal.querySelector('#technical-help-title').textContent = item.title;
   modal.querySelector('.technical-help-description').textContent = description;
-  let visual = modal.querySelector('.technical-help-territory-visual');
-  if (key === 'populationInside' || key === 'populationOutside') {
-    if (!visual) {
-      visual = document.createElement('section');
-      visual.className = 'technical-help-territory-visual';
-      visual.setAttribute('aria-label', 'Esquema da população quilombola dentro do município');
-      modal.querySelector('.technical-help-description').after(visual);
+  const isPopulationIndicator = key === 'populationInside' || key === 'populationOutside';
+  let visualButton = modal.querySelector('.technical-help-visual-button');
+  if (isPopulationIndicator) {
+    if (!visualButton) {
+      visualButton = document.createElement('button');
+      visualButton.type = 'button';
+      visualButton.className = 'technical-help-visual-button';
+      visualButton.innerHTML = '<span>Ver representação gráfica</span><span aria-hidden="true">▧</span>';
+      modal.querySelector('.technical-help-description').after(visualButton);
+      visualButton.addEventListener('click', () => openTerritoryVisual());
     }
-    const ctx = currentMunicipalityContext || {};
-    const makeBlock = (className, label, value, note) => {
-      const block = document.createElement('div');
-      block.className = 'territory-visual-block ' + className;
-      const heading = document.createElement('span');
-      heading.className = 'territory-visual-label';
-      heading.textContent = label;
-      const number = document.createElement('strong');
-      number.textContent = formatNumber(value);
-      const detail = document.createElement('small');
-      detail.textContent = note;
-      block.append(heading, number, detail);
-      return block;
-    };
-    visual.replaceChildren();
-    const outerLabel = document.createElement('div');
-    outerLabel.className = 'territory-visual-municipality-label';
-    outerLabel.textContent = 'MUNICÍPIO DE ' + String(ctx.name || 'MUNICÍPIO').toLocaleUpperCase('pt-BR');
-    const total = document.createElement('div');
-    total.className = 'territory-visual-total';
-    const totalLabel = document.createElement('span');
-    totalLabel.textContent = 'População quilombola no município';
-    const totalValue = document.createElement('strong');
-    totalValue.textContent = formatNumber(ctx.populationQuilombola);
-    total.append(totalLabel, totalValue);
-    const inside = makeBlock('territory-visual-inside', 'Dentro de territórios oficialmente delimitados', ctx.populationQuilombolaInside, 'Moram dentro desses limites');
-    const outside = makeBlock('territory-visual-outside', 'Fora de territórios oficialmente delimitados', ctx.populationQuilombolaOutside, 'Moram em outras partes do mesmo município');
-    const note = document.createElement('p');
-    note.className = 'territory-visual-note';
-    note.textContent = 'As duas parcelas fazem parte da população quilombola deste município.';
-    visual.append(outerLabel, total, inside, outside, note);
-  } else if (visual) {
-    visual.remove();
+    visualButton.hidden = false;
+  } else if (visualButton) {
+    visualButton.hidden = true;
   }
   modal.querySelector('.technical-help-guide-link').href = item.href;
   modal.hidden = false;
   document.body.classList.add('technical-help-open');
   modal.querySelector('.technical-help-close').focus();
+}
+
+
+function openTerritoryVisual() {
+  const ctx = currentMunicipalityContext || {};
+  let modal = document.getElementById('territory-visual-modal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'territory-visual-modal';
+    modal.className = 'territory-visual-modal';
+    modal.innerHTML = '<div class="territory-visual-backdrop" data-visual-close></div><section class="territory-visual-dialog" role="dialog" aria-modal="true" aria-labelledby="territory-visual-title"><button type="button" class="territory-visual-close" data-visual-close aria-label="Fechar representação gráfica">×</button><span class="technical-help-kicker">EXEMPLO ILUSTRATIVO</span><h3 id="territory-visual-title">Como a população se distribui no município</h3><p class="territory-visual-intro"></p><div class="technical-help-territory-visual"></div><button type="button" class="territory-visual-return" data-visual-close>Voltar à explicação técnica</button></section>';
+    document.body.append(modal);
+    modal.addEventListener('click', event => {
+      if (event.target.closest('[data-visual-close]')) {
+        modal.hidden = true;
+        document.body.classList.remove('territory-visual-open');
+        document.getElementById('technical-help-modal')?.querySelector('.technical-help-visual-button')?.focus();
+      }
+    });
+  }
+  modal.querySelector('.territory-visual-intro').textContent =
+    'Exemplo referente a ' + (ctx.name || 'este município') + '. As duas parcelas estão dentro do mesmo município e compõem a população quilombola municipal.';
+  const visual = modal.querySelector('.technical-help-territory-visual');
+  visual.replaceChildren();
+  const makeBlock = (className, label, value, note) => {
+    const block = document.createElement('div');
+    block.className = 'territory-visual-block ' + className;
+    const heading = document.createElement('span');
+    heading.className = 'territory-visual-label';
+    heading.textContent = label;
+    const number = document.createElement('strong');
+    number.textContent = formatNumber(value);
+    const detail = document.createElement('small');
+    detail.textContent = note;
+    block.append(heading, number, detail);
+    return block;
+  };
+  const outerLabel = document.createElement('div');
+  outerLabel.className = 'territory-visual-municipality-label';
+  outerLabel.textContent = 'MUNICÍPIO DE ' + String(ctx.name || 'MUNICÍPIO').toLocaleUpperCase('pt-BR');
+  const total = document.createElement('div');
+  total.className = 'territory-visual-total';
+  const totalLabel = document.createElement('span');
+  totalLabel.textContent = 'População quilombola no município';
+  const totalValue = document.createElement('strong');
+  totalValue.textContent = formatNumber(ctx.populationQuilombola);
+  total.append(totalLabel, totalValue);
+  const inside = makeBlock('territory-visual-inside', 'Dentro de territórios oficialmente delimitados', ctx.populationQuilombolaInside, 'Moram dentro desses limites');
+  const outside = makeBlock('territory-visual-outside', 'Fora de territórios oficialmente delimitados', ctx.populationQuilombolaOutside, 'Moram em outras partes do mesmo município');
+  const note = document.createElement('p');
+  note.className = 'territory-visual-note';
+  note.textContent = 'As duas parcelas fazem parte da população quilombola deste município. Estar fora do território delimitado não significa estar fora do município.';
+  visual.append(outerLabel, total, inside, outside, note);
+  modal.hidden = false;
+  document.body.classList.add('territory-visual-open');
+  modal.querySelector('.territory-visual-close').focus();
 }
 
 function formatNumber(value) {
