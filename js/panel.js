@@ -8,6 +8,7 @@ import { AGRESTE_COMMUNITY_TOTAL, AGRESTE_COMMUNITY_SOURCE, getAgresteMunicipali
 const $ = (selector) => document.querySelector(selector);
 const panel = $('#municipio-panel');
 const backdrop = $('#panel-backdrop');
+let currentMunicipalityContext = null;
 
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -138,6 +139,18 @@ function createTechnicalHelpButton(key) {
 function openTechnicalHelp(key) {
   const item = TECHNICAL_HELP[key];
   if (!item) return;
+  let description = item.text;
+  if (currentMunicipalityContext && (key === 'populationInside' || key === 'populationOutside')) {
+    const ctx = currentMunicipalityContext;
+    const total = formatNumber(ctx.populationQuilombola);
+    const inside = formatNumber(ctx.populationQuilombolaInside);
+    const outside = formatNumber(ctx.populationQuilombolaOutside);
+    if (key === 'populationInside') {
+      description = `No município de ${ctx.name}, o Censo Demográfico 2022 registrou ${total} pessoas quilombolas. Desse total, ${inside} residiam dentro dos limites de territórios oficialmente delimitados considerados pelo IBGE. Esse número conta pessoas que moravam dentro desses limites — não a quantidade de territórios. A delimitação formal também não significa, necessariamente, que o território já tenha sido titulado.`;
+    } else {
+      description = `No município de ${ctx.name}, o Censo Demográfico 2022 registrou ${total} pessoas quilombolas. Desse total, ${outside} residiam fora dos limites dos territórios oficialmente delimitados considerados pelo IBGE. Essas pessoas também estão incluídas na população quilombola do município; apenas moravam fora desses perímetros. Portanto, estar fora de um território oficialmente delimitado não significa deixar de ser quilombola nem não pertencer a uma comunidade quilombola.`;
+    }
+  }
   let modal = document.getElementById('technical-help-modal');
   if (!modal) {
     modal = document.createElement('div');
@@ -153,7 +166,7 @@ function openTechnicalHelp(key) {
     });
   }
   modal.querySelector('#technical-help-title').textContent = item.title;
-  modal.querySelector('.technical-help-description').textContent = item.text;
+  modal.querySelector('.technical-help-description').textContent = description;
   modal.querySelector('.technical-help-guide-link').href = item.href;
   modal.hidden = false;
   document.body.classList.add('technical-help-open');
@@ -256,6 +269,13 @@ export function openMunicipality(feature) {
   const id = String(p._app_id || feature.id || '');
   const name = p._app_name || 'Município';
   const data = MUNICIPAL_DATA[id] || {};
+  currentMunicipalityContext = {
+    name,
+    populationTotal: data.populationTotal,
+    populationQuilombola: data.populationQuilombola,
+    populationQuilombolaInside: data.populationQuilombolaInside,
+    populationQuilombolaOutside: data.populationQuilombolaOutside
+  };
 
   renderMunicipalityVignette(feature);
   $('#panel-title').textContent = name;
