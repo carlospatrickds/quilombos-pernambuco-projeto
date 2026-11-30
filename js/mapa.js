@@ -167,7 +167,7 @@ export function addMunicipalLayer(map, geojson) {
   }
 }
 
-// Atribui a cada município a cor correspondente ao total quilombola de sua recorte territorial.
+// Atribui a cada município a cor correspondente ao total quilombola do recorte territorial.
 export function applyMesorregionColors(geojson) {
   const counts={};
   geojson.features.forEach(feature=>{
@@ -290,7 +290,7 @@ export function setPernambucoMapMode(map, mode) {
 
   const hint = document.querySelector('#map-selection-hint');
   if (hint) hint.textContent = subregions
-    ? 'Passe o cursor e selecione uma recorte territorial'
+    ? 'Passe o cursor e selecione um recorte territorial'
     : 'Passe o cursor e selecione um município';
 }
 
@@ -325,7 +325,7 @@ export function setNortheastPeMode(map, mode) {
   });
   if(map.getLayer('ne-pe-municipios-lines'))map.setLayoutProperty('ne-pe-municipios-lines','visibility',mode==='off'||subregions?'none':'visible');
   const hint=document.querySelector('#map-selection-hint');
-  if(hint&&mode!=='off')hint.textContent=subregions?'Selecione uma recorte territorial de Pernambuco para obter dados':'Selecione um município de Pernambuco para obter dados';
+  if(hint&&mode!=='off')hint.textContent=subregions?'Selecione um recorte territorial de Pernambuco para obter dados':'Selecione um município de Pernambuco para obter dados';
   const mesh=document.querySelector('#map-mesh-label');
   if(mesh&&mode!=='off')mesh.textContent=subregions?'RECORTES TERRITORIAIS DE PERNAMBUCO':'MALHA MUNICIPAL DE PERNAMBUCO';
   const legend=document.querySelector('#mesoregion-legend');
@@ -539,7 +539,7 @@ export function bindMapInteractions(map, geojson, options = {}) {
     if(id!==selectedId)map.setFeatureState({source:SOURCE_ID,id},{hover:true});
   });
   map.on('mousemove',FILL_ID,event=>{
-    // Em Sub-regiões, as etiquetas pertencem somente às bolhas proporcionais.
+    // Na visualização por recortes territoriais, as etiquetas pertencem somente às bolhas proporcionais.
     if(getMode()==='subregioes')return;
     const feature=event.features?.[0];if(feature)handleHover(feature,event.lngLat);
   });
