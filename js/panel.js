@@ -274,9 +274,9 @@ export function openMesoregion(name, municipalityCount = null, municipalityFeatu
   } else {
     $('#municipality-vignette').replaceChildren();
   }
-  $('#panel-region').textContent='PERNAMBUCO · MESORREGIÃO';
+  $('#panel-region').textContent='PERNAMBUCO · RECORTE TERRITORIAL GEOGRÁFICO';
   $('#panel-title').textContent=name;
-  $('#panel-code').textContent='Regionalização histórica do IBGE (1989)';
+  $('#panel-code').textContent='Recorte baseado na divisão regional histórica do IBGE (1989)';
   const fmt=v=>new Intl.NumberFormat('pt-BR').format(v);
   const pct=(stats.total/78864*100).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'% do total estadual';
   regional.replaceChildren();
