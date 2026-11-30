@@ -361,3 +361,8 @@
 .technical-help-guide-link:hover,.technical-help-guide-link:focus-visible{background:#E4D2BC;text-decoration:underline}
 body.technical-help-open{overflow:hidden}
 @media(max-width:420px){.technical-help-modal{padding:13px}.technical-help-dialog{padding:24px 18px 18px}.technical-help-description{font-size:12px}}
+
+.community-record-locality-cell{display:flex;align-items:center;justify-content:center;gap:2px;min-width:0}
+.community-record-locality-cell .community-record-localities{display:inline-block}
+.community-record-locality-cell .technical-help-trigger{flex:0 0 18px;width:18px;height:18px;margin:0}
+#community-list .community-record>.technical-help-trigger{grid-column:1/-1;justify-self:start;margin:0 0 2px}
