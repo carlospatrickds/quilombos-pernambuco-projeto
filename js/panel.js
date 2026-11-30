@@ -80,6 +80,76 @@ function renderMunicipalityVignette(feature, options = {}) {
   host.append(svg);
 }
 
+
+const TECHNICAL_HELP = {
+  exact: {
+    title: 'Correspondência exata por processo',
+    text: 'O vínculo foi identificado pela correspondência do número de processo da Fundação Cultural Palmares (FCP) na conciliação das bases. Essa classificação descreve o resultado do cruzamento documental; consulte o processo e os códigos CD_LQ exibidos para verificar o registro associado.',
+    href: 'como-ler-o-atlas.html#correspondencia-exata-processo'
+  },
+  mixed: {
+    title: 'Vínculo misto',
+    text: 'Um mesmo identificador-base reúne registros cartográficos (códigos CD_LQ) com e sem vínculo identificado por processo na base da FCP consultada. Misto não significa simplesmente que a comunidade possui mais de uma localidade. A quantidade de localidades e o tipo de vínculo são informações diferentes.',
+    href: 'como-ler-o-atlas.html#vinculo-misto'
+  },
+  manual: {
+    title: 'Associação nominal manual',
+    text: 'Associação realizada por análise nominal entre registros das bases consultadas, sem confirmação por correspondência exata do número de processo da FCP. Não deve ser interpretada como vínculo exato nem, isoladamente, como confirmação de certificação.',
+    href: 'como-ler-o-atlas.html#vinculo-nominal-manual'
+  },
+  noMatch: {
+    title: 'Vínculo não identificado',
+    text: 'Não foi localizado vínculo correspondente na extração da FCP utilizada no cruzamento, com posição de 14/04/2025. Isso não significa ausência de certificação: indica apenas que não foi identificada correspondência nas bases consultadas.',
+    href: 'como-ler-o-atlas.html#vinculo-nao-identificado'
+  },
+  sdi: {
+    title: 'SDI — Sem dado individual disponível',
+    text: 'A base consultada não apresenta população individual para esta comunidade. O total municipal não é distribuído entre as comunidades, pois isso produziria uma estimativa sem suporte na fonte.',
+    href: 'como-ler-o-atlas.html#sdi-populacao-individual'
+  },
+  localities: {
+    title: 'Localidades quilombolas',
+    text: 'O quantitativo indica os registros de localidades quilombolas associados à denominação comunitária na base estadual do IBGE para o Censo 2022. Não corresponde à população da comunidade e não determina a classificação do vínculo com a FCP.',
+    href: 'como-ler-o-atlas.html#localidades-quilombolas'
+  }
+};
+
+function createTechnicalHelpButton(key) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'technical-help-trigger';
+  button.dataset.technicalHelp = key;
+  button.setAttribute('aria-label', 'Explicação: ' + (TECHNICAL_HELP[key]?.title || 'termo técnico'));
+  button.title = 'Ver explicação';
+  button.textContent = 'i';
+  return button;
+}
+
+function openTechnicalHelp(key) {
+  const item = TECHNICAL_HELP[key];
+  if (!item) return;
+  let modal = document.getElementById('technical-help-modal');
+  if (!modal) {
+    modal = document.createElement('div');
+    modal.id = 'technical-help-modal';
+    modal.className = 'technical-help-modal';
+    modal.innerHTML = '<div class="technical-help-backdrop" data-help-close></div><section class="technical-help-dialog" role="dialog" aria-modal="true" aria-labelledby="technical-help-title"><button type="button" class="technical-help-close" data-help-close aria-label="Fechar">×</button><span class="technical-help-kicker">REFERÊNCIA TÉCNICA</span><h3 id="technical-help-title"></h3><p class="technical-help-description"></p><a class="technical-help-guide-link" href="#">Consultar explicação completa no Como ler o Atlas <span aria-hidden="true">↗</span></a></section>';
+    document.body.append(modal);
+    modal.addEventListener('click', event => {
+      if (event.target.closest('[data-help-close]')) {
+        modal.hidden = true;
+        document.body.classList.remove('technical-help-open');
+      }
+    });
+  }
+  modal.querySelector('#technical-help-title').textContent = item.title;
+  modal.querySelector('.technical-help-description').textContent = item.text;
+  modal.querySelector('.technical-help-guide-link').href = item.href;
+  modal.hidden = false;
+  document.body.classList.add('technical-help-open');
+  modal.querySelector('.technical-help-close').focus();
+}
+
 function formatNumber(value) {
   if (value === null) return 'Não divulgado';
   if (value === undefined || value === '') return 'A verificar';
@@ -237,6 +307,10 @@ export function openMunicipality(feature) {
       residents.title = 'População individual por comunidade não disponível na base consultada.';
 
       li.append(identity, localities, residents);
+      li.append(createTechnicalHelpButton('sdi'));
+      const localityHelp = createTechnicalHelpButton('localities');
+      localityHelp.setAttribute('aria-label', 'Explicação: quantidade de localidades');
+      localities.insertAdjacentElement('afterend', localityHelp);
       const fcp = FCP_MATCHES_BY_IBGE_COMMUNITY[id + ':' + item.id] || FCP_BY_IBGE_COMMUNITY[id + ':' + item.id];
       const certification = document.createElement('small');
       certification.className = 'community-record-fcp';
@@ -255,6 +329,8 @@ export function openMunicipality(feature) {
           if (isMixed) certification.textContent += ' · vínculo misto no identificador';
         }
         li.append(certification);
+        const helpKey = isMixed ? 'mixed' : isManual ? 'manual' : isExact ? 'exact' : 'noMatch';
+        li.append(createTechnicalHelpButton(helpKey));
         if (fcp.fcpName) {
           const fcpName = document.createElement('small');
           fcpName.className = 'community-record-fcp-process';
@@ -286,6 +362,7 @@ export function openMunicipality(feature) {
         certification.classList.add('is-unverified', 'is-no-match');
         certification.textContent = 'FCP: vínculo não identificado nas bases cruzadas (posição 14/04/2025). Isso não significa ausência de certificação.';
         li.append(certification);
+        li.append(createTechnicalHelpButton('noMatch'));
       }
       if (item.territories?.length) {
         const territory = document.createElement('small');
@@ -368,6 +445,16 @@ export function closePanel() {
 }
 
 export function initPanel(onClose) {
+  document.addEventListener('click', event => {
+    const trigger = event.target.closest('[data-technical-help]');
+    if (trigger) openTechnicalHelp(trigger.dataset.technicalHelp);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      const modal = document.getElementById('technical-help-modal');
+      if (modal && !modal.hidden) { modal.hidden = true; document.body.classList.remove('technical-help-open'); }
+    }
+  });
   $('#panel-close').addEventListener('click', onClose);
   backdrop.addEventListener('click', onClose);
   document.addEventListener('keydown', event => {
