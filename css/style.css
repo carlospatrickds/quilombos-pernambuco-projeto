@@ -1132,3 +1132,29 @@ body::after{
 .footer-social a:hover,.footer-social a:focus-visible{opacity:1;color:#3D2500;outline:1px solid rgba(120,63,50,.35);outline-offset:3px}
 .footer-social-static{opacity:.42;cursor:default}
 @media(max-width:720px){.site-footer{align-items:flex-start}.footer-credit{justify-content:flex-start;text-align:left;gap:7px 10px}.footer-social{gap:8px}}
+
+
+/* 2026-11-29 — Cabeçalho compacto em telas móveis: todos os controles na mesma linha. */
+@media(max-width:720px){
+  .topbar{height:66px;min-height:66px;padding:7px 10px;gap:5px;flex-wrap:nowrap;justify-content:space-between}
+  .topbar .brand{flex:1 1 auto;min-width:0;gap:6px}
+  .topbar .brand>span:last-child{min-width:0}
+  .topbar .brand-mark{flex:0 0 30px;width:30px;height:30px;font-size:22px}
+  .topbar .brand small{font-size:8px;letter-spacing:1.15px;margin-bottom:2px;white-space:nowrap}
+  .topbar .brand strong{display:block;font-size:clamp(11px,3.25vw,13px);line-height:1.15;white-space:normal}
+  .topbar .topbar-meta{display:none}
+  .topbar .topbar-quick-actions{flex:0 0 auto;gap:2px;margin:0;padding:0}
+  .topbar .topbar-quick-button{flex:0 0 32px;width:32px;height:34px}
+  .topbar .topbar-quick-button svg{width:15px;height:15px}
+  .topbar .site-menu{flex:0 0 34px;width:34px;margin:0}
+  .topbar .site-menu>summary,.topbar .site-menu summary{display:flex;box-sizing:border-box;width:34px;height:34px;min-width:34px;padding:0;justify-content:center;align-items:center}
+  .topbar .site-menu>summary span,.topbar .site-menu summary span{width:16px}
+}
+@media(max-width:360px){
+  .topbar{padding-left:7px;padding-right:7px;gap:3px}
+  .topbar .brand{gap:5px}
+  .topbar .brand strong{font-size:11px}
+  .topbar .topbar-quick-button{flex-basis:29px;width:29px}
+  .topbar .site-menu{flex-basis:32px;width:32px}
+  .topbar .site-menu>summary,.topbar .site-menu summary{width:32px;height:32px;min-width:32px}
+}
