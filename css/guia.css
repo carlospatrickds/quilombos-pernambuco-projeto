@@ -41,7 +41,7 @@
 .topbar .site-menu>nav a:last-child{border:0}
 .topbar .site-menu>nav a[aria-current=page]{color:var(--terra);font-weight:700;background:#F3EBDD}
 @media(max-width:650px){
-.topbar{position:relative;z-index:40;gap:10px}
+.topbar{position:sticky;top:0;z-index:1000;gap:10px}
 .topbar .site-menu>summary{width:40px;height:40px}
 .topbar .site-menu>nav{right:0;top:calc(100% + 8px);width:min(270px,calc(100vw - 112px));max-height:min(70vh,430px);overflow-y:auto}
 .topbar .site-menu>nav a{font-size:12px;padding:12px 10px}
