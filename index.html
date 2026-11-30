@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> 
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
   <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
-  <link href="css/style.css?v=20261127-mobile-segments-v149" rel="stylesheet">
+  <link href="css/style.css?v=20261129-acoes-iniciais-v150" rel="stylesheet">
   <link href="css/mapa.css?v=20261127-mobile-map-stage-v148" rel="stylesheet">
   <link href="css/painel.css?v=20261129-ajuda-contextual-v127" rel="stylesheet">
   <link href="css/biblioteca.css?v=20261127-biblioteca-v120" rel="stylesheet">
@@ -23,6 +23,14 @@
         <span><small>ATLAS TERRITORIAL</small><strong>Quilombos de Pernambuco</strong></span>
       </a>
       <div class="topbar-meta" title="Trabalho desenvolvido por Joana Darc Alves Cardoso, no âmbito de pesquisa de mestrado. Material acadêmico em elaboração; não constitui publicação ou base oficial de dados." aria-label="Produto educacional acadêmico, não oficial. Trabalho de Joana Darc Alves Cardoso, desenvolvido no âmbito de pesquisa de mestrado."><span class="status-dot"></span> Produto educacional acadêmico · Não oficial</div>
+          <div class="topbar-quick-actions" role="group" aria-label="Ações rápidas do Atlas">
+            <a class="topbar-quick-button" href="index.html" aria-label="Ir para a tela inicial do Atlas territorial" title="Tela inicial · Atlas territorial">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+            </a>
+            <button class="topbar-quick-button" id="refresh-atlas" type="button" aria-label="Atualizar o Atlas" title="Atualizar o Atlas">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9A7 7 0 0 1 18 6.5L20 12M4 12l2 5.5A7 7 0 0 0 18.4 15"/></svg>
+            </button>
+          </div>
           <details class="site-menu"><summary aria-label="Abrir menu de navegação"><span></span><span></span><span></span></summary><nav aria-label="Menu principal"><a href="index.html">Atlas territorial</a><a href="reconhecimentos.html">Entenda os reconhecimentos</a><a href="como-ler-o-atlas.html">Como ler o Atlas</a><a href="biblioteca.html">Biblioteca visual</a><a href="biblioteca-documental.html">Biblioteca documental</a></nav></details>
 </header>
 
@@ -297,5 +305,8 @@
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <script type="module" src="js/app.js?v=20261127-pe-subida-40pct-v152"></script>
+<script>
+  document.getElementById('refresh-atlas')?.addEventListener('click', () => window.location.reload());
+</script>
 </body>
 </html>
