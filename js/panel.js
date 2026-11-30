@@ -120,7 +120,7 @@ const TECHNICAL_HELP = {
   },
   populationOutside: {
     title: 'Quilombolas fora de territórios oficialmente delimitados',
-    text: 'Este número corresponde às pessoas quilombolas que residiam fora dos limites dos territórios oficialmente delimitados considerados pelo IBGE. Elas continuam fazendo parte da população quilombola do município: estão dentro do município, mas fora desses perímetros territoriais.',
+    text: 'Este indicador só pode ser explicado com os dados do município selecionado. Feche esta janela e abra novamente o detalhe do município para consultar os valores correspondentes.',
     href: 'como-ler-o-atlas.html#quilombolas-fora-de-territorios-delimitados'
   }
 };
@@ -140,6 +140,7 @@ function openTechnicalHelp(key) {
   const item = TECHNICAL_HELP[key];
   if (!item) return;
   let description = item.text;
+  if (!currentMunicipalityContext && (key === 'populationInside' || key === 'populationOutside')) description = 'Abra este indicador a partir do detalhe de um município para visualizar a explicação com os dados correspondentes.';
   if (currentMunicipalityContext && (key === 'populationInside' || key === 'populationOutside')) {
     const ctx = currentMunicipalityContext;
     const total = formatNumber(ctx.populationQuilombola);
