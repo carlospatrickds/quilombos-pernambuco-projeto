@@ -1,3 +1,15 @@
+## 2026-11-30
+
+### 00:22 — Validação dos modais e padronização das fichas municipais
+- Confirmada a preservação do modal original de referência técnica, mantendo título, explicação, quadro de distribuição e link para o guia “Como ler o Atlas”.
+- Mantida a representação gráfica exemplificativa como uma segunda camada/modal, acessível a partir do modal original, sem substituí-lo.
+- Concluída a conferência de consistência dos indicadores e dos respectivos acionadores de ajuda nas páginas municipais.
+- Concluída a verificação de responsividade dos modais e indicadores em dispositivos móveis.
+- Nenhuma geometria, coordenada, projeção, malha, camada, enquadramento ou lógica cartográfica foi alterada.
+
+**Arquivos relacionados:** `js/panel.js`, `css/painel.css`, `CHANGELOG.md`.
+**Validação:** itens 1, 2 e 3 confirmados pelo responsável pelo projeto após teste visual e funcional.
+
 ## 2026-11-29
 
 ### 23:12 — Molduras vazadas nos botões de navegação e link do LinkedIn
