@@ -268,6 +268,8 @@ export function openMunicipality(feature) {
   outsideValue.textContent = formatNumber(data.populationQuilombolaOutside);
   [insideValue, outsideValue].forEach(valueNode => {
     const card = valueNode.closest('.data-card');
+    card.classList.add('data-card-territory-population');
+
     const label = card.querySelector(':scope > span');
     let labelRow = card.querySelector(':scope > .data-card-label-row');
     if (!labelRow) {
@@ -276,11 +278,24 @@ export function openMunicipality(feature) {
       label.before(labelRow);
       labelRow.append(label);
     }
+
+    // A legenda e o ícone ficam juntos no rodapé do cartão.
+    let footer = card.querySelector(':scope > .data-card-footer');
+    if (!footer) {
+      footer = document.createElement('div');
+      footer.className = 'data-card-footer';
+      const caption = card.querySelector(':scope > small');
+      if (caption) footer.append(caption);
+      card.append(footer);
+    }
+
+    footer.querySelector('.technical-help-trigger')?.remove();
     labelRow.querySelector('.technical-help-trigger')?.remove();
+
     const key = valueNode === insideValue ? 'populationInside' : 'populationOutside';
     const help = createTechnicalHelpButton(key);
     help.textContent = '!';
-    labelRow.append(help);
+    footer.append(help);
   });
 
   const share = (Number.isFinite(data.populationTotal) && data.populationTotal > 0 &&
