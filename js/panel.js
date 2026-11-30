@@ -306,11 +306,11 @@ export function openMunicipality(feature) {
       residents.textContent = 'ND';
       residents.title = 'População individual por comunidade não disponível na base consultada.';
 
-      li.append(identity, localities, residents);
+      const localityCell = document.createElement('div');
+      localityCell.className = 'community-record-locality-cell';
+      localityCell.append(localities, createTechnicalHelpButton('localities'));
+      li.append(identity, localityCell, residents);
       li.append(createTechnicalHelpButton('sdi'));
-      const localityHelp = createTechnicalHelpButton('localities');
-      localityHelp.setAttribute('aria-label', 'Explicação: quantidade de localidades');
-      localities.insertAdjacentElement('afterend', localityHelp);
       const fcp = FCP_MATCHES_BY_IBGE_COMMUNITY[id + ':' + item.id] || FCP_BY_IBGE_COMMUNITY[id + ':' + item.id];
       const certification = document.createElement('small');
       certification.className = 'community-record-fcp';
