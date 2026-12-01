@@ -77,13 +77,14 @@ export const MUNICIPAL_ARCHIVES = {
     {
       type: "photograph",
       title: "Polo Xambá — registro da comunidade Nação Xambá",
-      description: "Registro do Quilombo Urbano no Bairro de Xambá. A descrição do Commons credita Sandro Barros / Prefeitura de Olinda; os metadados EXIF também identificam Weverton Mello como autor e SECOM como titular do copyright. A divergência foi mantida para transparência.",
+      description: "Bloco carnavalesco da comunidade quilombola Nação Xambá, em Olinda. A descrição do Commons credita Sandro Barros / Prefeitura de Olinda; os metadados EXIF também identificam Weverton Mello como autor e SECOM como titular do copyright. A divergência foi mantida para transparência.",
       author: "Sandro Barros / Prefeitura de Olinda (crédito informado na descrição do arquivo)",
       date: "14/02/2018, 15h38",
       source: "Prefeitura de Olinda · Wikimedia Commons",
       sourceUrl: "https://commons.wikimedia.org/wiki/File:14.02.18_Polo_Xamb%C3%A1_(38459185470).jpg",
       license: "CC BY 2.0",
       licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
+      libraryUrl: "biblioteca.html#foto-nacao-xamba-1",
       url: "https://commons.wikimedia.org/wiki/Special:Redirect/file/14.02.18_Polo_Xamb%C3%A1_(38459185470).jpg",
       thumbnail: "https://commons.wikimedia.org/wiki/Special:FilePath/14.02.18_Polo_Xamb%C3%A1_(38459185470).jpg?width=1200"
     },
@@ -97,6 +98,7 @@ export const MUNICIPAL_ARCHIVES = {
       sourceUrl: "https://commons.wikimedia.org/wiki/File:14.02.18_Polo_Xamb%C3%A1_(39558174174).jpg",
       license: "CC BY 2.0",
       licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
+      libraryUrl: "biblioteca.html#foto-nacao-xamba-2",
       url: "https://commons.wikimedia.org/wiki/Special:Redirect/file/14.02.18_Polo_Xamb%C3%A1_(39558174174).jpg",
       thumbnail: "https://commons.wikimedia.org/wiki/Special:FilePath/14.02.18_Polo_Xamb%C3%A1_(39558174174).jpg?width=1200"
     }
@@ -113,6 +115,7 @@ export const MUNICIPAL_ARCHIVES = {
       sourceUrl: "https://commons.wikimedia.org/wiki/File:IMG-20210217-WA0034.jpg",
       license: "CC BY-SA 4.0",
       licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/deed.pt_BR",
+      libraryUrl: "biblioteca.html#foto-quilombo-catuca",
       url: "https://commons.wikimedia.org/wiki/Special:Redirect/file/IMG-20210217-WA0034.jpg",
       thumbnail: "https://commons.wikimedia.org/wiki/Special:FilePath/IMG-20210217-WA0034.jpg"
     }
