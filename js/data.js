@@ -116,8 +116,8 @@ export const MUNICIPAL_ARCHIVES = {
       license: "CC BY-SA 4.0",
       licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/deed.pt_BR",
       libraryUrl: "biblioteca.html#foto-quilombo-catuca",
-      url: "https://commons.wikimedia.org/wiki/Special:Redirect/file/IMG-20210217-WA0034.jpg",
-      thumbnail: "https://commons.wikimedia.org/wiki/Special:FilePath/IMG-20210217-WA0034.jpg"
+      url: "https://upload.wikimedia.org/wikipedia/commons/5/52/IMG-20210217-WA0034.jpg",
+      thumbnail: "https://upload.wikimedia.org/wikipedia/commons/5/52/IMG-20210217-WA0034.jpg"
     }
   ]
 };
