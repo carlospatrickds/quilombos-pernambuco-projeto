@@ -1,4 +1,4 @@
-import { MUNICIPAL_DATA, MUNICIPAL_ARCHIVES } from './data.js?v=20261201-catuca-indexed-v4';
+import { MUNICIPAL_DATA, MUNICIPAL_ARCHIVES } from './data.js?v=20261201-catuca-map-v5';
 import { AUDIOVISUAL_RECORDS } from '../data/biblioteca-audiovisual.js?v=20261201-castainho-ficha-v3';
 import { DATA_STATUS } from './config.js';
 import { FCP_BY_IBGE_COMMUNITY } from '../data/certificacoes-fcp-piloto-itacuruba.js';
@@ -560,7 +560,7 @@ export function openMunicipality(feature) {
   const hasResearchCommunities = Number(agresteRecord?.count || 0) > 0;
   const hasArchiveRecords = (MUNICIPAL_ARCHIVES[id] || []).length > 0;
   const normalizePlace = value => String(value || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLocaleLowerCase('pt-BR').trim();
-  const audiovisualRecords = AUDIOVISUAL_RECORDS.filter(record => normalizePlace(record.municipality) === normalizePlace(name));
+  const audiovisualRecords = AUDIOVISUAL_RECORDS.filter(record => record.municipalityCode ? String(record.municipalityCode) === id : normalizePlace(record.municipality) === normalizePlace(name));
   const hasAudiovisualRecords = audiovisualRecords.length > 0;
   const hasCommunityPresence = hasCensusCommunities || hasResearchCommunities || hasArchiveRecords || hasAudiovisualRecords;
   archiveSection.hidden = !hasCommunityPresence;
@@ -572,7 +572,7 @@ export function openMunicipality(feature) {
         const article = document.createElement('article');
         article.className = 'archive-record';
         const typeLabels = {
-          photograph: 'Fotografia', 'historical-map': 'Representação geográfica histórica', video: 'Documentário ou vídeo',
+          photograph: 'Fotografia', 'historical-map': 'Mapa de localização geográfica histórica', video: 'Documentário ou vídeo',
           document: 'Documento histórico', oral: 'Registro oral', other: 'Outro registro'
         };
         const category = document.createElement('span');
