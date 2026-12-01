@@ -683,7 +683,6 @@ body.territory-visual-open{overflow:hidden}
 .archive-image-link{display:block;width:fit-content;max-width:100%;cursor:zoom-in}
 .archive-image-link img{max-width:100%;height:auto;max-height:360px;object-fit:contain;object-position:left center}
 
-/* Selo Creative Commons discreto: acesso à ficha completa na Biblioteca Visual. */
-.archive-license-info{display:inline-flex!important;align-items:center;justify-content:center;width:21px;height:21px;margin:3px 0;padding:0!important;border:1px solid rgba(72,97,59,.58);border-radius:50%;background:transparent;color:#48613B!important;text-decoration:none!important;vertical-align:middle;opacity:.78}
-.archive-license-info span{font:700 9px/1 'DM Sans',sans-serif;letter-spacing:-.65px;text-transform:lowercase}
-.archive-license-info:hover,.archive-license-info:focus-visible{opacity:1;border-color:#48613B;background:rgba(226,233,215,.45);outline:2px solid rgba(104,115,77,.16);outline-offset:2px}
+/* Link textual para a ficha Creative Commons na Biblioteca Visual. */
+.archive-license-info{display:block!important;width:fit-content;margin:3px 0;padding:0!important;border:0!important;border-radius:0!important;background:none!important;color:#783f32!important;font:600 12px/1.5 'DM Sans',sans-serif;text-decoration:underline!important;text-decoration-thickness:1px;text-underline-offset:2px;opacity:1}
+.archive-license-info:hover,.archive-license-info:focus-visible{color:#3d2500!important;outline:2px solid rgba(120,63,50,.16);outline-offset:2px}
