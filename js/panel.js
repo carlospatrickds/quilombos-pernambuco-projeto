@@ -1,4 +1,4 @@
-import { MUNICIPAL_DATA, MUNICIPAL_ARCHIVES } from './data.js?v=20261201-xamba-catuca-cc-v2';
+import { MUNICIPAL_DATA, MUNICIPAL_ARCHIVES } from './data.js?v=20261201-catuca-original-v3';
 import { DATA_STATUS } from './config.js';
 import { FCP_BY_IBGE_COMMUNITY } from '../data/certificacoes-fcp-piloto-itacuruba.js';
 import { FCP_MATCHES_BY_IBGE_COMMUNITY, FCP_MATCHES_SOURCE } from '../data/certificacoes-fcp-cruzamento-pernambuco-2025.js?v=20261128-fcp-base-v1';
@@ -557,7 +557,8 @@ export function openMunicipality(feature) {
   const archiveSection = $('#municipal-archive-section');
   const hasCensusCommunities = Number(censusCommunities?.communitiesDeclared || 0) > 0;
   const hasResearchCommunities = Number(agresteRecord?.count || 0) > 0;
-  const hasCommunityPresence = hasCensusCommunities || hasResearchCommunities;
+  const hasArchiveRecords = (MUNICIPAL_ARCHIVES[id] || []).length > 0;
+  const hasCommunityPresence = hasCensusCommunities || hasResearchCommunities || hasArchiveRecords;
   archiveSection.hidden = !hasCommunityPresence;
   $('#gallery').replaceChildren();
   if (hasCommunityPresence) {
@@ -567,7 +568,7 @@ export function openMunicipality(feature) {
         const article = document.createElement('article');
         article.className = 'archive-record';
         const typeLabels = {
-          photograph: 'Fotografia', video: 'Documentário ou vídeo',
+          photograph: 'Fotografia', 'historical-map': 'Representação geográfica histórica', video: 'Documentário ou vídeo',
           document: 'Documento histórico', oral: 'Registro oral', other: 'Outro registro'
         };
         const category = document.createElement('span');
