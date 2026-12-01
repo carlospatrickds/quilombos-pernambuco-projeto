@@ -1,4 +1,5 @@
 import { MUNICIPAL_DATA, MUNICIPAL_ARCHIVES } from './data.js?v=20261201-catuca-indexed-v4';
+import { AUDIOVISUAL_RECORDS } from '../data/biblioteca-audiovisual.js?v=20261201-audiovisual-v2';
 import { DATA_STATUS } from './config.js';
 import { FCP_BY_IBGE_COMMUNITY } from '../data/certificacoes-fcp-piloto-itacuruba.js';
 import { FCP_MATCHES_BY_IBGE_COMMUNITY, FCP_MATCHES_SOURCE } from '../data/certificacoes-fcp-cruzamento-pernambuco-2025.js?v=20261128-fcp-base-v1';
@@ -558,7 +559,10 @@ export function openMunicipality(feature) {
   const hasCensusCommunities = Number(censusCommunities?.communitiesDeclared || 0) > 0;
   const hasResearchCommunities = Number(agresteRecord?.count || 0) > 0;
   const hasArchiveRecords = (MUNICIPAL_ARCHIVES[id] || []).length > 0;
-  const hasCommunityPresence = hasCensusCommunities || hasResearchCommunities || hasArchiveRecords;
+  const normalizePlace = value => String(value || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLocaleLowerCase('pt-BR').trim();
+  const audiovisualRecords = AUDIOVISUAL_RECORDS.filter(record => normalizePlace(record.municipality) === normalizePlace(name));
+  const hasAudiovisualRecords = audiovisualRecords.length > 0;
+  const hasCommunityPresence = hasCensusCommunities || hasResearchCommunities || hasArchiveRecords || hasAudiovisualRecords;
   archiveSection.hidden = !hasCommunityPresence;
   $('#gallery').replaceChildren();
   if (hasCommunityPresence) {
@@ -642,9 +646,31 @@ export function openMunicipality(feature) {
         }
         $('#gallery').append(article);
       });
-    } else {
+    } else if (!hasAudiovisualRecords) {
       $('#gallery').innerHTML = '<div class="gallery-empty"><span>▧</span><p>O acervo deste município está em formação. Os registros serão incluídos após identificação das fontes e verificação das condições de uso.</p></div>';
     }
+    audiovisualRecords.forEach(record => {
+      const article = document.createElement('article');
+      article.className = 'archive-record archive-audiovisual-record';
+      const type = document.createElement('span');
+      type.className = 'archive-record-type';
+      type.textContent = 'Produção audiovisual';
+      article.append(type);
+      const title = document.createElement('h4');
+      title.textContent = record.title;
+      article.append(title);
+      const description = document.createElement('p');
+      description.textContent = record.description;
+      article.append(description);
+      const metadata = document.createElement('small');
+      metadata.textContent = [record.community, record.municipality + ' — ' + record.state, record.year, record.format, record.duration].join(' · ');
+      article.append(metadata);
+      const link = document.createElement('a');
+      link.href = 'biblioteca-audiovisual.html#' + encodeURIComponent(record.id);
+      link.textContent = 'Ver na Biblioteca Audiovisual ↗';
+      article.append(link);
+      $('#gallery').append(article);
+    });
   }
 
   const populationSource = data.populationTotalSource;
