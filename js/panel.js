@@ -1,4 +1,4 @@
-import { MUNICIPAL_DATA, MUNICIPAL_ARCHIVES } from './data.js?v=20261201-catuca-goiana-v7';
+import { MUNICIPAL_DATA, MUNICIPAL_ARCHIVES } from './data.js?v=20261201-catuca-panel-editorial-v8';
 import { AUDIOVISUAL_RECORDS } from '../data/biblioteca-audiovisual.js?v=20261201-castainho-ficha-v3';
 import { DATA_STATUS } from './config.js';
 import { FCP_BY_IBGE_COMMUNITY } from '../data/certificacoes-fcp-piloto-itacuruba.js';
@@ -605,7 +605,14 @@ export function openMunicipality(feature) {
           description.textContent = record.description;
           article.append(description);
         }
-        const metadata = [record.author, record.date, record.source, record.license].filter(Boolean);
+        const isHistoricalMap = record.type === 'historical-map';
+        if (isHistoricalMap && record.panelReference) {
+          const reference = document.createElement('small');
+          reference.className = 'archive-panel-reference';
+          reference.textContent = record.panelReference;
+          article.append(reference);
+        }
+        const metadata = isHistoricalMap ? [] : [record.author, record.date, record.source, record.license].filter(Boolean);
         if (metadata.length) {
           const details = document.createElement('small');
           details.textContent = metadata.join(' · ');
@@ -616,10 +623,10 @@ export function openMunicipality(feature) {
           link.href = record.url;
           link.target = '_blank';
           link.rel = 'noopener noreferrer';
-          link.textContent = record.type === 'video' ? 'Assistir ou acessar vídeo ↗' : 'Acessar registro ↗';
+          link.textContent = record.type === 'video' ? 'Assistir ou acessar vídeo ↗' : (isHistoricalMap ? 'Ver imagem original ↗' : 'Acessar registro ↗');
           article.append(link);
         }
-        if (record.sourceUrl) {
+        if (record.sourceUrl && !isHistoricalMap) {
           const source = document.createElement('a');
           source.href = record.sourceUrl;
           source.target = '_blank';
@@ -632,11 +639,11 @@ export function openMunicipality(feature) {
           licenseInfo.className = 'archive-license-info';
           licenseInfo.href = record.libraryUrl;
           licenseInfo.setAttribute('aria-label', 'Consultar autoria, licença e informações completas na Biblioteca Visual');
-          licenseInfo.title = 'Ver autoria e licença na Biblioteca Visual';
-          licenseInfo.textContent = 'Creative Commons';
+          licenseInfo.title = 'Consultar ficha documental completa na Biblioteca Visual';
+          licenseInfo.textContent = isHistoricalMap ? 'Consultar ficha completa na Biblioteca Visual' : 'Creative Commons';
           article.append(licenseInfo);
         }
-        if (record.licenseUrl) {
+        if (record.licenseUrl && !isHistoricalMap) {
           const license = document.createElement('a');
           license.href = record.licenseUrl;
           license.target = '_blank';
