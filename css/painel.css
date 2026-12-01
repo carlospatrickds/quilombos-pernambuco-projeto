@@ -696,3 +696,10 @@ body.territory-visual-open{overflow:hidden}
 .archive-audiovisual-record .archive-image-link img{display:block;width:100%;max-height:230px;object-fit:cover}
 .archive-audiovisual-record h4{margin:8px 0}
 .archive-audiovisual-record small{display:block;margin:8px 0 12px}
+
+/* As categorias do acervo são identificadores; o acesso ocorre nos registros específicos. */
+.archive-categories .archive-audiovisual-link{all:unset;display:inline-block;padding:6px 8px;border:1px solid rgba(120,63,50,.2);background:#f5f0e5;color:#783f32;font-size:10px;line-height:1.35}
+.archive-audiovisual-record{display:grid;grid-template-columns:minmax(0,1fr);gap:7px}
+.archive-audiovisual-record .archive-image-link{width:100%;max-width:100%;cursor:pointer}
+.archive-audiovisual-record .archive-image-link img{width:auto;max-width:100%;height:auto;max-height:260px;object-fit:contain;object-position:left center}
+.archive-audiovisual-record .archive-record-type{display:block}
