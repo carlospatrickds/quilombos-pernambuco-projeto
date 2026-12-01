@@ -622,6 +622,15 @@ export function openMunicipality(feature) {
           source.textContent = 'Consultar fonte ↗';
           article.append(source);
         }
+        if (record.libraryUrl) {
+          const licenseInfo = document.createElement('a');
+          licenseInfo.className = 'archive-license-info';
+          licenseInfo.href = record.libraryUrl;
+          licenseInfo.setAttribute('aria-label', 'Consultar autoria, licença e informações completas na Biblioteca Visual');
+          licenseInfo.title = 'Ver autoria e licença na Biblioteca Visual';
+          licenseInfo.innerHTML = '<span aria-hidden="true">CC</span>';
+          article.append(licenseInfo);
+        }
         if (record.licenseUrl) {
           const license = document.createElement('a');
           license.href = record.licenseUrl;
