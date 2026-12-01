@@ -66,3 +66,18 @@ export const MUNICIPAL_EDITORIAL_DATA = {
   // }
 };
 */
+
+// Acervo documental municipal. Os registros são editoriais e não alteram
+// indicadores estatísticos, vínculos comunitários ou geometrias cartográficas.
+// Cada item deve informar categoria, título, descrição, autoria, data, fonte,
+// licença/autorização e URL do material, conforme aplicável.
+export const MUNICIPAL_ARCHIVES = {
+  // Exemplo:
+  // "2600000": [{
+  //   type: "photograph", title: "Título do registro",
+  //   description: "Descrição e contexto", author: "Autoria",
+  //   date: "AAAA-MM-DD", source: "Instituição ou acervo",
+  //   sourceUrl: "https://...", license: "Licença ou autorização",
+  //   licenseUrl: "https://...", url: "https://...", thumbnail: "https://..."
+  // }]
+};
