@@ -683,7 +683,7 @@ body.territory-visual-open{overflow:hidden}
 .archive-image-link{display:block;width:fit-content;max-width:100%;cursor:zoom-in}
 .archive-image-link img{max-width:100%;height:auto;max-height:360px;object-fit:contain;object-position:left center}
 
-/* Atalho Creative Commons para a ficha completa da imagem na Biblioteca Visual. */
-.archive-license-info{display:inline-flex!important;align-items:center;justify-content:center;width:29px;height:25px;margin:2px 0;padding:0!important;border:1px solid #68734D;border-radius:4px;background:#F5F0E5;color:#48613B!important;text-decoration:none!important}
-.archive-license-info span{font:800 11px/1 'DM Sans',sans-serif;letter-spacing:-.8px}
-.archive-license-info:hover,.archive-license-info:focus-visible{background:#E2E9D7;outline:2px solid rgba(104,115,77,.25);outline-offset:2px}
+/* Selo Creative Commons discreto: acesso à ficha completa na Biblioteca Visual. */
+.archive-license-info{display:inline-flex!important;align-items:center;justify-content:center;width:21px;height:21px;margin:3px 0;padding:0!important;border:1px solid rgba(72,97,59,.58);border-radius:50%;background:transparent;color:#48613B!important;text-decoration:none!important;vertical-align:middle;opacity:.78}
+.archive-license-info span{font:700 9px/1 'DM Sans',sans-serif;letter-spacing:-.65px;text-transform:lowercase}
+.archive-license-info:hover,.archive-license-info:focus-visible{opacity:1;border-color:#48613B;background:rgba(226,233,215,.45);outline:2px solid rgba(104,115,77,.16);outline-offset:2px}
