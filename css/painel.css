@@ -691,3 +691,8 @@ body.territory-visual-open{overflow:hidden}
 .archive-categories .archive-audiovisual-link{display:inline-flex;align-items:center;gap:4px;color:var(--terra);text-decoration:none;border:1px solid var(--line);padding:7px 10px;font:inherit}
 .archive-categories .archive-audiovisual-link:hover,.archive-categories .archive-audiovisual-link:focus-visible{background:rgba(120,63,50,.08);text-decoration:underline;text-underline-offset:3px}
 .archive-audiovisual-record{border-left:3px solid var(--green)}
+
+.archive-audiovisual-record .archive-image-link{display:block;max-width:100%;margin:8px 0 12px}
+.archive-audiovisual-record .archive-image-link img{display:block;width:100%;max-height:230px;object-fit:cover}
+.archive-audiovisual-record h4{margin:8px 0}
+.archive-audiovisual-record small{display:block;margin:8px 0 12px}
