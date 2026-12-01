@@ -6,6 +6,7 @@ export const AUDIOVISUAL_RECORDS = [
     title: "Guerreiras Quilombolas do Castainho: nossa ancestralidade nos guia",
     community: "Castainho",
     municipality: "Garanhuns",
+    municipalityCode: "2606001",
     state: "Pernambuco",
     year: 2022,
     publicationDate: "03 de maio de 2022",
