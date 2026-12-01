@@ -33,3 +33,9 @@
 .audiovisual-editorial-note p{max-width:850px;color:var(--text);font-size:13px;line-height:1.7}
 @media(max-width:900px){.audiovisual-filters{grid-template-columns:repeat(3,minmax(0,1fr))}.audiovisual-clear{width:100%}}
 @media(max-width:700px){.audiovisual-card{grid-template-columns:1fr}.audiovisual-media,.audiovisual-thumbnail{min-height:220px;max-height:300px}.audiovisual-filters{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px}.audiovisual-clear{grid-column:1/-1}.audiovisual-card-body{padding:18px}.audiovisual-actions{display:grid;grid-template-columns:1fr}.audiovisual-button{width:100%;box-sizing:border-box}}
+
+.audiovisual-reference{margin:15px 0 0;padding:12px;border-left:2px solid var(--terra);background:rgba(233,221,203,.3);font-size:11px;line-height:1.65;color:var(--text);overflow-wrap:anywhere}
+.audiovisual-pedagogy{margin-top:14px;padding:12px;border:1px solid rgba(104,115,77,.3);background:rgba(104,115,77,.06);font-size:12px;line-height:1.65}
+.audiovisual-pedagogy strong{color:var(--green)}
+.audiovisual-pedagogy p{margin:5px 0 0}
+.audiovisual-card{scroll-margin-top:24px}
