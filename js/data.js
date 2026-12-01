@@ -109,7 +109,8 @@ export const MUNICIPAL_ARCHIVES = {
     {
       type: "historical-map",
       title: "O Quilombo de Catucá",
-      description: "Mapa histórico do Quilombo do Catucá, com representação de sua localização e de localidades da região. Referência: Marcus Carvalho, “O Quilombo de Malunguinho: O Rei das Matas de Pernambuco”, em Liberdade por um fio: história dos quilombos no Brasil.",
+      description: "Representação geográfica histórica do Quilombo do Catucá, com indicação de localidades e referências territoriais da região. O mapa é um registro documental que contribui para conhecer a presença histórica dos quilombos em Pernambuco.",
+      panelReference: "Referência: Marcus Carvalho, “O Quilombo de Malunguinho: O Rei das Matas de Pernambuco”, em Liberdade por um fio: história dos quilombos no Brasil.",
       author: "Marcus Carvalho (autoria indicada na descrição do arquivo)",
       date: "17/02/2021",
       source: "Marcus Carvalho, O Quilombo de Malunguinho: O Rei das Matas de Pernambuco, em Liberdade por um fio: história dos quilombos no Brasil · Wikimedia Commons",
