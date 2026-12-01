@@ -1,0 +1,35 @@
+.audiovisual-main{max-width:1180px}
+.audiovisual-intro h1{max-width:900px}
+.audiovisual-intro .library-lead{font:500 clamp(19px,2.3vw,25px)/1.35 Fraunces,Georgia,serif;color:var(--brown-deep);max-width:820px}
+.audiovisual-description{max-width:820px;color:var(--text);font-size:14px;line-height:1.75}
+.audiovisual-filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) auto;gap:10px;align-items:end;margin:20px 0 24px;padding:16px;border:1px solid var(--line);background:rgba(233,221,203,.28)}
+.audiovisual-filters label{display:flex;flex-direction:column;gap:6px;color:var(--green);font-size:10px;font-weight:700;letter-spacing:.45px;text-transform:uppercase}
+.audiovisual-filters select{width:100%;min-width:0;min-height:39px;padding:8px 27px 8px 9px;border:1px solid var(--line);border-radius:0;background:#F8F4EB;color:var(--text);font:500 12px 'DM Sans',sans-serif}
+.audiovisual-clear{min-height:39px;padding:8px 12px;border:1px solid var(--terra);background:transparent;color:var(--terra);font:600 11px 'DM Sans',sans-serif;cursor:pointer}
+.audiovisual-clear:hover{background:rgba(120,63,50,.08)}
+.audiovisual-results{display:grid;grid-template-columns:1fr;gap:20px}
+.audiovisual-card{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);border:1px solid var(--line);background:rgba(248,244,235,.72);min-width:0}
+.audiovisual-media{position:relative;display:flex;align-items:center;justify-content:center;min-height:300px;background:#30251D;overflow:hidden}
+.audiovisual-thumbnail{display:block;width:100%;height:100%;min-height:300px;object-fit:cover}
+.audiovisual-play-mark{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:62px;height:62px;border:1px solid rgba(255,255,255,.8);border-radius:50%;background:rgba(61,37,0,.78);color:#FBF8F1;font-size:22px;padding-left:4px;pointer-events:none}
+.audiovisual-card-body{padding:clamp(18px,3vw,28px);min-width:0}
+.audiovisual-card-body h3{margin:8px 0 10px;color:var(--brown-deep);font:500 clamp(22px,2.6vw,30px)/1.15 Fraunces,Georgia,serif}
+.audiovisual-meta{display:flex;flex-wrap:wrap;gap:7px 14px;margin:0 0 14px;color:var(--muted);font-size:11px;line-height:1.5}
+.audiovisual-community{margin:0 0 9px;color:var(--green);font-size:11px;font-weight:700;letter-spacing:.3px}
+.audiovisual-card-body>p:not(.audiovisual-community){color:var(--text);font-size:13px;line-height:1.7}
+.audiovisual-themes{display:flex;flex-wrap:wrap;gap:6px;margin:15px 0 18px}
+.audiovisual-theme{padding:5px 8px;border:1px solid rgba(104,115,77,.35);color:var(--green);font-size:10px;line-height:1.35}
+.audiovisual-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+.audiovisual-button{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:10px 15px;border:1px solid var(--terra);background:var(--terra);color:#FBF8F1!important;font:700 12px 'DM Sans',sans-serif;text-decoration:none!important;cursor:pointer}
+.audiovisual-button.secondary{background:transparent;color:var(--terra)!important}
+.audiovisual-button:hover{filter:brightness(.94)}
+.audiovisual-player{grid-column:1/-1;position:relative;width:100%;aspect-ratio:16/9;background:#171411}
+.audiovisual-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.audiovisual-credit{margin-top:15px;padding-top:12px;border-top:1px solid var(--line);color:var(--muted);font-size:10px;line-height:1.6}
+.audiovisual-credit a{color:var(--terra);font-weight:700}
+.audiovisual-empty{padding:28px;border:1px dashed var(--line);color:var(--muted);text-align:center;font-size:13px}
+.audiovisual-editorial-note{margin:32px 0;padding:22px 24px;border-left:3px solid var(--green);background:rgba(233,221,203,.38)}
+.audiovisual-editorial-note h2{margin:7px 0;color:var(--brown-deep);font:500 24px Fraunces,Georgia,serif}
+.audiovisual-editorial-note p{max-width:850px;color:var(--text);font-size:13px;line-height:1.7}
+@media(max-width:900px){.audiovisual-filters{grid-template-columns:repeat(3,minmax(0,1fr))}.audiovisual-clear{width:100%}}
+@media(max-width:700px){.audiovisual-card{grid-template-columns:1fr}.audiovisual-media,.audiovisual-thumbnail{min-height:220px;max-height:300px}.audiovisual-filters{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px}.audiovisual-clear{grid-column:1/-1}.audiovisual-card-body{padding:18px}.audiovisual-actions{display:grid;grid-template-columns:1fr}.audiovisual-button{width:100%;box-sizing:border-box}}
