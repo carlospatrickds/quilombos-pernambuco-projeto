@@ -1,4 +1,4 @@
-import { MUNICIPAL_DATA, MUNICIPAL_ARCHIVES } from './data.js?v=20261201-catuca-panel-editorial-v8';
+import { MUNICIPAL_DATA, MUNICIPAL_ARCHIVES } from './data.js?v=20261201-xamba-editorial-v9';
 import { AUDIOVISUAL_RECORDS } from '../data/biblioteca-audiovisual.js?v=20261201-castainho-ficha-v3';
 import { DATA_STATUS } from './config.js';
 import { FCP_BY_IBGE_COMMUNITY } from '../data/certificacoes-fcp-piloto-itacuruba.js';
