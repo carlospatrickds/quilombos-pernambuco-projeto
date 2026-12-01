@@ -108,8 +108,8 @@ export const MUNICIPAL_ARCHIVES = {
     {
       type: "historical-map",
       title: "O Quilombo de Catucá",
-      description: "Representação geográfica histórica do Quilombo do Catucá. Não se trata de fotografia contemporânea da comunidade. Fonte bibliográfica: O Quilombo de Malunguinho: O Rei das Matas de Pernambuco, em Liberdade por um fio: história dos quilombos no Brasil. O histórico de envio menciona Dayanne Gomes como autora da imagem utilizada na publicação, enquanto o campo de autoria indica Marcus Carvalho; a divergência é preservada para transparência.",
-      author: "Marcus Carvalho (autoria indicada na descrição; histórico de envio também menciona Dayanne Gomes)",
+      description: "Representação geográfica panorâmica do Quilombo do Catucá. Não se trata de fotografia contemporânea da comunidade. A descrição do arquivo identifica Marcus Carvalho como autor e cita a fonte bibliográfica O Quilombo de Malunguinho: O Rei das Matas de Pernambuco, em Liberdade por um fio: história dos quilombos no Brasil. O histórico de envio registra que Romario willamis carregou uma obra de Dayanne Gomes em 17/02/2021; essa informação é preservada como crédito de origem, sem confundi-la com o campo de autoria da descrição.",
+      author: "Marcus Carvalho (autor indicado na descrição do arquivo); crédito de origem: Dayanne Gomes; envio ao Commons por Romario willamis.",
       date: "17/02/2021",
       source: "Marcus Carvalho, O Quilombo de Malunguinho: O Rei das Matas de Pernambuco, em Liberdade por um fio: história dos quilombos no Brasil · Wikimedia Commons",
       sourceUrl: "https://commons.wikimedia.org/wiki/File:IMG-20210217-WA0034.jpg",
