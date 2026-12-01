@@ -60,3 +60,26 @@
   .topbar .topbar-quick-actions{margin-left:auto;margin-right:3px}
   .topbar .site-menu{margin-left:0}
 }
+
+
+/* Abertura fotográfica documental: proporção original 4:3, sem corte ou sobreposição. */
+.guide-hero{min-height:0;height:auto;overflow:visible;background:transparent;display:flex;flex-direction:column;gap:0}
+.guide-photo-figure{width:100%;max-width:960px;margin:0 auto 26px;padding:0;background:#F3EBDD;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.guide-photo-figure>a{display:block;line-height:0;background:#E9DDCB}
+.guide-photo-figure img{position:static;display:block;width:100%;height:auto;max-width:100%;object-fit:contain;object-position:center;aspect-ratio:4/3}
+.guide-photo-credit{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:0;padding:12px 15px;color:var(--muted);font-size:12px;line-height:1.6}
+.guide-photo-reference{display:inline-flex;flex-wrap:wrap;gap:8px;align-items:center}
+.guide-photo-reference a{color:var(--terra);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.guide-hero-shade{display:none}
+.guide-hero-copy{position:static;max-width:850px;padding:0 clamp(0px,2vw,18px) 8px;color:var(--brown-deep)}
+.guide-hero-copy .guide-kicker{color:var(--green)}
+.guide-hero h1{color:var(--brown-deep);margin:10px 0}
+.guide-hero h1 em{color:var(--terra)}
+.guide-hero-copy p{color:var(--text)}
+@media(max-width:650px){
+ .guide-photo-figure{width:100%;margin-bottom:20px;border-radius:3px}
+ .guide-photo-credit{padding:10px 11px;font-size:11px;line-height:1.55}
+ .guide-hero-copy{padding:0 2px 6px}
+ .guide-hero h1{font-size:clamp(34px,9vw,44px);line-height:1.04}
+ .guide-hero-copy p{font-size:13px;line-height:1.55;max-width:42ch}
+}
