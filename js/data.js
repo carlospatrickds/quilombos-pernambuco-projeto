@@ -72,12 +72,49 @@ export const MUNICIPAL_EDITORIAL_DATA = {
 // Cada item deve informar categoria, título, descrição, autoria, data, fonte,
 // licença/autorização e URL do material, conforme aplicável.
 export const MUNICIPAL_ARCHIVES = {
-  // Exemplo:
-  // "2600000": [{
-  //   type: "photograph", title: "Título do registro",
-  //   description: "Descrição e contexto", author: "Autoria",
-  //   date: "AAAA-MM-DD", source: "Instituição ou acervo",
-  //   sourceUrl: "https://...", license: "Licença ou autorização",
-  //   licenseUrl: "https://...", url: "https://...", thumbnail: "https://..."
-  // }]
+  // Olinda — registros vinculados especificamente à comunidade Nação Xambá.
+  "2609600": [
+    {
+      type: "photograph",
+      title: "Polo Xambá — registro da comunidade Nação Xambá",
+      description: "Registro do Quilombo Urbano no Bairro de Xambá. Fotografia identificada na fonte como integrante do conjunto de imagens do Polo Xambá.",
+      author: "Sandro Barros / Prefeitura de Olinda (crédito informado na descrição do arquivo)",
+      date: "14/02/2018, 15h38",
+      source: "Prefeitura de Olinda · Wikimedia Commons",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:14.02.18_Polo_Xamb%C3%A1_(38459185470).jpg",
+      license: "CC BY 2.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
+      url: "https://commons.wikimedia.org/wiki/Special:Redirect/file/14.02.18_Polo_Xamb%C3%A1_(38459185470).jpg",
+      thumbnail: "https://commons.wikimedia.org/wiki/Special:FilePath/14.02.18_Polo_Xamb%C3%A1_(38459185470).jpg?width=1200"
+    },
+    {
+      type: "photograph",
+      title: "Polo Xambá — registro da comunidade Nação Xambá",
+      description: "Registro do Quilombo Urbano no Bairro de Xambá. Fotografia identificada na fonte como integrante do conjunto de imagens do Polo Xambá.",
+      author: "Sandro Barros / Prefeitura de Olinda (crédito informado na descrição do arquivo)",
+      date: "14/02/2018, 15h34",
+      source: "Prefeitura de Olinda · Wikimedia Commons",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:14.02.18_Polo_Xamb%C3%A1_(39558174174).jpg",
+      license: "CC BY 2.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
+      url: "https://commons.wikimedia.org/wiki/Special:Redirect/file/14.02.18_Polo_Xamb%C3%A1_(39558174174).jpg",
+      thumbnail: "https://commons.wikimedia.org/wiki/Special:FilePath/14.02.18_Polo_Xamb%C3%A1_(39558174174).jpg?width=1200"
+    }
+  ],
+  // Camaragibe — imagem de representação geográfica vinculada ao Quilombo do Catucá.
+  "2603454": [
+    {
+      type: "photograph",
+      title: "Representação geográfica do Quilombo do Catucá",
+      description: "Imagem de representação geográfica do Quilombo do Catucá. Não se trata de fotografia contemporânea da comunidade.",
+      author: "Marcus Carvalho (autoria indicada na página do arquivo; histórico de carregamento também registra crédito de origem a Dayanne Gomes)",
+      date: "17/02/2021",
+      source: "Wikimedia Commons",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:IMG-20210217-WA0034.jpg",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/deed.pt_BR",
+      url: "https://commons.wikimedia.org/wiki/Special:Redirect/file/IMG-20210217-WA0034.jpg",
+      thumbnail: "https://commons.wikimedia.org/wiki/Special:FilePath/IMG-20210217-WA0034.jpg"
+    }
+  ]
 };
