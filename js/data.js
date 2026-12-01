@@ -77,7 +77,7 @@ export const MUNICIPAL_ARCHIVES = {
     {
       type: "photograph",
       title: "Polo Xambá — registro da comunidade Nação Xambá",
-      description: "Registro do Quilombo Urbano no Bairro de Xambá. Fotografia identificada na fonte como integrante do conjunto de imagens do Polo Xambá.",
+      description: "Registro do Quilombo Urbano no Bairro de Xambá. A descrição do Commons credita Sandro Barros / Prefeitura de Olinda; os metadados EXIF também identificam Weverton Mello como autor e SECOM como titular do copyright. A divergência foi mantida para transparência.",
       author: "Sandro Barros / Prefeitura de Olinda (crédito informado na descrição do arquivo)",
       date: "14/02/2018, 15h38",
       source: "Prefeitura de Olinda · Wikimedia Commons",
