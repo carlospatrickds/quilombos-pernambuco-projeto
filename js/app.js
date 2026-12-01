@@ -163,20 +163,17 @@ async function start() {
         geo.features.forEach(feature => walk(feature.geometry.coordinates));
         if (!bounds.isEmpty()) {
           const desktop = window.matchMedia('(min-width: 701px)').matches;
-          const mapHeight = map.getContainer().clientHeight;
+          // Recalcula as dimensões reais do contêiner antes do enquadramento.
+          // O zoom adicional anterior aproximava excessivamente o mapa e deixava
+          // apenas uma pequena parte de Pernambuco visível em telas desktop.
+          map.resize();
           map.fitBounds(bounds, {
-            // No desktop, aproxima Pernambuco para uma escala visual próxima
-            // de 500 km e reposiciona o território 40% para cima no quadro,
-            // mantendo-o na mesma faixa vertical da visualização do Brasil.
             padding: desktop
-              ? { top: 55, right: 55, bottom: 55 + mapHeight * 0.8, left: 55 }
+              ? { top: 42, right: 58, bottom: 42, left: 58 }
               : { top: 28, right: 35, bottom: 28, left: 35 },
             duration: 450,
-            maxZoom: desktop ? 9.0 : 7.5
+            maxZoom: desktop ? 7.8 : 7.5
           });
-          if (desktop) {
-            map.setZoom(Math.min(map.getZoom() + 2.5, 9.0));
-          }
         }
       }
       appliedRegion = region;
