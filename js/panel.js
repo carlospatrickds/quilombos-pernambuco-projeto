@@ -579,7 +579,18 @@ export function openMunicipality(feature) {
           image.src = record.thumbnail || record.url;
           image.alt = record.title || 'Imagem do acervo municipal';
           image.loading = 'lazy';
-          article.append(image);
+          if (record.url) {
+            const imageLink = document.createElement('a');
+            imageLink.className = 'archive-image-link';
+            imageLink.href = record.url;
+            imageLink.target = '_blank';
+            imageLink.rel = 'noopener noreferrer';
+            imageLink.setAttribute('aria-label', 'Ampliar imagem: ' + (record.title || 'registro do acervo'));
+            imageLink.append(image);
+            article.append(imageLink);
+          } else {
+            article.append(image);
+          }
         }
         const title = document.createElement('h4');
         title.textContent = record.title || 'Registro sem título';
