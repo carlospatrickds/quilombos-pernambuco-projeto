@@ -112,6 +112,14 @@ function render() {
   if(!matches.length) results.append(make("div","audiovisual-empty","Nenhuma produção corresponde aos filtros selecionados."));
   else matches.forEach(item=>results.append(renderCard(item)));
   count.textContent=matches.length+" "+(matches.length===1?"produção":"produções");
+  const targetId=decodeURIComponent(window.location.hash.slice(1));
+  if(targetId){
+    const target=matches.find(item=>item.id===targetId);
+    if(target){
+      const card=results.querySelector('[data-record-id="'+CSS.escape(targetId)+'"]');
+      if(card) requestAnimationFrame(()=>card.scrollIntoView({behavior:"smooth",block:"start"}));
+    }
+  }
 }
 Object.values(filters).forEach(select=>select.addEventListener("change",render));
 document.getElementById("clear-audiovisual-filters").addEventListener("click",()=>{
