@@ -1,4 +1,4 @@
-import { MUNICIPAL_DATA } from './data.js?v=20261127-ibge-comunidades-v111';
+import { MUNICIPAL_DATA, MUNICIPAL_ARCHIVES } from './data.js?v=20261201-acervo-municipal-v1';
 import { DATA_STATUS } from './config.js';
 import { FCP_BY_IBGE_COMMUNITY } from '../data/certificacoes-fcp-piloto-itacuruba.js';
 import { FCP_MATCHES_BY_IBGE_COMMUNITY, FCP_MATCHES_SOURCE } from '../data/certificacoes-fcp-cruzamento-pernambuco-2025.js?v=20261128-fcp-base-v1';
@@ -554,20 +554,76 @@ export function openMunicipality(feature) {
   $('#history-copy').textContent = agresteRecord
     ? 'As informações históricas das comunidades vinculadas a este município ainda não estão disponíveis. Conteúdo em levantamento documental.'
     : (data.history || DATA_STATUS.history);
-  $('#gallery').innerHTML = '';
-  if (data.photos?.length) {
-    data.photos.forEach(photo => {
-      const figure = document.createElement('figure');
-      const img = document.createElement('img');
-      img.src = photo.url;
-      img.alt = photo.caption || `Registro de ${name}`;
-      const caption = document.createElement('figcaption');
-      caption.textContent = photo.caption || '';
-      figure.append(img, caption);
-      $('#gallery').append(figure);
-    });
-  } else {
-    $('#gallery').innerHTML = '<div class="gallery-empty"><span>▧</span><p>Fotografias, documentos e registros serão adicionados após seleção e autorização das fontes.</p></div>';
+  const archiveSection = $('#municipal-archive-section');
+  const hasCensusCommunities = Number(censusCommunities?.communitiesDeclared || 0) > 0;
+  const hasResearchCommunities = Number(agresteRecord?.count || 0) > 0;
+  const hasCommunityPresence = hasCensusCommunities || hasResearchCommunities;
+  archiveSection.hidden = !hasCommunityPresence;
+  $('#gallery').replaceChildren();
+  if (hasCommunityPresence) {
+    const records = MUNICIPAL_ARCHIVES[id] || [];
+    if (records.length) {
+      records.forEach(record => {
+        const article = document.createElement('article');
+        article.className = 'archive-record';
+        const typeLabels = {
+          photograph: 'Fotografia', video: 'Documentário ou vídeo',
+          document: 'Documento histórico', oral: 'Registro oral', other: 'Outro registro'
+        };
+        const category = document.createElement('span');
+        category.className = 'archive-record-type';
+        category.textContent = typeLabels[record.type] || 'Registro';
+        article.append(category);
+        if (record.thumbnail || (record.type === 'photograph' && record.url)) {
+          const image = document.createElement('img');
+          image.src = record.thumbnail || record.url;
+          image.alt = record.title || 'Imagem do acervo municipal';
+          image.loading = 'lazy';
+          article.append(image);
+        }
+        const title = document.createElement('h4');
+        title.textContent = record.title || 'Registro sem título';
+        article.append(title);
+        if (record.description) {
+          const description = document.createElement('p');
+          description.textContent = record.description;
+          article.append(description);
+        }
+        const metadata = [record.author, record.date, record.source, record.license].filter(Boolean);
+        if (metadata.length) {
+          const details = document.createElement('small');
+          details.textContent = metadata.join(' · ');
+          article.append(details);
+        }
+        if (record.url) {
+          const link = document.createElement('a');
+          link.href = record.url;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          link.textContent = record.type === 'video' ? 'Assistir ou acessar vídeo ↗' : 'Acessar registro ↗';
+          article.append(link);
+        }
+        if (record.sourceUrl) {
+          const source = document.createElement('a');
+          source.href = record.sourceUrl;
+          source.target = '_blank';
+          source.rel = 'noopener noreferrer';
+          source.textContent = 'Consultar fonte ↗';
+          article.append(source);
+        }
+        if (record.licenseUrl) {
+          const license = document.createElement('a');
+          license.href = record.licenseUrl;
+          license.target = '_blank';
+          license.rel = 'noopener noreferrer';
+          license.textContent = 'Condições de uso ↗';
+          article.append(license);
+        }
+        $('#gallery').append(article);
+      });
+    } else {
+      $('#gallery').innerHTML = '<div class="gallery-empty"><span>▧</span><p>O acervo deste município está em formação. Os registros serão incluídos após identificação das fontes e verificação das condições de uso.</p></div>';
+    }
   }
 
   const populationSource = data.populationTotalSource;
