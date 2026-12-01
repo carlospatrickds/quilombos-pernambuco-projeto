@@ -629,7 +629,7 @@ export function openMunicipality(feature) {
           licenseInfo.href = record.libraryUrl;
           licenseInfo.setAttribute('aria-label', 'Consultar autoria, licença e informações completas na Biblioteca Visual');
           licenseInfo.title = 'Ver autoria e licença na Biblioteca Visual';
-          licenseInfo.innerHTML = '<span aria-hidden="true">CC</span>';
+          licenseInfo.textContent = 'Creative Commons';
           article.append(licenseInfo);
         }
         if (record.licenseUrl) {
