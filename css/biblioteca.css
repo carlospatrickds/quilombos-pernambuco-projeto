@@ -50,3 +50,7 @@
 .sankofa-audio-button:hover,.sankofa-audio-button[aria-pressed="true"]{background:rgba(102,117,79,.10);border-color:var(--green);color:var(--green)}
 .pronunciation-lucide{width:16px;height:16px;flex:0 0 16px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .sankofa-pronunciation-detail{margin:0 0 7px!important;color:var(--muted)!important;font-size:11px!important;line-height:1.5!important}
+
+/* Registros comunitários: preservar proporção integral das imagens originais. */
+.photo-library-image-preserve{display:flex;align-items:center;justify-content:center;min-height:220px;height:auto;padding:10px;background:#E9DDCB}
+.photo-library-image-preserve img{display:block;width:auto;height:auto;max-width:100%;max-height:520px;min-height:0;object-fit:contain}
