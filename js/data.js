@@ -104,7 +104,8 @@ export const MUNICIPAL_ARCHIVES = {
     }
   ],
   // Camaragibe — imagem de representação geográfica vinculada ao Quilombo do Catucá.
-  "2603454": [
+  // Goiana — representação geográfica histórica do Quilombo do Catucá.
+  "2606200": [
     {
       type: "historical-map",
       title: "O Quilombo de Catucá",
