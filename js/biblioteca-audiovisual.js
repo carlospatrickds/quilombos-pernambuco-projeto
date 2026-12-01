@@ -85,15 +85,17 @@ function renderCard(item) {
   actions.append(watch,embed);
   body.append(actions);
   const credit=make("div","audiovisual-credit");
-  credit.append(document.createTextNode("Realização: "+item.creators.join(", ")+". "));
+  credit.append(document.createTextNode("Autoria/produção: "+item.production+". Créditos individuais: "+item.individualCredits+" "));
   credit.append(document.createTextNode("Fonte do vídeo: "));
   const source=document.createElement("a");source.href=item.sourceUrl;source.target="_blank";source.rel="noopener noreferrer";source.textContent=item.source;
   credit.append(source);
-  if(item.editorialReferenceUrl){
-    credit.append(document.createTextNode(" · Referência de catalogação: "));
-    const ref=document.createElement("a");ref.href=item.editorialReferenceUrl;ref.target="_blank";ref.rel="noopener noreferrer";ref.textContent=item.editorialReference;credit.append(ref);
+  const reference=make("p","audiovisual-reference",item.reference);
+  body.append(credit,reference);
+  if(item.ebook?.pedagogicalConnection){
+    const pedagogy=make("div","audiovisual-pedagogy");
+    pedagogy.append(make("strong","","Conexão pedagógica para o e-book"),make("p","",item.ebook.pedagogicalConnection));
+    body.append(pedagogy);
   }
-  body.append(credit);
   card.append(media,body);
   return card;
 }
