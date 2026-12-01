@@ -678,3 +678,7 @@ body.territory-visual-open{overflow:hidden}
 .archive-record p{margin:0;color:#3d342b;font-size:12px;line-height:1.55}
 .archive-record small{color:#705f4b;font-size:10px;line-height:1.5}
 .archive-record a{width:fit-content;color:#783f32;font-size:11px;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+
+/* Imagens do acervo municipal: link de ampliação e proporção integral. */
+.archive-image-link{display:block;width:fit-content;max-width:100%;cursor:zoom-in}
+.archive-image-link img{max-width:100%;height:auto;max-height:360px;object-fit:contain;object-position:left center}
