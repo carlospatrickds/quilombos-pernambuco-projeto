@@ -52,11 +52,3 @@
 .guide-target-pulse{border-radius:3px;animation:guideConceptPulse 2.4s ease-in-out 1}
 @keyframes guideConceptPulse{0%,100%{background:transparent;filter:none}22%{background:rgba(120,63,50,.20);filter:brightness(.88)}48%{background:rgba(120,63,50,.04);filter:brightness(1.08)}72%{background:rgba(120,63,50,.16);filter:brightness(.92)}}
 @media(prefers-reduced-motion:reduce){.guide-target-pulse{animation:none;background:rgba(120,63,50,.12)}}
-
-/* Cabeçalho da página "Como ler o Atlas": mantém o retorno ao início próximo à marca. */
-.topbar .topbar-quick-actions{margin-left:clamp(22px,4vw,58px);margin-right:auto;flex:0 0 auto}
-.topbar .site-menu{margin-left:auto}
-@media(max-width:650px){
-  .topbar .topbar-quick-actions{margin-left:auto;margin-right:2px}
-  .topbar .site-menu{margin-left:0}
-}
