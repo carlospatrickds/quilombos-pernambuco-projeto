@@ -37,6 +37,7 @@ function make(tag,className,text) {
 function renderCard(item) {
   const card=make("article","audiovisual-card");
   card.dataset.recordId=item.id;
+  card.id=item.id;
   const media=make("div","audiovisual-media");
   const thumb=document.createElement("img");
   thumb.className="audiovisual-thumbnail";
