@@ -85,7 +85,7 @@ export const MUNICIPAL_ARCHIVES = {
       sourceUrl: "https://commons.wikimedia.org/wiki/File:14.02.18_Polo_Xamb%C3%A1_(38459185470).jpg",
       license: "CC BY 2.0",
       licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
-      libraryUrl: "biblioteca.html#foto-nacao-xamba-1",
+      libraryUrl: "biblioteca.html#foto-fachada-museu-mae-biu",
       url: "https://commons.wikimedia.org/wiki/Special:Redirect/file/14.02.18_Polo_Xamb%C3%A1_(38459185470).jpg",
       thumbnail: "https://commons.wikimedia.org/wiki/Special:FilePath/14.02.18_Polo_Xamb%C3%A1_(38459185470).jpg?width=1200"
     },
@@ -100,7 +100,7 @@ export const MUNICIPAL_ARCHIVES = {
       sourceUrl: "https://commons.wikimedia.org/wiki/File:14.02.18_Polo_Xamb%C3%A1_(39558174174).jpg",
       license: "CC BY 2.0",
       licenseUrl: "https://creativecommons.org/licenses/by/2.0/",
-      libraryUrl: "biblioteca.html#foto-nacao-xamba-2",
+      libraryUrl: "biblioteca.html#foto-fachada-museu-mae-biu",
       url: "https://commons.wikimedia.org/wiki/Special:Redirect/file/14.02.18_Polo_Xamb%C3%A1_(39558174174).jpg",
       thumbnail: "https://commons.wikimedia.org/wiki/Special:FilePath/14.02.18_Polo_Xamb%C3%A1_(39558174174).jpg?width=1200"
     }
