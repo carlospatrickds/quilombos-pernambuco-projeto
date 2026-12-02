@@ -99,7 +99,7 @@ export const AUDIOVISUAL_RECORDS = [
     imageCredit: "Miniatura oficial do vídeo, disponibilizada pelo YouTube. Fotograma de referência não incorporado: arquivo original não disponível nesta etapa; eventual uso depende de autorização da produção."
   },
   {
-    id: "cand omble-xamba-historia-quilombo-urbano-2012".replace(" ", ""),
+    id: "candomble-xamba-historia-quilombo-urbano-2012",
     title: "Candomblé Xambá — A História de um Quilombo Urbano (PE)",
     community: "Nação Xambá",
     locality: "Portão do Gelo",
