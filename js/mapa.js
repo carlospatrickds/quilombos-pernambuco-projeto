@@ -694,16 +694,26 @@ export function addStateLayer(map, geojson, stateData) {
   const legend = document.createElement('div');
   legend.id='state-map-legend';
   legend.className='state-map-legend ranking-legend';
-  const stateRank = [...stateData]
-    .filter(item => Number.isFinite(item.quilombolaTotal))
-    .sort((a,b) => b.quilombolaTotal - a.quilombolaTotal);
-  const stateWithoutData = stateData.filter(item => !Number.isFinite(item.quilombolaTotal));
   const formatPeople = value => new Intl.NumberFormat('pt-BR').format(value);
   const rankColor = value => value > 45952 ? '#783F32' : value > 23020 ? '#965B49' : value > 14626 ? '#B98570' : value > 6580 ? '#D7B5A0' : '#E8D6C7';
-  legend.innerHTML = '<strong>Ranking · população quilombola</strong>' +
-    stateRank.map((item,index) => '<span class="ranking-row"><b class="ranking-position">'+(index+1)+'</b><i style="background:'+rankColor(item.quilombolaTotal)+'"></i><span class="ranking-name">'+item.name+'</span><strong class="ranking-value">'+formatPeople(item.quilombolaTotal)+'</strong></span>').join('') +
-    stateWithoutData.map(item => '<span class="ranking-row ranking-no-data"><b class="ranking-position">—</b><i></i><span class="ranking-name">'+item.name+'</span><strong class="ranking-value">Sem dado</strong></span>').join('') +
-    '<small>Unidades da Federação · Pessoas · Censo 2022 · SIDRA 9578</small>';
+  function renderStateRanking(region) {
+    const northeastCodes = new Set(['21','22','23','24','25','26','27','28','29']);
+    const scoped = region === 'nordeste'
+      ? stateData.filter(item => northeastCodes.has(String(item.ibge).padStart(2,'0')))
+      : stateData;
+    const stateRank = [...scoped].filter(item => Number.isFinite(item.quilombolaTotal))
+      .sort((a,b) => b.quilombolaTotal - a.quilombolaTotal);
+    const stateWithoutData = scoped.filter(item => !Number.isFinite(item.quilombolaTotal));
+    const title = region === 'nordeste' ? 'Ranking · estados do Nordeste' : 'Ranking · população quilombola';
+    const sourceLabel = region === 'nordeste' ? 'Estados do Nordeste' : 'Unidades da Federação';
+    legend.innerHTML = '<strong>'+title+'</strong>' +
+      stateRank.map((item,index) => '<span class="ranking-row"><b class="ranking-position">'+(index+1)+'</b><i style="background:'+rankColor(item.quilombolaTotal)+'"></i><span class="ranking-name">'+item.name+'</span><strong class="ranking-value">'+formatPeople(item.quilombolaTotal)+'</strong></span>').join('') +
+      stateWithoutData.map(item => '<span class="ranking-row ranking-no-data"><b class="ranking-position">—</b><i></i><span class="ranking-name">'+item.name+'</span><strong class="ranking-value">Sem dado</strong></span>').join('') +
+      '<small>'+sourceLabel+' · Pessoas · Censo 2022 · SIDRA 9578</small>';
+  }
+  legend.dataset.renderRanking = 'true';
+  legend._renderRanking = renderStateRanking;
+  renderStateRanking('brasil');
   document.querySelector('.map-stage').append(legend);
   map.on('click','estados-fill',event=>{
     const feature=event.features?.[0]; if(!feature)return;
@@ -751,7 +761,10 @@ export function showStateView(map, region) {
   if(search) search.style.display=region==='pernambuco'?'':'none';
   if(reset) reset.style.display=region==='pernambuco'?'':'none';
   const legend=document.querySelector('#state-map-legend');
-  if(legend) legend.style.display=region==='pernambuco'?'none':'grid';
+  if(legend) {
+    legend.style.display=region==='pernambuco'?'none':'grid';
+    if(typeof legend._renderRanking==='function') legend._renderRanking(region);
+  }
   document.querySelectorAll('.map-footer .legend').forEach(item=>item.style.display=region==='pernambuco'?'flex':'none');
   const title=document.querySelector('.map-toolbar h2');
   if(title) title.textContent=region==='brasil'?'Brasil — população quilombola':region==='nordeste'?'Nordeste — população quilombola':'Municípios de Pernambuco';
