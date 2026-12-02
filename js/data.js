@@ -77,6 +77,7 @@ export const MUNICIPAL_ARCHIVES = {
     {
       type: "photograph",
       title: "Polo Xambá — manifestação cultural da comunidade Nação Xambá",
+      communityGroup: "Nação Xambá",
       description: "Registro de manifestação cultural da Nação Xambá, quilombo urbano localizado em Olinda, Pernambuco. A fotografia documenta a presença e as expressões culturais da comunidade.",
       author: "Sandro Barros / Prefeitura de Olinda (crédito informado na descrição do arquivo)",
       date: "14/02/2018, 15h38",
@@ -91,6 +92,7 @@ export const MUNICIPAL_ARCHIVES = {
     {
       type: "photograph",
       title: "Polo Xambá — território e identidade da Nação Xambá",
+      communityGroup: "Nação Xambá",
       description: "Registro de manifestação pública da Nação Xambá, quilombo urbano localizado em Olinda, Pernambuco. A imagem integra o conjunto de registros fotográficos do Polo Xambá.",
       author: "Sandro Barros / Prefeitura de Olinda (crédito informado na descrição do arquivo)",
       date: "14/02/2018, 15h34",
