@@ -195,7 +195,7 @@ export function initCommunityRanking(getFeatures) {
             if (!record.href) return;
             const link = document.createElement('a');
             link.href = record.href;
-            link.textContent = record.linkLabel + ' ↗';
+            link.textContent = record.linkLabel + ': ' + record.title + ' ↗';
             link.className = 'community-ranking-record-link';
             if (/^https?:/i.test(record.href)) { link.target = '_blank'; link.rel = 'noopener noreferrer'; }
             item.append(link);
