@@ -39,3 +39,39 @@
 .audiovisual-pedagogy strong{color:var(--green)}
 .audiovisual-pedagogy p{margin:5px 0 0}
 .audiovisual-card{scroll-margin-top:24px}
+
+/* Cards de descoberta e fichas documentais individuais. */
+.audiovisual-fiches-heading{margin:42px 0 18px;padding-top:24px;border-top:1px solid var(--line)}
+.audiovisual-fiches-heading h2{margin:7px 0;color:var(--brown-deep);font:500 30px Fraunces,Georgia,serif}
+.audiovisual-fiches-heading p{margin:0;color:var(--muted);font-size:13px;line-height:1.6}
+.audiovisual-card{grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:0}
+.audiovisual-card .audiovisual-media{min-height:250px}
+.audiovisual-card .audiovisual-thumbnail{min-height:250px}
+.audiovisual-card .audiovisual-card-body{display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.audiovisual-card .audiovisual-button{margin-top:10px}
+.audiovisual-fiches{display:grid;gap:26px}
+.audiovisual-fiche{scroll-margin-top:22px;padding:24px;background:rgba(248,244,235,.76);border:1px solid var(--line)}
+.audiovisual-fiche-heading{margin-bottom:18px}
+.audiovisual-fiche-heading h3{margin:8px 0;color:var(--brown-deep);font:500 clamp(26px,3vw,36px)/1.15 Fraunces,Georgia,serif}
+.audiovisual-fiche-layout{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:24px}
+.audiovisual-fiche-visual{min-width:0}
+.audiovisual-fiche-visual img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#30251D}
+.audiovisual-image-credit{margin:7px 0;color:var(--muted);font-size:10px;line-height:1.5}
+.audiovisual-fiche-body h4,.audiovisual-player-section h4{margin:0 0 9px;color:var(--brown-deep);font:500 21px Fraunces,Georgia,serif}
+.audiovisual-synopsis{margin:0;color:var(--text);font-size:13px;line-height:1.75}
+.audiovisual-detail-list{margin:18px 0 0}
+.audiovisual-detail-row{display:grid;grid-template-columns:minmax(125px,.7fr) minmax(0,1.3fr);gap:12px;padding:8px 0;border-top:1px solid var(--line)}
+.audiovisual-detail-row dt{color:var(--green);font-size:10px;font-weight:700;letter-spacing:.4px;text-transform:uppercase}
+.audiovisual-detail-row dd{margin:0;color:var(--text);font-size:11px;line-height:1.55;overflow-wrap:anywhere}
+.audiovisual-player-section{margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+.audiovisual-player-section .audiovisual-player{margin-top:12px}
+.audiovisual-player-section .audiovisual-actions{margin-top:12px}
+.audiovisual-reference{overflow-wrap:anywhere}
+@media(max-width:700px){
+ .audiovisual-card{grid-template-columns:1fr}
+ .audiovisual-card .audiovisual-media,.audiovisual-card .audiovisual-thumbnail{min-height:210px;max-height:280px}
+ .audiovisual-fiche{padding:17px}
+ .audiovisual-fiche-layout{grid-template-columns:1fr;gap:15px}
+ .audiovisual-fiche-visual img{max-height:260px}
+ .audiovisual-detail-row{grid-template-columns:1fr;gap:3px}
+}
