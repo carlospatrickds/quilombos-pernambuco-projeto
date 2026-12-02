@@ -811,9 +811,9 @@ export function addMacroRegionLayer(map,geojson) {
   legend.className='state-map-legend ranking-legend';
   const regionRank=[...MACROREGIONS_CENSUS_2022].sort((a,b)=>b.quilombolaTotal-a.quilombolaTotal);
   const formatPeople=value=>new Intl.NumberFormat('pt-BR').format(value);
-  const rankColor=value=>value>45952?'#783F32':value>23020?'#965B49':value>14626?'#B98570':value>6580?'#D7B5A0':'#E8D6C7';
+  const regionColors={'Norte':'#B98570','Nordeste':'#783F32','Sudeste':'#B98570','Sul':'#E8D6C7','Centro-Oeste':'#D7B5A0'};
   legend.innerHTML='<strong>Ranking · população quilombola</strong>'+
-    regionRank.map((item,index)=>'<span class="ranking-row"><b class="ranking-position">'+(index+1)+'</b><i style="background:'+rankColor(item.quilombolaTotal)+'"></i><span class="ranking-name">'+item.name+'</span><strong class="ranking-value">'+formatPeople(item.quilombolaTotal)+'</strong></span>').join('')+
+    regionRank.map((item,index)=>'<span class="ranking-row"><b class="ranking-position">'+(index+1)+'</b><i style="background:'+regionColors[item.name]+'"></i><span class="ranking-name">'+item.name+'</span><strong class="ranking-value">'+formatPeople(item.quilombolaTotal)+'</strong></span>').join('')+
     '<small>Grandes Regiões · Pessoas · Censo 2022 · SIDRA 9578</small>';
   document.querySelector('.map-stage').append(legend);
   map.on('click','grandes-regioes-fill',event=>{
