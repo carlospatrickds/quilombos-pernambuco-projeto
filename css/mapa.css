@@ -216,3 +216,80 @@
   }
   .map-footer{padding-top:9px;gap:10px}
 }
+
+
+/* Modal de ranking municipal e relação nominal de comunidades. */
+.community-ranking-trigger{
+  display:inline-flex;align-items:center;gap:9px;white-space:nowrap;
+  padding:10px 13px;border:1px solid rgba(120,63,50,.38);
+  background:#783F32;color:#FBF8F1;font:600 11px "DM Sans",sans-serif;
+  cursor:pointer;transition:background .18s ease,border-color .18s ease;
+}
+.community-ranking-trigger:hover,.community-ranking-trigger:focus-visible{background:#5F3028;border-color:#5F3028}
+.community-ranking-trigger[hidden]{display:none!important}
+.community-ranking-trigger span{font-size:14px}
+.community-ranking-open{overflow:hidden}
+.community-ranking-modal{position:fixed;z-index:1600;inset:0;display:grid;place-items:center;padding:22px}
+.community-ranking-modal[hidden]{display:none!important}
+.community-ranking-backdrop{position:absolute;inset:0;width:100%;height:100%;border:0;background:rgba(35,28,23,.62);backdrop-filter:blur(4px);cursor:default}
+.community-ranking-dialog{
+  position:relative;z-index:1;display:flex;flex-direction:column;
+  width:min(900px,100%);max-height:min(88dvh,900px);overflow:hidden;
+  background:#FBF8F1;border:1px solid rgba(61,37,0,.22);
+  box-shadow:0 22px 80px rgba(0,0,0,.28);color:#3D2500;
+}
+.community-ranking-header{display:flex;justify-content:space-between;gap:20px;padding:24px 26px 18px;background:#F1E5D3;border-bottom:1px solid rgba(61,37,0,.13)}
+.community-ranking-kicker{color:#806C57;font-size:9px;font-weight:700;letter-spacing:1.5px}
+.community-ranking-header h2{margin:7px 0 6px;font:500 27px/1.15 Georgia,serif;color:#3D2500}
+.community-ranking-header p{margin:0;color:#6B5B49;font-size:12px;line-height:1.55}
+.community-ranking-close{flex:0 0 36px;width:36px;height:36px;border:1px solid rgba(61,37,0,.2);background:#FBF8F1;color:#783F32;font-size:25px;line-height:1;cursor:pointer}
+.community-ranking-tools{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 26px 10px}
+.community-ranking-search{display:flex;align-items:center;gap:9px;flex:1;max-width:440px;padding:9px 12px;border:1px solid rgba(61,37,0,.2);background:#fffdf8;color:#806C57}
+.community-ranking-search input{width:100%;border:0;outline:0;background:transparent;color:#3D2500;font:12px "DM Sans",sans-serif}
+.community-ranking-total{color:#806C57;font-size:10px;white-space:nowrap}
+.community-ranking-legend{display:flex;flex-wrap:wrap;gap:8px 18px;padding:0 26px 12px;color:#786A59;font-size:10px}
+.community-ranking-legend span{display:inline-flex;align-items:center;gap:6px}
+.community-record-dot,.community-no-record-dot{width:8px;height:8px;border-radius:50%;background:#587447}
+.community-no-record-dot{background:#C9BBA9}
+.community-ranking-list{overflow:auto;padding:0 26px 16px;overscroll-behavior:contain}
+.community-ranking-municipality{margin:0 0 7px;border:1px solid rgba(61,37,0,.14);background:#fffdf8}
+.community-ranking-municipality summary{display:grid;grid-template-columns:34px minmax(0,1fr) auto 145px 20px;align-items:center;gap:10px;padding:12px 13px;cursor:pointer;list-style:none}
+.community-ranking-municipality summary::-webkit-details-marker{display:none}
+.community-ranking-position{color:#9B8066;font:16px Georgia,serif}
+.community-ranking-municipality-name{color:#3D2500;font-size:12px}
+.community-ranking-count{color:#783F32;font-size:11px;font-weight:700;white-space:nowrap}
+.community-ranking-source-tag{color:#8A7865;font-size:9px;text-align:right}
+.community-ranking-chevron{color:#783F32;font-size:16px;text-align:center}
+.community-ranking-municipality[open] .community-ranking-chevron{transform:rotate(45deg)}
+.community-ranking-community-list{padding:0 14px 12px 57px;border-top:1px solid rgba(61,37,0,.09)}
+.community-ranking-community{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:11px 0;border-bottom:1px solid rgba(61,37,0,.09)}
+.community-ranking-community:last-child{border-bottom:0}
+.community-ranking-community>strong{color:#3D2500;font-size:11px;line-height:1.4}
+.community-ranking-community>small{grid-column:1;color:#8A7865;font-size:9px}
+.community-ranking-record-status{grid-column:2;grid-row:1/3;align-self:center;display:flex;align-items:center;gap:6px;color:#806C57;font-size:9px;text-align:right}
+.community-ranking-record-status:before{content:"";width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#C9BBA9}
+.community-ranking-record-status.has-record{color:#4F7040;font-weight:700}
+.community-ranking-record-status.has-record:before{background:#587447}
+.community-ranking-record-link{grid-column:1/-1;width:max-content;max-width:100%;color:#783F32;font-size:10px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.community-ranking-source-limitation,.community-ranking-empty{margin:12px 0;padding:13px;background:#F3EBDD;border-left:2px solid #A85D43;color:#685744;font-size:11px;line-height:1.6}
+.community-ranking-footer{padding:12px 26px 16px;background:#F1E5D3;border-top:1px solid rgba(61,37,0,.13)}
+.community-ranking-footer p{margin:3px 0;color:#786A59;font-size:9px;line-height:1.5}
+@media(max-width:720px){
+ .community-ranking-trigger{padding:9px 10px;font-size:10px}
+ .community-ranking-modal{padding:8px}
+ .community-ranking-dialog{max-height:94dvh}
+ .community-ranking-header{padding:17px 16px 13px}
+ .community-ranking-header h2{font-size:22px}
+ .community-ranking-tools{padding:12px 16px 9px}
+ .community-ranking-legend{padding:0 16px 10px;gap:6px 12px;font-size:9px}
+ .community-ranking-list{padding:0 12px 12px}
+ .community-ranking-municipality summary{grid-template-columns:25px minmax(0,1fr) auto 17px;gap:6px;padding:11px 8px}
+ .community-ranking-source-tag{grid-column:2;grid-row:2;text-align:left}
+ .community-ranking-chevron{grid-column:4;grid-row:1/3}
+ .community-ranking-count{font-size:10px}
+ .community-ranking-community-list{padding-left:12px}
+ .community-ranking-community{grid-template-columns:1fr;gap:5px}
+ .community-ranking-record-status{grid-column:1;grid-row:auto;text-align:left}
+ .community-ranking-record-link{grid-column:1}
+ .community-ranking-footer{padding:10px 15px}
+}
