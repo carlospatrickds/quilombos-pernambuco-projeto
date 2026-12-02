@@ -27,20 +27,21 @@
 
 /* Legenda temática das cinco mesorregiões pernambucanas */
 .mesoregion-legend{
-  display:flex;align-items:center;flex-wrap:wrap;gap:9px 18px;
+  display:grid;grid-template-columns:minmax(0,1fr);gap:6px;
   margin:12px 0 2px;padding:12px 14px;
   background:rgba(233,221,203,.58);border:1px solid rgba(61,37,0,.13);
   color:#5C4A38;font-size:10px;
 }
-.mesoregion-legend>strong{width:100%;color:#3D2500;font-size:11px;font-weight:700}
-.mesoregion-legend-item{display:flex;align-items:center;gap:7px;min-width:210px}
+.mesoregion-legend>strong{width:100%;color:#3D2500;font-size:11px;font-weight:700;margin-bottom:3px}
+.mesoregion-legend-item{display:grid;grid-template-columns:20px 13px minmax(160px,1fr) auto;align-items:center;gap:8px;min-width:0;max-width:560px}
+.mesoregion-rank{color:#8B7761;font-size:10px;text-align:right}
 .mesoregion-swatch{display:inline-block;flex:0 0 13px;width:13px;height:13px;border:1px solid rgba(61,37,0,.16)}
 .mesoregion-name{flex:1}
 .mesoregion-legend-item strong{font-variant-numeric:tabular-nums;color:#3D2500;font-size:10px}
-.mesoregion-legend>small{width:100%;color:#806C57;font-size:9px}
+.mesoregion-legend>small{width:100%;color:#806C57;font-size:9px;margin-top:3px}
 @media(max-width:720px){
- .mesoregion-legend{display:grid;grid-template-columns:1fr;gap:8px}
- .mesoregion-legend-item{min-width:0}
+ .mesoregion-legend{display:grid;grid-template-columns:1fr;gap:7px}
+ .mesoregion-legend-item{grid-template-columns:18px 12px minmax(0,1fr) auto;min-width:0;max-width:none;gap:6px}
 }
 
 
