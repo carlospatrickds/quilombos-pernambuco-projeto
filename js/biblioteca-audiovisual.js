@@ -1,6 +1,7 @@
-import { AUDIOVISUAL_RECORDS } from "../data/biblioteca-audiovisual.js";
+import { AUDIOVISUAL_RECORDS } from "../data/biblioteca-audiovisual.js?v=20261202-tres-producoes-v1";
 
 const results = document.querySelector("#audiovisual-results");
+const fiches = document.querySelector("#audiovisual-fiches");
 const count = document.querySelector("#audiovisual-count");
 const filterIds = {
   municipality: "filter-municipality",
@@ -12,9 +13,10 @@ const filterIds = {
 const filters = Object.fromEntries(Object.entries(filterIds).map(([key,id]) => [key,document.getElementById(id)]));
 
 function uniqueSorted(values) {
-  return [...new Set(values)].sort((a,b) => String(a).localeCompare(String(b),"pt-BR",{numeric:true}));
+  return [...new Set(values.filter(value => value !== null && value !== undefined && value !== ""))]
+    .sort((a,b) => String(a).localeCompare(String(b),"pt-BR",{numeric:true}));
 }
-function populateFilter(select, values, allLabel) {
+function populateFilter(select, values) {
   uniqueSorted(values).forEach(value => {
     const option = document.createElement("option");
     option.value = value;
@@ -31,14 +33,30 @@ populateFilter(filters.theme,AUDIOVISUAL_RECORDS.flatMap(item=>item.themes));
 function make(tag,className,text) {
   const node=document.createElement(tag);
   if(className) node.className=className;
-  if(text!==undefined) node.textContent=text;
+  if(text!==undefined && text!==null) node.textContent=text;
   return node;
+}
+function addLink(parent,href,label,className="") {
+  const link=document.createElement("a");
+  link.href=href;
+  link.textContent=label;
+  if(className) link.className=className;
+  parent.append(link);
+  return link;
+}
+function addField(parent,label,value) {
+  if(value===null || value===undefined || value==="" || (Array.isArray(value)&&!value.length)) return;
+  const row=make("div","audiovisual-detail-row");
+  row.append(make("dt","",label));
+  row.append(make("dd","",Array.isArray(value)?value.join(", "):String(value)));
+  parent.append(row);
 }
 function renderCard(item) {
   const card=make("article","audiovisual-card");
-  card.dataset.recordId=item.id;
-  card.id=item.id;
-  const media=make("div","audiovisual-media");
+  card.id="card-"+item.id;
+  const media=make("a","audiovisual-media");
+  media.href="#"+item.id;
+  media.setAttribute("aria-label","Conhecer documentário: "+item.title);
   const thumb=document.createElement("img");
   thumb.className="audiovisual-thumbnail";
   thumb.src=item.thumbnail;
@@ -51,79 +69,115 @@ function renderCard(item) {
   body.append(make("h3","",item.title));
   body.append(make("p","audiovisual-community",item.community+" · "+item.municipality+" — "+item.state));
   const meta=make("div","audiovisual-meta");
-  [item.format,item.year,item.duration,item.platform].forEach(value=>meta.append(make("span","",String(value))));
+  [item.format,"Registro: "+item.year,item.duration,item.publicationDate].filter(Boolean)
+    .forEach(value=>meta.append(make("span","",value)));
   body.append(meta,make("p","",item.description));
-  const themes=make("div","audiovisual-themes");
-  item.themes.forEach(theme=>themes.append(make("span","audiovisual-theme",theme)));
-  body.append(themes);
-  const actions=make("div","audiovisual-actions");
-  const watch=document.createElement("a");
-  watch.className="audiovisual-button";
-  watch.href=item.url;
-  watch.target="_blank";
-  watch.rel="noopener noreferrer";
-  watch.textContent="Assistir ao documentário ↗";
-  const embed=make("button","audiovisual-button secondary","Reproduzir aqui");
-  embed.type="button";
-  embed.addEventListener("click",()=>{
-    const existing=card.querySelector(".audiovisual-player");
-    if(existing){existing.remove();embed.textContent="Reproduzir aqui";embed.setAttribute("aria-expanded","false");return;}
-    const player=make("div","audiovisual-player");
-    const iframe=document.createElement("iframe");
-    iframe.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(item.videoId)+"?autoplay=1&rel=0";
-    iframe.title="Reprodução do documentário "+item.title;
-    iframe.loading="lazy";
-    iframe.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
-    iframe.referrerPolicy="strict-origin-when-cross-origin";
-    iframe.allowFullscreen=true;
-    player.append(iframe);
-    card.append(player);
-    embed.textContent="Fechar reprodução";
-    embed.setAttribute("aria-expanded","true");
-  });
-  embed.setAttribute("aria-expanded","false");
-  actions.append(watch,embed);
-  body.append(actions);
-  const credit=make("div","audiovisual-credit");
-  credit.append(document.createTextNode("Autoria/produção: "+item.production+". Créditos individuais: "+item.individualCredits+" "));
-  credit.append(document.createTextNode("Fonte do vídeo: "));
-  const source=document.createElement("a");source.href=item.sourceUrl;source.target="_blank";source.rel="noopener noreferrer";source.textContent=item.source;
-  credit.append(source);
-  const reference=make("p","audiovisual-reference",item.reference);
-  body.append(credit,reference);
-  if(item.ebook?.pedagogicalConnection){
-    const pedagogy=make("div","audiovisual-pedagogy");
-    pedagogy.append(make("strong","","Conexão pedagógica para o e-book"),make("p","",item.ebook.pedagogicalConnection));
-    body.append(pedagogy);
-  }
+  const action=addLink(body,"#"+item.id,"Conhecer documentário","audiovisual-button");
+  action.setAttribute("aria-label","Conhecer documentário: "+item.title);
   card.append(media,body);
   return card;
 }
-function render() {
+function renderFiche(item) {
+  const fiche=make("article","audiovisual-fiche");
+  fiche.id=item.id;
+  const header=make("div","audiovisual-fiche-heading");
+  header.append(make("span","section-kicker","FICHA AUDIOVISUAL"));
+  header.append(make("h3","",item.title));
+  header.append(make("p","audiovisual-community",item.community+" · "+item.municipality+" — "+item.state));
+  fiche.append(header);
+
+  const layout=make("div","audiovisual-fiche-layout");
+  const visual=make("div","audiovisual-fiche-visual");
+  const image=document.createElement("img");
+  image.src=item.thumbnail;
+  image.alt=item.imageCredit || ("Miniatura oficial do vídeo: "+item.title);
+  image.loading="lazy";
+  image.decoding="async";
+  visual.append(image,make("p","audiovisual-image-credit",item.imageCredit));
+  const body=make("div","audiovisual-fiche-body");
+  body.append(make("h4","","Sobre a produção"));
+  body.append(make("p","audiovisual-synopsis",item.description));
+  const themes=make("div","audiovisual-themes");
+  item.themes.forEach(theme=>themes.append(make("span","audiovisual-theme",theme)));
+  body.append(themes);
+  const metadata=make("dl","audiovisual-detail-list");
+  addField(metadata,"Comunidade",item.community);
+  addField(metadata,"Município",item.municipality+" (PE)");
+  addField(metadata,"Localização",item.locality);
+  addField(metadata,"Ano do registro/produção",item.year);
+  addField(metadata,"Publicação no YouTube",item.publicationDate);
+  addField(metadata,"Formato",item.format);
+  addField(metadata,"Duração",item.duration);
+  addField(metadata,"Produção",item.production);
+  addField(metadata,"Direção",item.direction);
+  addField(metadata,"Produção executiva",item.executiveProduction);
+  addField(metadata,"Coordenação",item.coordination);
+  addField(metadata,"Direção de fotografia",item.photography);
+  addField(metadata,"Responsável pelas imagens e entrevistas",item.responsibleForImages);
+  addField(metadata,"Participantes identificados",item.participants);
+  addField(metadata,"Acervo",item.archive);
+  addField(metadata,"Financiamento",item.funding);
+  addField(metadata,"Créditos adicionais",item.individualCredits);
+  body.append(metadata);
+  const actions=make("div","audiovisual-actions");
+  const watch=addLink(actions,item.url,"Assistir no YouTube ↗","audiovisual-button");
+  watch.target="_blank";watch.rel="noopener noreferrer";
+  fiche.append(layout);
+  layout.append(visual,body);
+  const playerSection=make("section","audiovisual-player-section");
+  playerSection.append(make("h4","","Assistir ao vídeo"));
+  const player=make("div","audiovisual-player");
+  const iframe=document.createElement("iframe");
+  iframe.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(item.videoId)+"?rel=0";
+  iframe.title="Player oficial do YouTube: "+item.title;
+  iframe.loading="lazy";
+  iframe.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+  iframe.referrerPolicy="strict-origin-when-cross-origin";
+  iframe.allowFullscreen=true;
+  player.append(iframe);
+  playerSection.append(player,actions);
+  fiche.append(playerSection);
+  const reference=make("p","audiovisual-reference");
+  reference.append(make("strong","","Referência audiovisual: "),document.createTextNode(item.reference));
+  fiche.append(reference);
+  return fiche;
+}
+function selectedRecords() {
   const selected=Object.fromEntries(Object.entries(filters).map(([key,node])=>[key,node.value]));
-  const matches=AUDIOVISUAL_RECORDS.filter(item=>
+  return AUDIOVISUAL_RECORDS.filter(item=>
     (!selected.municipality||item.municipality===selected.municipality)&&
     (!selected.community||item.community===selected.community)&&
     (!selected.type||item.format===selected.type)&&
     (!selected.year||String(item.year)===selected.year)&&
     (!selected.theme||item.themes.includes(selected.theme))
   );
+}
+function render() {
+  const matches=selectedRecords();
   results.replaceChildren();
-  if(!matches.length) results.append(make("div","audiovisual-empty","Nenhuma produção corresponde aos filtros selecionados."));
-  else matches.forEach(item=>results.append(renderCard(item)));
+  fiches.replaceChildren();
+  if(!matches.length) {
+    results.append(make("div","audiovisual-empty","Nenhuma produção corresponde aos filtros selecionados."));
+    fiches.hidden=true;
+  } else {
+    fiches.hidden=false;
+    matches.forEach(item=>results.append(renderCard(item)));
+    matches.forEach(item=>fiches.append(renderFiche(item)));
+  }
   count.textContent=matches.length+" "+(matches.length===1?"produção":"produções");
   const targetId=decodeURIComponent(window.location.hash.slice(1));
-  if(targetId){
+  if(targetId) {
     const target=matches.find(item=>item.id===targetId);
-    if(target){
-      const card=results.querySelector('[data-record-id="'+CSS.escape(targetId)+'"]');
-      if(card) requestAnimationFrame(()=>card.scrollIntoView({behavior:"smooth",block:"start"}));
-    }
+    if(target) requestAnimationFrame(()=>document.getElementById(targetId)?.scrollIntoView({behavior:"smooth",block:"start"}));
   }
 }
 Object.values(filters).forEach(select=>select.addEventListener("change",render));
 document.getElementById("clear-audiovisual-filters").addEventListener("click",()=>{
   Object.values(filters).forEach(select=>select.value="");
   render();
+});
+window.addEventListener("hashchange",()=>{
+  const target=document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+  if(target) target.scrollIntoView({behavior:"smooth",block:"start"});
 });
 render();
