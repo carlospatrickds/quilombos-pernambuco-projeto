@@ -128,9 +128,10 @@ export const MUNICIPAL_ARCHIVES = {
   "2606002": [
     {
       type: "photograph",
-      title: "Casa da Farinha do Quilombo Castainho",
+      title: "Casa da Farinha do Quilombo",
+      communityName: "Castainho",
       communityGroup: "Castainho",
-      description: "Casa da Farinha do Quilombo Castainho, espaço relacionado à fabricação de produtos derivados da mandioca. Registro localizado em Garanhuns, Pernambuco.",
+      description: "Espaço relacionado à fabricação de produtos derivados da mandioca, situado na comunidade quilombola Castainho, em Garanhuns, Pernambuco.",
       author: "Alex Santos",
       date: "2008",
       source: "Wikimedia Commons (arquivo originalmente indicado no Mapio.net)",
