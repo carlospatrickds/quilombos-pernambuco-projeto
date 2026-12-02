@@ -75,3 +75,11 @@
  .audiovisual-fiche-visual img{max-height:260px}
  .audiovisual-detail-row{grid-template-columns:1fr;gap:3px}
 }
+
+/* QR editorial e conexão pedagógica das fichas. */
+.audiovisual-qr-section{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;margin-top:20px;padding:16px;border:1px solid var(--line);background:rgba(233,221,203,.24)}
+.audiovisual-qr-section h4{flex-basis:100%;margin:0;color:var(--brown-deep);font:500 20px Fraunces,Georgia,serif}
+.audiovisual-qr-section p{flex:1 1 220px;margin:0;color:var(--muted);font-size:12px;line-height:1.6}
+.audiovisual-qr-code{display:block;width:132px;height:132px;object-fit:contain;background:#fff;padding:7px;border:1px solid var(--line)}
+.audiovisual-qr-link{color:var(--terra);font-size:12px;font-weight:700;text-decoration:underline}
+@media(max-width:520px){.audiovisual-qr-section{align-items:flex-start}.audiovisual-qr-code{width:116px;height:116px}}
