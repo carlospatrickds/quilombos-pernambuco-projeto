@@ -693,8 +693,17 @@ export function addStateLayer(map, geojson, stateData) {
   },paint:{'text-color':'#3D2500','text-halo-color':'#F3EBDD','text-halo-width':1.4}});
   const legend = document.createElement('div');
   legend.id='state-map-legend';
-  legend.className='state-map-legend';
-  legend.innerHTML='<strong>População quilombola</strong><span><i style="background:#E8D6C7"></i> até 6.580</span><span><i style="background:#D7B5A0"></i> 6.581–14.626</span><span><i style="background:#B98570"></i> 14.627–23.020</span><span><i style="background:#965B49"></i> 23.021–45.952</span><span><i style="background:#783F32"></i> acima de 45.952</span><small>Pessoas · Censo 2022 · SIDRA 9578</small>';
+  legend.className='state-map-legend ranking-legend';
+  const stateRank = [...stateData]
+    .filter(item => Number.isFinite(item.quilombolaTotal))
+    .sort((a,b) => b.quilombolaTotal - a.quilombolaTotal);
+  const stateWithoutData = stateData.filter(item => !Number.isFinite(item.quilombolaTotal));
+  const formatPeople = value => new Intl.NumberFormat('pt-BR').format(value);
+  const rankColor = value => value > 45952 ? '#783F32' : value > 23020 ? '#965B49' : value > 14626 ? '#B98570' : value > 6580 ? '#D7B5A0' : '#E8D6C7';
+  legend.innerHTML = '<strong>Ranking · população quilombola</strong>' +
+    stateRank.map((item,index) => '<span class="ranking-row"><b class="ranking-position">'+(index+1)+'</b><i style="background:'+rankColor(item.quilombolaTotal)+'"></i><span class="ranking-name">'+item.name+'</span><strong class="ranking-value">'+formatPeople(item.quilombolaTotal)+'</strong></span>').join('') +
+    stateWithoutData.map(item => '<span class="ranking-row ranking-no-data"><b class="ranking-position">—</b><i></i><span class="ranking-name">'+item.name+'</span><strong class="ranking-value">Sem dado</strong></span>').join('') +
+    '<small>Unidades da Federação · Pessoas · Censo 2022 · SIDRA 9578</small>';
   document.querySelector('.map-stage').append(legend);
   map.on('click','estados-fill',event=>{
     const feature=event.features?.[0]; if(!feature)return;
@@ -798,8 +807,14 @@ export function addMacroRegionLayer(map,geojson) {
     layout:{'text-field':['get','_region_name'],'text-font':['Open Sans Regular'],'text-size':13,'text-allow-overlap':false},
     paint:{'text-color':'#3D2500','text-halo-color':'#F3EBDD','text-halo-width':2}});
   const legend=document.createElement('div');
-  legend.id='macroregion-map-legend';legend.className='state-map-legend';
-  legend.innerHTML='<strong>População quilombola</strong><span><i style="background:#E8D6C7"></i> até 40 mil</span><span><i style="background:#D7B5A0"></i> 40.001–100 mil</span><span><i style="background:#B98570"></i> 100.001–200 mil</span><span><i style="background:#965B49"></i> 200.001–500 mil</span><span><i style="background:#783F32"></i> acima de 500 mil</span><small>Pessoas · Censo 2022 · SIDRA 9578</small>';
+  legend.id='macroregion-map-legend';
+  legend.className='state-map-legend ranking-legend';
+  const regionRank=[...MACROREGIONS_CENSUS_2022].sort((a,b)=>b.quilombolaTotal-a.quilombolaTotal);
+  const formatPeople=value=>new Intl.NumberFormat('pt-BR').format(value);
+  const rankColor=value=>value>45952?'#783F32':value>23020?'#965B49':value>14626?'#B98570':value>6580?'#D7B5A0':'#E8D6C7';
+  legend.innerHTML='<strong>Ranking · população quilombola</strong>'+
+    regionRank.map((item,index)=>'<span class="ranking-row"><b class="ranking-position">'+(index+1)+'</b><i style="background:'+rankColor(item.quilombolaTotal)+'"></i><span class="ranking-name">'+item.name+'</span><strong class="ranking-value">'+formatPeople(item.quilombolaTotal)+'</strong></span>').join('')+
+    '<small>Grandes Regiões · Pessoas · Censo 2022 · SIDRA 9578</small>';
   document.querySelector('.map-stage').append(legend);
   map.on('click','grandes-regioes-fill',event=>{
     const feature=event.features?.[0];if(!feature)return;
