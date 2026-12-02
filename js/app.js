@@ -24,7 +24,7 @@ async function start() {
   let appliedRegion = null;
   let brazilMapMode = 'regioes';
   let pernambucoMapMode = document.querySelector('#pernambuco-map-mode .map-mode-button.active')?.dataset.mapMode || 'municipios';
-  let communityLayerEnabled = false;
+  let communityLayerEnabled = true;
   let mapTooltipEnabled = true;
   let switching = false;
 
@@ -117,6 +117,14 @@ async function start() {
       if (region === 'pernambuco') {
         setPernambucoMapMode(map, pernambucoMapMode);
         setCommunityLayer(map, communityLayerEnabled, pernambucoMapMode);
+        const communityShow = document.querySelector('#community-layer-show');
+        const communityHide = document.querySelector('#community-layer-hide');
+        communityShow?.classList.toggle('active', communityLayerEnabled);
+        communityHide?.classList.toggle('active', !communityLayerEnabled);
+        communityShow?.setAttribute('aria-pressed', String(communityLayerEnabled));
+        communityHide?.setAttribute('aria-pressed', String(!communityLayerEnabled));
+        const communityNote = document.querySelector('#community-layer-note');
+        if (communityNote) communityNote.hidden = !communityLayerEnabled;
       }
       if (region === 'nordeste') {
         setNortheastPeMode(map, document.querySelector('#northeast-map-mode .map-mode-button.active')?.dataset.mapMode || 'subregioes');
