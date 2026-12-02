@@ -4,7 +4,7 @@ import {
   setBrazilMapMode, applyMesorregionColors, addMesorregionBoundaries,
   setPernambucoMapMode, setCommunityLayer, addCommunityPointLayer, addPernambucoNortheastOverlay, setNortheastPeMode, clearTerritorialSelection
 } from './mapa.js?v=20261130-recortes-territoriais-v167';
-import { initPanel, closePanel } from './panel.js?v=20261202-audiovisual-integration-v10';
+import { initPanel, closePanel } from './panel.js?v=20261202-xamba-olinda-v11';
 import { initRegionalDashboard } from './dados-gerais.js?v=20261125-kpis-compactos';
 import { STATE_CENSUS_2022 } from '../data/populacao-quilombola-estados-censo-2022.js';
 
