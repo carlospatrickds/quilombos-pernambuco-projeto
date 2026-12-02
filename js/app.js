@@ -81,6 +81,8 @@ async function start() {
     if (pernambucoControl) pernambucoControl.hidden = region !== 'pernambuco';
     const rankingButton = document.querySelector('#community-ranking-trigger');
     if (rankingButton) rankingButton.hidden = region !== 'pernambuco';
+    const rankingWrapper = document.querySelector('#community-ranking-wrapper');
+    if (rankingWrapper) rankingWrapper.hidden = region !== 'pernambuco';
   }
 
   async function changeRegion(region) {
@@ -148,6 +150,8 @@ async function start() {
       if (communityControl) communityControl.hidden = region !== 'pernambuco';
       const tooltipControl = document.querySelector('#tooltip-layer-control');
       if (tooltipControl) tooltipControl.hidden = region !== 'pernambuco';
+      const rankingWrapper = document.querySelector('#community-ranking-wrapper');
+      if (rankingWrapper) rankingWrapper.hidden = region !== 'pernambuco';
       if (region !== 'pernambuco') {
         communityLayerEnabled = false;
         const communityShow = document.querySelector('#community-layer-show');
