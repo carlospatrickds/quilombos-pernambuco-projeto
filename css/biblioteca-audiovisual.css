@@ -83,3 +83,24 @@
 .audiovisual-qr-code{display:block;width:132px;height:132px;object-fit:contain;background:#fff;padding:7px;border:1px solid var(--line)}
 .audiovisual-qr-link{color:var(--terra);font-size:12px;font-weight:700;text-decoration:underline}
 @media(max-width:520px){.audiovisual-qr-section{align-items:flex-start}.audiovisual-qr-code{width:116px;height:116px}}
+
+/* Catálogo audiovisual em carrossel: player fixo ao lado da ficha técnica ativa. */
+.audiovisual-carousel{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:0;border:1px solid var(--line);background:rgba(248,244,235,.76);min-width:0}
+.audiovisual-carousel-media{min-width:0;padding:18px;background:rgba(233,221,203,.32);display:flex;flex-direction:column;justify-content:center}
+.audiovisual-carousel-media .audiovisual-player{width:100%;aspect-ratio:16/9;position:relative;background:#171411}
+.audiovisual-carousel-media .audiovisual-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.audiovisual-player-actions{display:flex;justify-content:flex-start;margin-top:12px}
+.audiovisual-carousel-details{min-width:0;padding:clamp(18px,2.5vw,28px);scroll-margin-top:24px}
+.audiovisual-carousel-details h3{margin:9px 0;color:var(--brown-deep);font:500 clamp(23px,2.5vw,31px)/1.15 Fraunces,Georgia,serif}
+.audiovisual-carousel-details h4{margin:18px 0 7px;color:var(--brown-deep);font:500 19px Fraunces,Georgia,serif}
+.audiovisual-synopsis{margin:0;color:var(--text);font-size:13px;line-height:1.75}
+.audiovisual-carousel-details .audiovisual-detail-list{margin-top:16px}
+.audiovisual-carousel-details .audiovisual-reference{margin-top:18px}
+.audiovisual-carousel-footer{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:15px;padding:12px 18px;border-top:1px solid var(--line);background:rgba(233,221,203,.35)}
+.audiovisual-position-label{color:var(--green);font-size:10px;font-weight:700;letter-spacing:1px}
+.audiovisual-carousel-navigation{display:flex;align-items:center;gap:12px}
+.audiovisual-arrow{display:grid;place-items:center;width:36px;height:36px;border:1px solid var(--line);background:transparent;color:var(--terra);font:300 27px/1 'DM Sans',sans-serif;cursor:pointer}
+.audiovisual-arrow:hover:not(:disabled){background:rgba(120,63,50,.08);border-color:var(--terra)}
+.audiovisual-arrow:disabled{opacity:.35;cursor:not-allowed}
+.audiovisual-position{min-width:52px;text-align:center;color:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}
+@media(max-width:800px){.audiovisual-carousel{grid-template-columns:1fr}.audiovisual-carousel-media{padding:12px}.audiovisual-carousel-details{padding:18px}.audiovisual-carousel-footer{grid-column:1}}
