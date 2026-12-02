@@ -123,5 +123,22 @@ export const MUNICIPAL_ARCHIVES = {
       url: "https://upload.wikimedia.org/wikipedia/commons/5/52/IMG-20210217-WA0034.jpg",
       thumbnail: "https://upload.wikimedia.org/wikipedia/commons/5/52/IMG-20210217-WA0034.jpg"
     }
+  ],
+  // Garanhuns — registro fotográfico da Casa da Farinha do Quilombo Castainho.
+  "2606002": [
+    {
+      type: "photograph",
+      title: "Casa da Farinha do Quilombo Castainho",
+      communityGroup: "Castainho",
+      description: "Casa da Farinha do Quilombo Castainho, espaço relacionado à fabricação de produtos derivados da mandioca. Registro localizado em Garanhuns, Pernambuco.",
+      author: "Alex Santos",
+      date: "2008",
+      source: "Wikimedia Commons (arquivo originalmente indicado no Mapio.net)",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Casa_da_Farinha.jpg",
+      license: "CC BY 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+      url: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Casa_da_Farinha.jpg",
+      thumbnail: "https://commons.wikimedia.org/wiki/Special:FilePath/Casa_da_Farinha.jpg?width=1200"
+    }
   ]
 };
