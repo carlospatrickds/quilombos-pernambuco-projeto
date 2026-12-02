@@ -139,7 +139,8 @@ export const MUNICIPAL_ARCHIVES = {
       license: "CC BY 4.0",
       licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
       url: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Casa_da_Farinha.jpg",
-      thumbnail: "https://commons.wikimedia.org/wiki/Special:FilePath/Casa_da_Farinha.jpg?width=1200"
+      thumbnail: "https://commons.wikimedia.org/wiki/Special:FilePath/Casa_da_Farinha.jpg?width=1200",
+      libraryUrl: "biblioteca.html#foto-casa-farinha-castainho"
     }
   ]
 };
