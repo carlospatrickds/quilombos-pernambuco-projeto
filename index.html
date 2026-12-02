@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
   <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
   <link href="css/style.css?v=20261202-ranking-regional-v1" rel="stylesheet">
-  <link href="css/mapa.css?v=20261127-mobile-map-stage-v148" rel="stylesheet">
+  <link href="css/mapa.css?v=20261202-ranking-comunidades-v1" rel="stylesheet">
   <link href="css/painel.css?v=20261202-carrossel-comunidade-v7" rel="stylesheet">
   <link href="css/biblioteca.css?v=20261127-biblioteca-v120" rel="stylesheet">
 </head>
@@ -156,6 +156,7 @@
             <h2>Municípios de Pernambuco</h2>
           </div>
           <div class="map-actions">
+            <button id="community-ranking-trigger" class="community-ranking-trigger" type="button" hidden>Ranking de comunidades <span aria-hidden="true">↗</span></button>
             <div class="map-mode-toggle community-layer-control" id="community-layer-control" role="group" aria-label="Comunidades quilombolas" hidden><span class="community-layer-label">Comunidades quilombolas</span><div class="map-toggle-segment community-toggle-segment"><button type="button" class="map-mode-button community-show-button active" id="community-layer-show" aria-pressed="true">Mostrar</button><button type="button" class="map-mode-button community-hide-button" id="community-layer-hide" aria-pressed="false">Ocultar</button></div></div>
             <div class="map-mode-toggle" id="pernambuco-map-mode" role="group" aria-label="Visualização do mapa de Pernambuco" hidden><button type="button" class="map-mode-button active" data-map-mode="municipios" aria-pressed="true">Municípios</button><button type="button" class="map-mode-button" data-map-mode="subregioes" aria-pressed="false" aria-label="Recortes territoriais de Pernambuco">Recortes territoriais</button></div>
             <div class="map-mode-toggle tooltip-layer-control" id="tooltip-layer-control" role="group" aria-label="Etiquetas informativas" hidden><span class="community-layer-label">Etiquetas informativas</span><div class="map-toggle-segment"><button type="button" class="map-mode-button active" id="map-tooltip-on" aria-pressed="true">Ligadas</button><button type="button" class="map-mode-button" id="map-tooltip-off" aria-pressed="false">Desligadas</button></div></div>
@@ -308,7 +309,7 @@
   </aside>
 
   <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <script type="module" src="js/app.js?v=20261202-ranking-nordeste-v2"></script>
+  <script type="module" src="js/app.js?v=20261202-ranking-comunidades-v1"></script>
 <script>
   document.getElementById('refresh-atlas')?.addEventListener('click', () => window.location.reload());
 </script>
