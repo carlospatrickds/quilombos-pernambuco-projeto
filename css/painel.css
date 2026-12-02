@@ -717,3 +717,16 @@ body.territory-visual-open{overflow:hidden}
 .archive-audiovisual-details small{color:#705f4b;font-size:10px;line-height:1.45}
 .archive-audiovisual-record-link{display:inline-block;width:fit-content;margin-top:2px;color:#783f32!important;font-size:11px;font-weight:700;text-decoration:underline;text-underline-offset:2px}
 @media(max-width:520px){.archive-audiovisual-content{grid-template-columns:112px minmax(0,1fr);gap:10px}.archive-audiovisual-thumbnail-link img{max-height:110px}.archive-audiovisual-details h4{font-size:15px}}
+
+
+/* Carrossel compacto de fotografias agrupadas por comunidade no painel municipal. */
+.archive-photo-carousel-stage{position:relative;display:flex;align-items:center;justify-content:center;min-height:155px;padding:8px 36px;background:#e9ddcb}
+.archive-photo-carousel-image-link{display:flex;align-items:center;justify-content:center;width:100%;min-height:140px}
+.archive-photo-carousel-stage img{display:block;width:auto;max-width:100%;height:auto;max-height:230px;object-fit:contain}
+.archive-photo-carousel-arrow{position:absolute;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:29px;height:29px;padding:0;border:1px solid rgba(61,37,0,.24);border-radius:50%;background:rgba(245,240,229,.96);color:#3d2500;font:24px/1 'DM Sans',sans-serif;cursor:pointer}
+.archive-photo-carousel-arrow:hover{background:#fff;border-color:#783f32}
+.archive-photo-carousel-arrow.is-prev{left:5px}.archive-photo-carousel-arrow.is-next{right:5px}
+.archive-photo-carousel-count{position:absolute;right:7px;bottom:6px;padding:3px 7px;background:rgba(61,37,0,.78);color:#fff;font-size:9px}
+.archive-photo-carousel h4{margin:2px 0 0}
+.archive-photo-carousel-links{display:flex;flex-wrap:wrap;gap:5px 12px}
+.archive-photo-carousel-links a{font-size:10px}
