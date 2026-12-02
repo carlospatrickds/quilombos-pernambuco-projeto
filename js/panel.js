@@ -568,7 +568,86 @@ export function openMunicipality(feature) {
   if (hasCommunityPresence) {
     const records = MUNICIPAL_ARCHIVES[id] || [];
     if (records.length) {
-      records.forEach(record => {
+      const archiveGroups = [];
+      records.forEach((record, index) => {
+        const groupKey = record.type === 'photograph' && record.communityGroup
+          ? 'community:' + normalizePlace(record.communityGroup)
+          : 'single:' + index;
+        let group = archiveGroups.find(item => item.key === groupKey);
+        if (!group) { group = { key: groupKey, records: [] }; archiveGroups.push(group); }
+        group.records.push(record);
+      });
+      archiveGroups.forEach(group => {
+        if (group.records.length > 1 && group.records.every(item => item.type === 'photograph')) {
+          const slides = group.records;
+          const article = document.createElement('article');
+          article.className = 'archive-record archive-photo-carousel';
+          const type = document.createElement('span');
+          type.className = 'archive-record-type';
+          type.textContent = 'Fotografias da comunidade · ' + (slides[0].communityGroup || 'Acervo comunitário');
+          const stage = document.createElement('div');
+          stage.className = 'archive-photo-carousel-stage';
+          const imageLink = document.createElement('a');
+          imageLink.className = 'archive-photo-carousel-image-link';
+          imageLink.target = '_blank';
+          imageLink.rel = 'noopener noreferrer';
+          const image = document.createElement('img');
+          image.loading = 'lazy';
+          image.decoding = 'async';
+          imageLink.append(image);
+          const previous = document.createElement('button');
+          previous.type = 'button';
+          previous.className = 'archive-photo-carousel-arrow is-prev';
+          previous.textContent = '‹';
+          previous.setAttribute('aria-label', 'Fotografia anterior');
+          const next = document.createElement('button');
+          next.type = 'button';
+          next.className = 'archive-photo-carousel-arrow is-next';
+          next.textContent = '›';
+          next.setAttribute('aria-label', 'Próxima fotografia');
+          const count = document.createElement('span');
+          count.className = 'archive-photo-carousel-count';
+          count.setAttribute('aria-live', 'polite');
+          stage.append(imageLink, previous, next, count);
+          const title = document.createElement('h4');
+          const description = document.createElement('p');
+          const metadata = document.createElement('small');
+          const links = document.createElement('div');
+          links.className = 'archive-photo-carousel-links';
+          const showSlide = index => {
+            const record = slides[index];
+            image.src = record.thumbnail || record.url || '';
+            image.alt = record.title || 'Fotografia da comunidade';
+            imageLink.href = record.url || record.sourceUrl || '#';
+            title.textContent = record.title || 'Registro fotográfico';
+            description.textContent = record.description || '';
+            metadata.textContent = [record.author, record.date, record.source, record.license].filter(Boolean).join(' · ');
+            count.textContent = (index + 1) + ' / ' + slides.length;
+            links.replaceChildren();
+            if (record.sourceUrl) {
+              const source = document.createElement('a');
+              source.href = record.sourceUrl; source.target = '_blank'; source.rel = 'noopener noreferrer';
+              source.textContent = 'Consultar fonte ↗'; links.append(source);
+            }
+            if (record.libraryUrl) {
+              const library = document.createElement('a');
+              library.href = record.libraryUrl; library.textContent = 'Ficha completa na Biblioteca Visual ↗'; links.append(library);
+            }
+            if (record.licenseUrl) {
+              const license = document.createElement('a');
+              license.href = record.licenseUrl; license.target = '_blank'; license.rel = 'noopener noreferrer';
+              license.textContent = 'Condições de uso ↗'; links.append(license);
+            }
+          };
+          let activeIndex = 0;
+          previous.addEventListener('click', () => { activeIndex = (activeIndex - 1 + slides.length) % slides.length; showSlide(activeIndex); });
+          next.addEventListener('click', () => { activeIndex = (activeIndex + 1) % slides.length; showSlide(activeIndex); });
+          article.append(type, stage, title, description, metadata, links);
+          showSlide(activeIndex);
+          $('#gallery').append(article);
+          return;
+        }
+        const record = group.records[0];
         const article = document.createElement('article');
         article.className = 'archive-record';
         const typeLabels = {
