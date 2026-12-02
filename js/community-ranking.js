@@ -159,6 +159,21 @@ export function initCommunityRanking(getFeatures) {
       const name = document.createElement('strong');
       name.className = 'community-ranking-municipality-name';
       name.textContent = row.name;
+      const municipalityHasRecords = (MUNICIPAL_ARCHIVES[row.code] || []).length > 0 ||
+        AUDIOVISUAL_RECORDS.some(item => String(item.municipalityCode || '') === String(row.code));
+      if (municipalityHasRecords) {
+        const indicator = document.createElement('span');
+        indicator.className = 'municipality-record-indicator';
+        indicator.setAttribute('role', 'img');
+        indicator.setAttribute('aria-label', 'Possui registros catalogados no Atlas');
+        indicator.title = 'Possui registros catalogados no Atlas';
+        Object.assign(indicator.style, {
+          display: 'inline-block', width: '8px', height: '8px', minWidth: '8px',
+          marginLeft: '7px', borderRadius: '50%', backgroundColor: '#6f9664',
+          verticalAlign: 'middle', boxShadow: '0 0 0 2px rgba(111,150,100,.16)'
+        });
+        name.append(indicator);
+      }
       const count = document.createElement('span');
       count.className = 'community-ranking-count';
       count.textContent = format(row.count) + (row.count === 1 ? ' comunidade' : ' comunidades');
