@@ -419,6 +419,8 @@ export function addMesorregionBoundaries(map, geojson) {
   const communityHeading=document.createElement('strong');
   communityHeading.textContent='Municípios com mais comunidades quilombolas';
   communityRanking.append(communityHeading);
+  const communityList=document.createElement('div');
+  communityList.className='municipality-community-ranking-list';
   const municipalityRank=geojson.features
     .map(feature=>({
       name:feature.properties?._app_name||'Município',
@@ -434,8 +436,9 @@ export function addMesorregionBoundaries(map, geojson) {
     const name=document.createElement('span');name.className='municipality-community-rank-name';name.textContent=item.name;
     const count=document.createElement('strong');count.className='municipality-community-rank-count';count.textContent=new Intl.NumberFormat('pt-BR').format(item.count);
     const unit=document.createElement('small');unit.textContent='comunidades';
-    card.append(position,name,count,unit);communityRanking.append(card);
+    card.append(position,name,count,unit);communityList.append(card);
   });
+  communityRanking.append(communityList);
   const communityNote=document.createElement('small');
   communityNote.className='municipality-community-ranking-source';
   communityNote.textContent='IBGE · Censo 2022 — Localidades Quilombolas. Para municípios sem quantitativo nessa base, levantamento acadêmico da UFPE (2022/2023). Os dados têm naturezas e períodos distintos.';
