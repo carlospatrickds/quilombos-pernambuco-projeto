@@ -1,5 +1,5 @@
 import { MUNICIPAL_DATA, MUNICIPAL_ARCHIVES } from './data.js?v=20261202-xamba-audiovisual-v10';
-import { AUDIOVISUAL_RECORDS } from '../data/biblioteca-audiovisual.js?v=20261202-tres-producoes-v1';
+import { AUDIOVISUAL_RECORDS } from '../data/biblioteca-audiovisual.js?v=20261202-tres-producoes-v2';
 import { DATA_STATUS } from './config.js';
 import { FCP_BY_IBGE_COMMUNITY } from '../data/certificacoes-fcp-piloto-itacuruba.js';
 import { FCP_MATCHES_BY_IBGE_COMMUNITY, FCP_MATCHES_SOURCE } from '../data/certificacoes-fcp-cruzamento-pernambuco-2025.js?v=20261128-fcp-base-v1';
