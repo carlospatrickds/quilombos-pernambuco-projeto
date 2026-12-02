@@ -6,6 +6,7 @@ import {
 } from './mapa.js?v=20261202-ranking-nordeste-v1';
 import { initPanel, closePanel } from './panel.js?v=20261202-biblioteca-central-v15';
 import { initRegionalDashboard } from './dados-gerais.js?v=20261125-kpis-compactos';
+import { initCommunityRanking } from './community-ranking.js?v=20261202-ranking-comunidades-v1';
 import { STATE_CENSUS_2022 } from '../data/populacao-quilombola-estados-censo-2022.js';
 
 const loading = document.querySelector('#map-loading');
@@ -14,6 +15,8 @@ const retryButton = document.querySelector('#retry-load');
 
 async function start() {
   initPanel(closePanel);
+  let municipalityGeoJSON = null;
+  initCommunityRanking(() => municipalityGeoJSON?.features || []);
   const map = createMap();
   let mapReady = false;
   let statesLoaded = false;
@@ -48,6 +51,7 @@ async function start() {
   async function ensureMunicipalities() {
     if (municipalityLoaded) return;
     const geojson = await loadMunicipalities();
+    municipalityGeoJSON = geojson;
     applyMesorregionColors(geojson);
     addMunicipalLayer(map, geojson);
     addMesorregionBoundaries(map, geojson);
@@ -75,6 +79,8 @@ async function start() {
     const pernambucoControl = document.querySelector('#pernambuco-map-mode');
     if (brazilControl) brazilControl.hidden = region !== 'brasil';
     if (pernambucoControl) pernambucoControl.hidden = region !== 'pernambuco';
+    const rankingButton = document.querySelector('#community-ranking-trigger');
+    if (rankingButton) rankingButton.hidden = region !== 'pernambuco';
   }
 
   async function changeRegion(region) {
