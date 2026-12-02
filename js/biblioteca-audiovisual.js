@@ -103,12 +103,17 @@ function renderFiche(item) {
   const metadata=make("dl","audiovisual-detail-list");
   addField(metadata,"Comunidade",item.community);
   addField(metadata,"Município",item.municipality+" (PE)");
-  addField(metadata,"Localização",item.locality);
+  addField(metadata,"Localidade",item.locality);
   addField(metadata,"Ano do registro/produção",item.year);
   addField(metadata,"Publicação no YouTube",item.publicationDate);
   addField(metadata,"Formato",item.format);
   addField(metadata,"Duração",item.duration);
   addField(metadata,"Produção",item.production);
+  addField(metadata,"Canal",item.channel);
+  addField(metadata,"Reportagem, produção e direção",item.reportingProductionDirection);
+  addField(metadata,"Produção e registro escrito",item.writtenProduction);
+  addField(metadata,"Apoio",item.support);
+  addField(metadata,"Fonte/crédito informado",item.sourceCredit);
   addField(metadata,"Direção",item.direction);
   addField(metadata,"Produção executiva",item.executiveProduction);
   addField(metadata,"Coordenação",item.coordination);
@@ -119,6 +124,12 @@ function renderFiche(item) {
   addField(metadata,"Financiamento",item.funding);
   addField(metadata,"Créditos adicionais",item.individualCredits);
   body.append(metadata);
+  if(item.pedagogy) {
+    const pedagogy=make("div","audiovisual-pedagogy");
+    pedagogy.append(make("strong","","Conexão pedagógica"));
+    pedagogy.append(make("p","",item.pedagogy));
+    body.append(pedagogy);
+  }
   const actions=make("div","audiovisual-actions");
   const watch=addLink(actions,item.url,"Assistir no YouTube ↗","audiovisual-button");
   watch.target="_blank";watch.rel="noopener noreferrer";
@@ -137,6 +148,20 @@ function renderFiche(item) {
   player.append(iframe);
   playerSection.append(player,actions);
   fiche.append(playerSection);
+  if(item.qrCode) {
+    const qrSection=make("section","audiovisual-qr-section");
+    qrSection.append(make("h4","","QR Code para o e-book"));
+    qrSection.append(make("p","","Aponte a câmera do celular para acessar a reportagem original no YouTube."));
+    const qr=document.createElement("img");
+    qr.className="audiovisual-qr-code";
+    qr.src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data="+encodeURIComponent(item.url);
+    qr.alt="QR Code que direciona à reportagem Candomblé Xambá — A História de um Quilombo Urbano";
+    qr.loading="lazy";
+    qrSection.append(qr);
+    const qrLink=addLink(qrSection,item.url,"Abrir reportagem original","audiovisual-qr-link");
+    qrLink.target="_blank";qrLink.rel="noopener noreferrer";
+    fiche.append(qrSection);
+  }
   const reference=make("p","audiovisual-reference");
   reference.append(make("strong","","Referência audiovisual: "),document.createTextNode(item.reference));
   fiche.append(reference);
