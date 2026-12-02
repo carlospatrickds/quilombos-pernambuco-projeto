@@ -1185,3 +1185,54 @@ body::after{
   .intro-photo-cover .state-stat strong{font-size:29px}
   .atlas-cover-credit{margin-bottom:26px}
 }
+
+
+/* Legendas dos mapas nacionais em formato de ranking decrescente. */
+.state-map-legend.ranking-legend{
+  gap:5px;
+  min-width:238px;
+  max-width:278px;
+  max-height:min(62%,430px);
+  overflow-y:auto;
+  padding:12px 13px;
+}
+.state-map-legend.ranking-legend>strong{margin-bottom:4px}
+.state-map-legend.ranking-legend .ranking-row{
+  display:grid;
+  grid-template-columns:17px 13px minmax(76px,1fr) auto;
+  align-items:center;
+  gap:6px;
+  min-height:17px;
+  white-space:nowrap;
+}
+.state-map-legend.ranking-legend .ranking-position{
+  color:#8B7761;
+  font-size:10px;
+  font-weight:700;
+  text-align:right;
+}
+.state-map-legend.ranking-legend .ranking-row i{
+  width:12px;
+  height:12px;
+  border:1px solid rgba(61,37,0,.14);
+}
+.state-map-legend.ranking-legend .ranking-name{
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.state-map-legend.ranking-legend .ranking-value{
+  font-size:10px;
+  font-weight:700;
+  color:#3D2500;
+  text-align:right;
+}
+.state-map-legend.ranking-legend .ranking-no-data .ranking-name,
+.state-map-legend.ranking-legend .ranking-no-data .ranking-value{
+  color:#8B7761;
+  font-weight:400;
+}
+@media(max-width:700px){
+  .state-map-legend.ranking-legend{max-width:220px;max-height:58%;min-width:205px;padding:9px 10px}
+  .state-map-legend.ranking-legend .ranking-row{grid-template-columns:15px 11px minmax(65px,1fr) auto;gap:5px}
+  .state-map-legend.ranking-legend .ranking-value{font-size:9px}
+}
