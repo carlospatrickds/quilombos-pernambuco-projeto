@@ -390,16 +390,18 @@ export function addMesorregionBoundaries(map, geojson) {
   legend.id='mesoregion-legend';
   legend.className='mesoregion-legend';
   const heading=document.createElement('strong');
-  heading.textContent='População quilombola por recorte territorial';
+  heading.textContent='Ranking · população quilombola por recorte territorial';
   legend.append(heading);
-  Object.entries(MESOREGION_QUILOMBOLA_2022).sort((a,b)=>a[1].rank-b[1].rank).forEach(([name,stats])=>{
-    const item=document.createElement('div');item.className='mesoregion-legend-item';
-    const swatch=document.createElement('span');swatch.className='mesoregion-swatch';swatch.style.backgroundColor=stats.color;
-    const value=document.createElement('strong');value.className='mesoregion-value';value.textContent=new Intl.NumberFormat('pt-BR').format(stats.total);
-    const separator=document.createElement('span');separator.className='mesoregion-separator';separator.textContent='|';
-    const label=document.createElement('span');label.className='mesoregion-name';label.textContent=name;
-    item.append(swatch,value,separator,label);legend.append(item);
-  });
+  Object.entries(MESOREGION_QUILOMBOLA_2022)
+    .sort((a,b)=>b[1].total-a[1].total)
+    .forEach(([name,stats],index)=>{
+      const item=document.createElement('div');item.className='mesoregion-legend-item ranking-row';
+      const position=document.createElement('b');position.className='mesoregion-rank';position.textContent=String(index+1);
+      const swatch=document.createElement('span');swatch.className='mesoregion-swatch';swatch.style.backgroundColor=stats.color;
+      const label=document.createElement('span');label.className='mesoregion-name';label.textContent=name;
+      const value=document.createElement('strong');value.className='mesoregion-value';value.textContent=new Intl.NumberFormat('pt-BR').format(stats.total);
+      item.append(position,swatch,label,value);legend.append(item);
+    });
   const note=document.createElement('small');note.textContent='Pessoas · Censo 2022 · IBGE, SIDRA 9578';legend.append(note);
   const footer=document.querySelector('.map-footer');if(footer)footer.insertAdjacentElement('afterend',legend);
   return boundaries.features.length;
