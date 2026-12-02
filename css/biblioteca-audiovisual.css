@@ -100,3 +100,15 @@
 .audiovisual-technical-specification .audiovisual-detail-list{margin:0}
 .audiovisual-technical-specification .audiovisual-reference{margin-bottom:0}
 @media(max-width:700px){.audiovisual-card{grid-template-columns:1fr}.audiovisual-media-player{min-height:0}.audiovisual-media-player .audiovisual-player{min-height:0}.audiovisual-technical-specification{padding:16px}.audiovisual-card-actions{display:flex;flex-direction:column;width:100%}.audiovisual-card-actions .audiovisual-button{width:100%}}
+
+/* Estado visual do controle de especificação técnica. */
+.audiovisual-card-actions .audiovisual-button.secondary{
+  border-color:var(--green);
+  background:var(--green);
+  color:#FBF8F1!important;
+}
+.audiovisual-card-actions .audiovisual-button.secondary[aria-expanded="true"]{
+  border-color:var(--line);
+  background:rgba(233,221,203,.38);
+  color:var(--brown-deep)!important;
+}
