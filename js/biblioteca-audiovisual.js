@@ -1,4 +1,4 @@
-import { AUDIOVISUAL_RECORDS } from "../data/biblioteca-audiovisual.js?v=20261202-xamba-olinda-v1";
+import { AUDIOVISUAL_RECORDS } from "../data/biblioteca-audiovisual.js?v=20261202-onze-negras-v2";
 
 const results = document.querySelector("#audiovisual-results");
 const fiches = document.querySelector("#audiovisual-fiches");
