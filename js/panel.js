@@ -619,7 +619,7 @@ export function openMunicipality(feature) {
             image.src = record.thumbnail || record.url || '';
             image.alt = record.title || 'Fotografia da comunidade';
             imageLink.href = record.url || record.sourceUrl || '#';
-            title.textContent = record.title || 'Registro fotográfico';
+            title.textContent = [record.communityName || record.community, record.title || 'Registro fotográfico'].filter(Boolean).join(': ');
             description.textContent = record.description || '';
             metadata.textContent = [record.author, record.date, record.source, record.license].filter(Boolean).join(' · ');
             count.textContent = (index + 1) + ' / ' + slides.length;
@@ -677,7 +677,7 @@ export function openMunicipality(feature) {
           }
         }
         const title = document.createElement('h4');
-        title.textContent = record.title || 'Registro sem título';
+        title.textContent = [record.communityName || record.community, record.title || 'Registro sem título'].filter(Boolean).join(': ');
         article.append(title);
         if (record.description) {
           const description = document.createElement('p');
@@ -758,13 +758,13 @@ export function openMunicipality(feature) {
       const details = document.createElement('div');
       details.className = 'archive-audiovisual-details';
       const title = document.createElement('h4');
-      title.textContent = record.title;
+      title.textContent = [record.community, record.title].filter(Boolean).join(': ');
       details.append(title);
       const description = document.createElement('p');
       description.textContent = record.description;
       details.append(description);
       const metadata = document.createElement('small');
-      metadata.textContent = ['Comunidade: ' + record.community, record.locality ? 'Localidade: ' + record.locality : null, 'Ano: ' + record.year, record.publicationDate ? 'Publicação: ' + record.publicationDate : null, record.duration ? 'Duração: ' + record.duration : null].filter(Boolean).join(' · ');
+      metadata.textContent = [record.locality ? 'Localidade: ' + record.locality : null, 'Ano: ' + record.year, record.publicationDate ? 'Publicação: ' + record.publicationDate : null, record.duration ? 'Duração: ' + record.duration : null].filter(Boolean).join(' · ');
       details.append(metadata);
       const link = document.createElement('a');
       link.className = 'archive-audiovisual-record-link';
