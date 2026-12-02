@@ -386,16 +386,11 @@ export function addMesorregionBoundaries(map, geojson) {
 
   const existing=document.querySelector('#mesoregion-legend');
   if(existing) existing.remove();
-  const existingCommunityRanking=document.querySelector('#municipality-community-ranking');
-  if(existingCommunityRanking) existingCommunityRanking.remove();
-
-  // Ranking de população por recorte: permanece dentro da área cartográfica,
-  // como os rankings exibidos nas visualizações Brasil e Nordeste.
   const legend=document.createElement('section');
   legend.id='mesoregion-legend';
   legend.className='mesoregion-legend';
   const heading=document.createElement('strong');
-  heading.textContent='Ranking · população quilombola';
+  heading.textContent='Ranking · população quilombola por recorte territorial';
   legend.append(heading);
   Object.entries(MESOREGION_QUILOMBOLA_2022)
     .sort((a,b)=>b[1].total-a[1].total)
@@ -408,43 +403,7 @@ export function addMesorregionBoundaries(map, geojson) {
       item.append(position,swatch,label,value);legend.append(item);
     });
   const note=document.createElement('small');note.textContent='Pessoas · Censo 2022 · IBGE, SIDRA 9578';legend.append(note);
-  const stage=document.querySelector('.map-stage');
-  if(stage) stage.append(legend);
-
-  // Ranking horizontal dos municípios com maior número de comunidades/localidades
-  // declaradas. Mantém a fonte de cada registro e a precedência IBGE já usada no mapa.
-  const communityRanking=document.createElement('section');
-  communityRanking.id='municipality-community-ranking';
-  communityRanking.className='municipality-community-ranking';
-  const communityHeading=document.createElement('strong');
-  communityHeading.textContent='Municípios com mais comunidades quilombolas';
-  communityRanking.append(communityHeading);
-  const communityList=document.createElement('div');
-  communityList.className='municipality-community-ranking-list';
-  const municipalityRank=geojson.features
-    .map(feature=>({
-      name:feature.properties?._app_name||'Município',
-      count:Number(feature.properties?._community_count),
-      source:feature.properties?._community_source||''
-    }))
-    .filter(item=>Number.isFinite(item.count)&&item.count>0)
-    .sort((a,b)=>b.count-a.count||a.name.localeCompare(b.name,'pt-BR'))
-    .slice(0,10);
-  municipalityRank.forEach((item,index)=>{
-    const card=document.createElement('div');card.className='municipality-community-rank-item';
-    const position=document.createElement('b');position.className='municipality-community-rank-position';position.textContent=String(index+1);
-    const name=document.createElement('span');name.className='municipality-community-rank-name';name.textContent=item.name;
-    const count=document.createElement('strong');count.className='municipality-community-rank-count';count.textContent=new Intl.NumberFormat('pt-BR').format(item.count);
-    const unit=document.createElement('small');unit.textContent='comunidades';
-    card.append(position,name,count,unit);communityList.append(card);
-  });
-  communityRanking.append(communityList);
-  const communityNote=document.createElement('small');
-  communityNote.className='municipality-community-ranking-source';
-  communityNote.textContent='IBGE · Censo 2022 — Localidades Quilombolas. Para municípios sem quantitativo nessa base, levantamento acadêmico da UFPE (2022/2023). Os dados têm naturezas e períodos distintos.';
-  communityRanking.append(communityNote);
-  const footer=document.querySelector('.map-footer');
-  if(footer) footer.insertAdjacentElement('afterend',communityRanking);
+  const footer=document.querySelector('.map-footer');if(footer)footer.insertAdjacentElement('afterend',legend);
   return boundaries.features.length;
 }
 
