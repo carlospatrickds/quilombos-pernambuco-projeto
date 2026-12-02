@@ -41,7 +41,7 @@
 <div><dt>Fonte original</dt><dd><a data-carousel-source href="https://www.flickr.com/photos/prefeituradeolinda/3617611884/in/photostream/" target="_blank" rel="noopener noreferrer">Flickr · Prefeitura de Olinda · fotografia selecionada</a>.</dd></div>
 <div><dt>Licença</dt><dd>Creative Commons Atribuição 2.0 (CC BY 2.0), conforme identificação dos arquivos originais.</dd></div>
 <div><dt>Crédito da imagem selecionada</dt><dd data-carousel-credit>“Museu Severina Paraíso da Silva (Mãe Biu) - Terreiro de Xambá” por <a href="https://www.flickr.com/photos/prefeituradeolinda/" target="_blank" rel="noopener noreferrer">Prefeitura de Olinda</a>, <a href="https://creativecommons.org/licenses/by/2.0/deed.pt-br" target="_blank" rel="license noopener">CC BY 2.0</a>.</dd></div>
-<div><dt>Condições de reprodução</dt><dd data-carousel-license>CC BY 2.0. Exibida sem filtros, recortes ou modificações.</dd></div>
+<div><dt>Condições de reprodução</dt><dd><span data-carousel-license>CC BY 2.0. Exibida sem filtros, recortes ou modificações.</span> <a data-carousel-license-link href="https://creativecommons.org/licenses/by/2.0/deed.pt-br" target="_blank" rel="license noopener">Ver licença / condições de reprodução</a>.</dd></div>
 </dl>
 <span class="record-note">A orientação e as proporções originais de cada fotografia são preservadas. A legenda e o link da fonte acompanham a imagem selecionada.</span>
 </div>
@@ -102,8 +102,9 @@
     description.textContent = slide.description;
     count.textContent = (index + 1) + ' / ' + slides.length;
     source.href = slide.source;
-    if (slide.credit) credit.textContent = slide.credit;
-    if (slide.license) license.textContent = slide.license;
+    credit.textContent = slide.credit || '“Museu Severina Paraíso da Silva (Mãe Biu) - Terreiro de Xambá” por Prefeitura de Olinda, CC BY 2.0.';
+    license.textContent = slide.license || 'CC BY 2.0. Exibida sem filtros, recortes ou modificações.';
+    root.parentElement.querySelector('[data-carousel-license-link]').href = index === 3 ? slide.source : 'https://creativecommons.org/licenses/by/2.0/deed.pt-br';
   };
   root.querySelector('[data-carousel-prev]').addEventListener('click', () => show(index - 1));
   root.querySelector('[data-carousel-next]').addEventListener('click', () => show(index + 1));
