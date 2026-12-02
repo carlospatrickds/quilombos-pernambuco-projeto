@@ -27,24 +27,44 @@
 
 /* Legenda temática das cinco mesorregiões pernambucanas */
 .mesoregion-legend{
+  position:absolute;z-index:3;left:12px;top:50%;transform:translateY(-50%);
   display:grid;grid-template-columns:minmax(0,1fr);gap:6px;
+  width:min(270px,30%);max-height:72%;overflow-y:auto;
+  padding:12px 13px;background:rgba(251,248,241,.96);
+  border:1px solid rgba(61,37,0,.16);box-shadow:0 8px 24px rgba(61,37,0,.12);
+  color:#5C4A38;font-size:10px;backdrop-filter:blur(8px);
+}
+.mesoregion-legend>strong{width:100%;color:#3D2500;font-size:11px;font-weight:700;margin-bottom:3px}
+.mesoregion-legend-item{display:grid;grid-template-columns:17px 12px minmax(0,1fr) auto;align-items:center;gap:6px;min-width:0}
+.mesoregion-rank{color:#8B7761;font-size:10px;text-align:right}
+.mesoregion-swatch{display:inline-block;width:12px;height:12px;border:1px solid rgba(61,37,0,.16)}
+.mesoregion-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mesoregion-legend-item strong{font-variant-numeric:tabular-nums;color:#3D2500;font-size:10px}
+.mesoregion-legend>small{width:100%;color:#806C57;font-size:9px;margin-top:3px}
+.municipality-community-ranking{
+  display:flex;align-items:stretch;flex-wrap:nowrap;gap:8px;overflow-x:auto;
   margin:12px 0 2px;padding:12px 14px;
   background:rgba(233,221,203,.58);border:1px solid rgba(61,37,0,.13);
   color:#5C4A38;font-size:10px;
 }
-.mesoregion-legend>strong{width:100%;color:#3D2500;font-size:11px;font-weight:700;margin-bottom:3px}
-.mesoregion-legend-item{display:grid;grid-template-columns:20px 13px minmax(160px,1fr) auto;align-items:center;gap:8px;min-width:0;max-width:560px}
-.mesoregion-rank{color:#8B7761;font-size:10px;text-align:right}
-.mesoregion-swatch{display:inline-block;flex:0 0 13px;width:13px;height:13px;border:1px solid rgba(61,37,0,.16)}
-.mesoregion-name{flex:1}
-.mesoregion-legend-item strong{font-variant-numeric:tabular-nums;color:#3D2500;font-size:10px}
-.mesoregion-legend>small{width:100%;color:#806C57;font-size:9px;margin-top:3px}
-@media(max-width:720px){
- .mesoregion-legend{display:grid;grid-template-columns:1fr;gap:7px}
- .mesoregion-legend-item{grid-template-columns:18px 12px minmax(0,1fr) auto;min-width:0;max-width:none;gap:6px}
+.municipality-community-ranking>strong{flex:0 0 100%;color:#3D2500;font-size:11px}
+.municipality-community-rank-item{
+  flex:0 0 auto;min-width:130px;display:grid;
+  grid-template-columns:17px auto;grid-template-rows:auto auto;column-gap:7px;row-gap:3px;
+  align-content:center;padding:7px 9px;background:rgba(251,248,241,.7);
+  border:1px solid rgba(61,37,0,.1);
 }
-
-
+.municipality-community-rank-position{grid-row:1/3;color:#8B7761;font-size:10px;align-self:center}
+.municipality-community-rank-name{font-weight:600;color:#5C4A38;white-space:nowrap}
+.municipality-community-rank-count{font-size:13px;color:#783F32;font-variant-numeric:tabular-nums}
+.municipality-community-rank-item small{font-size:9px;color:#806C57}
+.municipality-community-ranking-source{flex:0 0 100%;color:#806C57;font-size:9px;line-height:1.45}
+@media(max-width:720px){
+ .mesoregion-legend{left:8px;top:auto;bottom:12px;transform:none;width:min(235px,58%);max-height:55%;padding:9px 10px;gap:5px}
+ .mesoregion-legend-item{grid-template-columns:15px 11px minmax(0,1fr) auto;gap:5px}
+ .municipality-community-ranking{flex-wrap:nowrap;gap:7px;padding:10px;overflow-x:auto}
+ .municipality-community-rank-item{min-width:118px}
+}
 .map-hover-tooltip .maplibregl-popup-content{
   padding:8px 12px;background:#FBF8F1;color:#3D2500;
   border:1px solid rgba(61,37,0,.18);box-shadow:0 5px 18px rgba(61,37,0,.16);
