@@ -1,5 +1,5 @@
 import { MUNICIPAL_DATA, MUNICIPAL_ARCHIVES } from './data.js?v=20261201-xamba-editorial-v9';
-import { AUDIOVISUAL_RECORDS } from '../data/biblioteca-audiovisual.js?v=20261201-castainho-ficha-v3';
+import { AUDIOVISUAL_RECORDS } from '../data/biblioteca-audiovisual.js?v=20261202-tres-producoes-v1';
 import { DATA_STATUS } from './config.js';
 import { FCP_BY_IBGE_COMMUNITY } from '../data/certificacoes-fcp-piloto-itacuruba.js';
 import { FCP_MATCHES_BY_IBGE_COMMUNITY, FCP_MATCHES_SOURCE } from '../data/certificacoes-fcp-cruzamento-pernambuco-2025.js?v=20261128-fcp-base-v1';
@@ -560,7 +560,7 @@ export function openMunicipality(feature) {
   const hasResearchCommunities = Number(agresteRecord?.count || 0) > 0;
   const hasArchiveRecords = (MUNICIPAL_ARCHIVES[id] || []).length > 0;
   const normalizePlace = value => String(value || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLocaleLowerCase('pt-BR').trim();
-  const audiovisualRecords = AUDIOVISUAL_RECORDS.filter(record => (record.municipalityCode && String(record.municipalityCode) === id) || normalizePlace(record.municipality) === normalizePlace(name));
+  const audiovisualRecords = AUDIOVISUAL_RECORDS.filter(record => Boolean(record.community) && (record.municipalityCode ? String(record.municipalityCode) === id : normalizePlace(record.municipality) === normalizePlace(name)));
   const hasAudiovisualRecords = audiovisualRecords.length > 0;
   const hasCommunityPresence = hasCensusCommunities || hasResearchCommunities || hasArchiveRecords || hasAudiovisualRecords;
   archiveSection.hidden = !hasCommunityPresence;
@@ -685,7 +685,7 @@ export function openMunicipality(feature) {
       description.textContent = record.description;
       details.append(description);
       const metadata = document.createElement('small');
-      metadata.textContent = ['Comunidade: ' + record.community, 'Ano: ' + record.year, 'Duração: ' + record.duration].join(' · ');
+      metadata.textContent = ['Comunidade: ' + record.community, 'Ano: ' + record.year, record.publicationDate ? 'Publicação: ' + record.publicationDate : null, record.duration ? 'Duração: ' + record.duration : null].filter(Boolean).join(' · ');
       details.append(metadata);
       const link = document.createElement('a');
       link.className = 'archive-audiovisual-record-link';
