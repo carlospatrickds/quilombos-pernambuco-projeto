@@ -143,4 +143,23 @@ export const MUNICIPAL_ARCHIVES = {
       libraryUrl: "biblioteca.html#foto-casa-farinha-castainho"
     }
   ]
+  // Sertânia — fotografia documental do Quilombo Riacho dos Porcos.
+  "2614105": [
+    {
+      type: "photograph",
+      title: "Patrimônio Natural e Histórico de Pernambuco",
+      communityName: "Quilombo Riacho dos Porcos",
+      communityGroup: "Riacho dos Porcos",
+      description: "Paisagem do Quilombo Riacho dos Porcos, Sertânia (PE). Fotografia de Karine Coimbra, 26 maio 2011. Identificação patrimonial: Q112532298. Imagem original, sem filtros, recortes ou alterações.",
+      author: "Karine Coimbra",
+      date: "26/05/2011",
+      source: "Wikimedia Commons · 897 × 656 pixels · identificação patrimonial Q112532298",
+      sourceUrl: "https://commons.wikimedia.org/wiki/File:Patrim%C3%B4nio_Natural_e_Hist%C3%B3rico_de_Pernambuco.jpg",
+      license: "CC BY-SA 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/deed.pt_BR",
+      libraryUrl: "biblioteca.html#foto-riacho-dos-porcos",
+      url: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Patrim%C3%B4nio_Natural_e_Hist%C3%B3rico_de_Pernambuco.jpg",
+      thumbnail: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Patrim%C3%B4nio_Natural_e_Hist%C3%B3rico_de_Pernambuco.jpg"
+    }
+  ],
 };
