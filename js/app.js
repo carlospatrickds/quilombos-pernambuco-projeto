@@ -3,8 +3,8 @@ import {
   loadStates, addStateLayer, showStateView, loadMacroRegions, addMacroRegionLayer,
   setBrazilMapMode, applyMesorregionColors, addMesorregionBoundaries,
   setPernambucoMapMode, setCommunityLayer, addCommunityPointLayer, addPernambucoNortheastOverlay, setNortheastPeMode, clearTerritorialSelection
-} from './mapa.js?v=20261202-ranking-nordeste-v1';
-import { initPanel, closePanel } from './panel.js?v=20261202-biblioteca-central-v15';
+} from './mapa.js?v=20261203-riacho-dos-porcos-v1';
+import { initPanel, closePanel } from './panel.js?v=20261203-riacho-dos-porcos-v1';
 import { initRegionalDashboard } from './dados-gerais.js?v=20261125-kpis-compactos';
 import { initCommunityRanking } from './community-ranking.js?v=20261202-ranking-comunidades-v1';
 import { STATE_CENSUS_2022 } from '../data/populacao-quilombola-estados-censo-2022.js';
