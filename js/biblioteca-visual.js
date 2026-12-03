@@ -41,7 +41,7 @@
     body.append(details);
   }
 
-  albumData.forEach((album, index) => {
+  // Nos símbolos Adinkra, recolhe apenas a ficha técnica; significado, pronúncia e contexto permanecem visíveis.\n  symbols.querySelectorAll(".library-card").forEach(makeTechnicalDetails);\n\n  albumData.forEach((album, index) => {
     const card = document.getElementById(album.id);
     if (!card) return;
     makeTechnicalDetails(card);
