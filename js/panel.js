@@ -1,4 +1,4 @@
-import { MUNICIPAL_DATA, MUNICIPAL_ARCHIVES } from './data.js?v=20261202-biblioteca-central-v12';
+import { MUNICIPAL_DATA, MUNICIPAL_ARCHIVES } from './data.js?v=20261203-riacho-dos-porcos-v1';
 import { AUDIOVISUAL_RECORDS } from '../data/biblioteca-audiovisual.js?v=20261202-onze-negras-v2';
 import { DATA_STATUS } from './config.js';
 import { FCP_BY_IBGE_COMMUNITY } from '../data/certificacoes-fcp-piloto-itacuruba.js';
