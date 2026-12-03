@@ -4,7 +4,7 @@ const records=[
 {id:"foto-censo-quilombola",municipality:"Brasil",community:"População quilombola",type:"Registro institucional",year:"2023",themes:["Censo Demográfico","Identificação quilombola","Pesquisa de campo"]},
 {id:"foto-casa-farinha-castainho",municipality:"Garanhuns",community:"Castainho",type:"Fotografia de comunidade",year:"2008",themes:["Cultura e modos de vida","Trabalho e saberes tradicionais","Território"]},
 {id:"foto-fachada-museu-mae-biu",municipality:"Olinda",community:"Nação Xambá · Portão do Gelo",type:"Fotografia de comunidade",year:"2006–2026",themes:["Quilombo urbano","Memória e patrimônio","Cultura e religiosidade","Nação Xambá"]},
-{id:"foto-quilombo-catuca",municipality:"Pernambuco",community:"Quilombo de Catucá",type:"Registro histórico e cartográfico",year:"Século XIX",themes:["História dos quilombos","Resistência","Território e cartografia"]},
+{id:"foto-quilombo-catuca",municipality:"Pernambuco",community:"Quilombo de Catucá",type:"Registro histórico e cartográfico",year:"2021",themes:["História dos quilombos","Resistência","Território e cartografia"]},
 {id:"symbol-sankofa",municipality:"Referência Akan",community:"Sankofa",type:"Símbolo Adinkra",year:"2022",themes:["Filosofia Akan","Ancestralidade","Memória e aprendizagem"]},
 {id:"symbol-nsaa",municipality:"Referência Akan",community:"Nsaa",type:"Símbolo Adinkra",year:"2022",themes:["Filosofia Akan","Tecelagem","Autenticidade"]},
 {id:"symbol-nkyinkyim",municipality:"Referência Akan",community:"Nkyinkyim",type:"Símbolo Adinkra",year:"2022",themes:["Filosofia Akan","Resistência","Dinamismo"]}
@@ -14,6 +14,18 @@ const filters={municipality:document.getElementById("visual-filter-municipality"
 const count=document.getElementById("visual-count"),position=document.getElementById("visual-position"),navigation=document.getElementById("visual-navigation");
 let visible=[...cards],active=0;
 const sectionOf=card=>card.closest(".library-section");
+cards.forEach(({card})=>{
+ const body=card.querySelector(".library-card-body");
+ if(!body||body.querySelector(".visual-technical"))return;
+ const technicalNodes=[...body.children].filter(node=>node.matches("dl,.record-note,.source-link"));
+ if(!technicalNodes.length)return;
+ const details=document.createElement("details");details.className="visual-technical";
+ const summary=document.createElement("summary");summary.textContent="Mostrar especificação técnica";
+ const content=document.createElement("div");content.className="visual-technical-content";
+ details.append(summary,content);
+ technicalNodes.forEach(node=>content.append(node));
+ body.append(details);
+});
 function populate(select,values){[...new Set(values)].sort((a,b)=>a.localeCompare(b,"pt-BR",{numeric:true})).forEach(value=>{const option=document.createElement("option");option.value=value;option.textContent=value;select.append(option);});}
 populate(filters.municipality,records.map(x=>x.municipality));
 populate(filters.community,records.map(x=>x.community));
