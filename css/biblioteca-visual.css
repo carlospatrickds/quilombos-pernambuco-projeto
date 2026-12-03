@@ -1,0 +1,17 @@
+/* Biblioteca Visual — controles alinhados ao catálogo audiovisual. */
+.visual-catalog{margin:38px 0 28px;padding:22px 0 18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.visual-filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) auto;gap:10px;align-items:end;margin:20px 0 18px;padding:16px;border:1px solid var(--line);background:rgba(233,221,203,.28)}
+.visual-filters label{display:flex;flex-direction:column;gap:6px;color:var(--green);font-size:10px;font-weight:700;letter-spacing:.45px;text-transform:uppercase}
+.visual-filters select{width:100%;min-width:0;min-height:39px;padding:8px 25px 8px 9px;border:1px solid var(--line);border-radius:0;background:#F8F4EB;color:var(--text);font:500 12px 'DM Sans',sans-serif}
+.visual-clear{min-height:39px;padding:8px 12px;border:1px solid var(--terra);background:transparent;color:var(--terra);font:600 11px 'DM Sans',sans-serif;cursor:pointer}
+.visual-clear:hover{background:rgba(120,63,50,.08)}
+.visual-navigation{display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding:10px 0;border-top:1px solid var(--line)}
+.visual-position{color:var(--muted);font-size:11px;letter-spacing:1px;font-weight:700}
+.visual-navigation-actions{display:flex;align-items:center;gap:10px}
+.visual-navigation-actions button{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--line);background:transparent;color:var(--terra);font:300 27px/1 'DM Sans',sans-serif;cursor:pointer}
+.visual-navigation-actions button:hover{background:rgba(233,221,203,.55);border-color:var(--terra)}
+.visual-navigation-actions button:disabled{opacity:.4;cursor:not-allowed}
+.visual-empty{padding:28px;border:1px dashed var(--line);color:var(--muted);text-align:center;font-size:13px}
+.library-section[hidden],.library-card[hidden]{display:none!important}
+@media(max-width:900px){.visual-filters{grid-template-columns:repeat(3,minmax(0,1fr))}.visual-clear{width:100%}}
+@media(max-width:700px){.visual-filters{grid-template-columns:repeat(2,minmax(0,1fr));padding:12px}.visual-clear{grid-column:1/-1}.visual-catalog{padding-top:18px}}
