@@ -18,7 +18,8 @@
   const albumData = [
     {id:"foto-casa-farinha-castainho",name:"Castainho",municipality:"Garanhuns",count:"01 fotografia"},
     {id:"fotos-comunidade-lambedor",name:"Lambedor",municipality:"Lagoa Grande",count:"03 fotografias"},
-    {id:"foto-fachada-museu-mae-biu",name:"Nação Xambá",municipality:"Olinda · Portão do Gelo",count:"06 fotografias"}
+    {id:"foto-fachada-museu-mae-biu",name:"Nação Xambá",municipality:"Olinda · Portão do Gelo",count:"06 fotografias"},
+    {id:"foto-riacho-dos-porcos",name:"Riacho dos Porcos",municipality:"Sertânia",count:"01 fotografia"}
   ];
 
   function makeTechnicalDetails(card) {
