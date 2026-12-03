@@ -1,3 +1,14 @@
+## 2026-12-03
+
+### v151 — Inserção da fotografia do Quilombo Riacho dos Porcos
+- Inserida a fotografia original de Karine Coimbra (26/05/2011) no acervo municipal de Sertânia (código IBGE 2614105), para exibição na seção “Fotografias da comunidade” do painel municipal.
+- Cadastrado o mesmo arquivo, sem duplicação, na Biblioteca Visual como registro documental do Quilombo Riacho dos Porcos.
+- Preservados o arquivo original, a proporção 897 × 656, a ampliação por link, a legenda, os créditos, a fonte Wikimedia Commons, a licença CC BY-SA 4.0 e a identificação patrimonial Q112532298.
+- Não houve alterações em GeoJSON, geometrias, projeções, dados estatísticos ou identificadores territoriais.
+
+**Arquivos alterados:** `js/data.js`, `js/panel.js`, `js/mapa.js`, `js/app.js`, `biblioteca.html`, `js/biblioteca-visual.js`, `index.html`, `CHANGELOG.md`.
+**Validação técnica:** conferidos o código municipal, o registro editorial, os links de fonte/licença, a presença do card na Biblioteca Visual e a inclusão do álbum na lista de comunidades. A renderização e a ampliação no site publicado ainda dependem de teste no navegador após a atualização do GitHub Pages.
+
 ## 2026-11-30
 
 ### 00:22 — Validação dos modais e padronização das fichas municipais
