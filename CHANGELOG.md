@@ -10,7 +10,7 @@
 - Explicitado que delimitação territorial não equivale a certificação pela Fundação Cultural Palmares nem a titulação ou conclusão da regularização fundiária.
 - Preservadas a regra do indicador verde, a ordenação do ranking, a base cartográfica, as geometrias, as projeções e as demais camadas.
 
-**Arquivos alterados:** `js/community-ranking.js`, `css/mapa.css`, `CHANGELOG.md`.
+**Arquivos alterados:** `js/community-ranking.js`, `css/mapa.css`, `js/app.js`, `index.html`, `CHANGELOG.md` (incluída atualização dos identificadores de cache).
 
 ---
 
