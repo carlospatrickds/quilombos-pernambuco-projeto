@@ -1,3 +1,15 @@
+## 2026-12-04
+
+### v152 — Simplificação da Biblioteca Visual e modal de créditos
+- Removidos textos explicativos redundantes dos álbuns fotográficos.
+- Retirada a coluna lateral com informações repetidas; a apresentação passa a priorizar fotografia, título e legenda.
+- Criado botão “Consultar créditos e informações técnicas”, com modal que reúne os metadados e links da fotografia selecionada.
+- Aplicado o mesmo padrão aos álbuns e registros fotográficos convertidos em carrossel.
+- Adicionado pré-carregamento das imagens dos carrosséis de Lambedor e Nação Xambá, sem reduzir resolução ou substituir os arquivos de origem.
+- Preservados os símbolos Adinkra, registros, créditos, fontes, identificadores, dados e estruturas cartográficas.
+
+**Arquivos alterados:** `biblioteca.html`, `js/biblioteca-visual.js`, `css/biblioteca-visual.css`, `index.html`, `CHANGELOG.md`.
+**Validação:** conferência estrutural do código e dos registros. A validação visual e a medição do tempo de carregamento no navegador publicado ainda precisam ser realizadas.
 ## 2026-12-03
 
 ### v151 — Inserção da fotografia do Quilombo Riacho dos Porcos
