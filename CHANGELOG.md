@@ -1,5 +1,15 @@
 ## 2026-12-05
 
+### v159 — Padronização do menu da Central de Relatórios
+- Aplicados à página de relatórios os estilos de navegação já utilizados nas demais páginas do Atlas: botão hambúrguer, painel suspenso, links, estados de foco e item da página atual.
+- Corrigido o comportamento responsivo do cabeçalho para telas estreitas, mantendo marca, acesso inicial e menu alinhados.
+- Garantido que a lista de links fique oculta quando o menu estiver fechado e seja exibida somente ao abrir o controle.
+- Mantidas as regras específicas da folha de relatório e da impressão; o cabeçalho permanece oculto no PDF.
+
+**Validação:** comparação com a estrutura e as regras de menu de `biblioteca.html`/`css/biblioteca.css`; conferência de HTML, seletores e cache CSS. Teste visual no navegador ainda depende de atualização da publicação.
+
+## 2026-12-05
+
 ### v158 — Layout de relatório e catálogo de disponibilidade comunitária
 - Reestruturado o espaço lateral da página de relatórios para impedir que o conteúdo fique sob a faixa Adinkra; a faixa fica limitada às margens visuais e é removida explicitamente na impressão.
 - Definidas margens A4, largura útil da folha, regras de quebra de página e proteção de cards, linhas, títulos e rodapé contra cortes.
