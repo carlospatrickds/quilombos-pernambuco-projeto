@@ -102,7 +102,7 @@ function createModal() {
         <span id="community-ranking-total" class="community-ranking-total"></span>
       </div>
       <div class="community-ranking-legend">
-        <span><i class="community-record-dot"></i> Possui ficha ou registro catalogado</span>
+        <span><i class="community-record-dot"></i> Bolinha verde ao lado do município: possui ao menos um registro catalogado no acervo do Atlas (Biblioteca Visual ou Audiovisual).</span>
         <span><i class="community-no-record-dot"></i> Sem ficha identificada no Atlas</span>
       </div>
       <div id="community-ranking-list" class="community-ranking-list" aria-live="polite"></div>
@@ -165,8 +165,11 @@ export function initCommunityRanking(getFeatures) {
         const indicator = document.createElement('span');
         indicator.className = 'municipality-record-indicator';
         indicator.setAttribute('role', 'img');
-        indicator.setAttribute('aria-label', 'Possui registros catalogados no Atlas');
-        indicator.title = 'Possui registros catalogados no Atlas';
+        indicator.setAttribute('role', 'img');
+        indicator.setAttribute('aria-label', 'Possui ao menos um registro catalogado no acervo do Atlas');
+        indicator.setAttribute('data-tooltip', 'Possui ao menos um registro catalogado no Atlas — Biblioteca Visual ou Audiovisual');
+        indicator.setAttribute('tabindex', '0');
+        indicator.title = 'Possui ao menos um registro catalogado no Atlas — Biblioteca Visual ou Audiovisual';
         Object.assign(indicator.style, {
           display: 'inline-block', width: '8px', height: '8px', minWidth: '8px',
           marginLeft: '7px', borderRadius: '50%', backgroundColor: '#6f9664',
