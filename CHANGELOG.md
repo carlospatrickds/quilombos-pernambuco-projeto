@@ -1,5 +1,17 @@
 ## 2026-12-05
 
+### v158 — Layout de relatório e catálogo de disponibilidade comunitária
+- Reestruturado o espaço lateral da página de relatórios para impedir que o conteúdo fique sob a faixa Adinkra; a faixa fica limitada às margens visuais e é removida explicitamente na impressão.
+- Definidas margens A4, largura útil da folha, regras de quebra de página e proteção de cards, linhas, títulos e rodapé contra cortes.
+- Tornada explícita a seleção de comunidades, com explicação metodológica e atalhos de busca para Nação Xambá, Lambedor, Onze Negras e Negros do Osso.
+- Criado catálogo de disponibilidade por comunidade, cruzando álbuns da Biblioteca Visual, registros da Biblioteca Audiovisual e acervo documental municipal com vínculo nominal explícito.
+- Diferenciados conteúdos específicos da comunidade e fontes documentais gerais; ausência de registro no Atlas não é apresentada como inexistência de material.
+- Bases estatísticas, cartografia, identificadores e conteúdo original das bibliotecas preservados.
+
+**Validação:** inspeção estática dos módulos de acervo e dos dados; conferência de correspondência dos exemplos nos catálogos; revisão dos seletores, imports e regras de impressão. O diálogo de impressão e a renderização no navegador publicado ainda precisam de confirmação visual.
+
+## 2026-12-05
+
 ### v157 — Correção de impressão e relatórios por comunidades
 - Corrigida a impressão para ocultar a faixa decorativa lateral do layout global, eliminando a sobreposição sobre o relatório e ajustando a área útil da página A4.
 - Adicionada modalidade de relatório por comunidades, com busca textual e seleção múltipla a partir das denominações da Tabela de Resultado 2 do IBGE.
