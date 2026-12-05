@@ -3,6 +3,7 @@ import { QUILOMBOLA_2022, QUILOMBOLA_SOURCE_2022 } from '../data/populacao-quilo
 import { QUILOMBOLA_LOCALITIES_BY_MUNICIPALITY, QUILOMBOLA_LOCALITIES_SOURCE } from '../data/localidades-quilombolas-municipais-censo-2022.js';
 import { FCP_MATCHES_BY_IBGE_COMMUNITY, FCP_MATCHES_SOURCE } from '../data/certificacoes-fcp-cruzamento-pernambuco-2025.js';
 import { MUNICIPAL_ARCHIVES } from './data.js';
+import { AUDIOVISUAL_RECORDS } from '../data/biblioteca-audiovisual.js';
 
 const $ = selector => document.querySelector(selector);
 const fmt = value => value === null || value === undefined ? 'Não disponível na base consultada' : Number(value).toLocaleString('pt-BR');
@@ -57,6 +58,47 @@ document.querySelectorAll('[data-mode]').forEach(button=>button.addEventListener
  report.hidden=true;
  status.textContent=reportMode==='municipal'?'Selecione um município e gere o relatório.':'Selecione uma ou mais comunidades e gere o relatório.';
 }));
+
+
+const VISUAL_COMMUNITY_CATALOG = [
+ {name:"Castainho",municipality:"Garanhuns",photos:1,href:"biblioteca.html#foto-casa-farinha-castainho"},
+ {name:"Lambedor",municipality:"Lagoa Grande",photos:3,href:"biblioteca.html#fotos-comunidade-lambedor"},
+ {name:"Nação Xambá",municipality:"Olinda",photos:6,href:"biblioteca.html#foto-fachada-museu-mae-biu"},
+ {name:"Riacho dos Porcos",municipality:"Sertânia",photos:1,href:"biblioteca.html#foto-riacho-dos-porcos"}
+];
+const visualByCommunity=new Map(VISUAL_COMMUNITY_CATALOG.map(x=>[norm(x.name),x]));
+const audiovisualByCommunity=new Map();
+AUDIOVISUAL_RECORDS.forEach(record=>{const key=norm(record.community);if(!audiovisualByCommunity.has(key))audiovisualByCommunity.set(key,[]);audiovisualByCommunity.get(key).push(record);});
+const availabilitySearch=$('#availability-search');
+const availabilityContainer=$('#community-availability');
+function availabilityCatalog(){
+ const names=new Map();
+ communityCatalog.forEach(item=>{const key=norm(item.name);if(!names.has(key))names.set(key,{name:item.name,municipality:item.municipality,code:item.code,id:item.id});});
+ VISUAL_COMMUNITY_CATALOG.forEach(item=>{const key=norm(item.name);if(!names.has(key))names.set(key,{name:item.name,municipality:item.municipality});});
+ AUDIOVISUAL_RECORDS.forEach(item=>{const key=norm(item.community);if(!names.has(key))names.set(key,{name:item.community,municipality:item.municipality});});
+ return [...names.values()].sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
+}
+const availabilityRows=availabilityCatalog();
+function renderAvailability(){
+ const query=norm(availabilitySearch.value);
+ const rows=availabilityRows.filter(item=>!query||norm(item.name+' '+item.municipality).includes(query));
+ $('#availability-total').textContent=availabilityRows.length+' denominações catalogadas';
+ availabilityContainer.innerHTML=rows.map(item=>{
+  const key=norm(item.name),visual=visualByCommunity.get(key),videos=audiovisualByCommunity.get(key)||[];
+  const municipal=(item.code&&MUNICIPAL_ARCHIVES[item.code])||[];
+  const docs=municipal.filter(x=>x.communityName||x.communityGroup).filter(x=>{const label=norm(x.communityName||x.communityGroup);return label===key||label.includes(key)||key.includes(label);});
+  const historical=videos.length>0||docs.some(x=>x.description||x.panelReference);
+  const visualLabel=visual?'Fotografias: '+visual.photos:'Fotografias: sem registro cadastrado';
+  const videoLabel='Audiovisual: '+(videos.length?videos.length+' registro(s)':'sem registro cadastrado');
+  const docLabel='Documentos: '+(docs.length?docs.length+' registro(s)':'sem registro específico cadastrado');
+  const histLabel='Informações históricas/contextuais: '+(historical?'descrição ou registro associado':'sem registro específico cadastrado');
+  const links=[visual?'<a href="'+visual.href+'">Abrir biblioteca visual</a>':'',videos.length?'<a href="biblioteca-audiovisual.html">Abrir biblioteca audiovisual</a>':'',docs.length?'<a href="biblioteca-documental.html">Consultar biblioteca documental</a>':''].filter(Boolean).join(' · ');
+  return '<article class="availability-item"><div><h4>'+esc(item.name)+'</h4><p>'+esc(item.municipality)+' · Pernambuco</p></div><div class="availability-badges"><span class="availability-badge '+(visual?'available':'none')+'">'+esc(visualLabel)+'</span><span class="availability-badge '+(videos.length?'available':'none')+'">'+esc(videoLabel)+'</span><span class="availability-badge '+(docs.length?'available':'none')+'">'+esc(docLabel)+'</span><span class="availability-badge '+(historical?'available':'none')+'">'+esc(histLabel)+'</span>'+(links?'<div>'+links+'</div>':'')+'</div></article>';
+ }).join('')||'<p class="empty-community-list">Nenhuma comunidade encontrada no catálogo de disponibilidade.</p>';
+}
+renderAvailability();
+availabilitySearch.addEventListener('input',renderAvailability);
+document.querySelectorAll('[data-community-search]').forEach(button=>button.addEventListener('click',()=>{$('#community-search').value=button.dataset.communitySearch;renderCommunityPicker();communitySearch.focus();}));
 
 function sourceList(){
  return '<section><h3>Fontes e referências</h3><ul><li>'+esc(POPULATION_SOURCE_2022.institution)+'. '+esc(POPULATION_SOURCE_2022.survey)+', tabela '+esc(POPULATION_SOURCE_2022.table)+', variável '+esc(POPULATION_SOURCE_2022.variable)+'. <a href="'+esc(POPULATION_SOURCE_2022.url)+'">Fonte</a>.</li><li>IBGE. Censo Demográfico 2022, SIDRA, tabela 9578. '+esc(QUILOMBOLA_SOURCE_2022)+'</li><li>'+esc(QUILOMBOLA_LOCALITIES_SOURCE.title)+'. '+esc(QUILOMBOLA_LOCALITIES_SOURCE.table)+'. <a href="'+esc(QUILOMBOLA_LOCALITIES_SOURCE.url)+'">Fonte</a>.</li><li>Fundação Cultural Palmares. Base de cruzamento; posição de '+esc(FCP_MATCHES_SOURCE.snapshot)+'. <a href="'+esc(FCP_MATCHES_SOURCE.url)+'">Dados abertos</a>.</li></ul></section>';
