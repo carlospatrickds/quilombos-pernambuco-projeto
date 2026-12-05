@@ -1,5 +1,14 @@
 ## 2026-12-04
 
+### v154 — Diagnóstico de inicialização e redundância do MapLibre
+- Incluído carregamento alternativo da biblioteca MapLibre pelo jsDelivr caso o CDN principal falhe.
+- Adicionado tratamento de falhas na inicialização do aplicativo e aviso após 20 segundos caso o evento de carregamento do mapa não ocorra.
+- Erros de módulos passam a ser apresentados na área do mapa, em vez de manter o carregador indefinidamente.
+- Mantida a correção de sintaxe da v153; nenhuma geometria ou base de dados foi modificada.
+
+**Arquivos alterados:** `index.html`, `js/app.js`, `CHANGELOG.md`.
+**Validação:** conferência do código e das referências no repositório. Teste visual no navegador ainda pendente.
+
 ### v153 — Correção da inicialização do mapa e das camadas comunitárias
 - Corrigido erro de sintaxe em `js/data.js`: inserida a vírgula que separa os registros municipais de Garanhuns e Sertânia.
 - O erro impedia a interpretação do módulo de dados importado pelo mapa e bloqueava a inicialização do Atlas, incluindo a malha municipal e as camadas de comunidades.
