@@ -312,7 +312,20 @@
     </div>
   </aside>
 
-  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" onerror="this.onerror=null;const fallback=document.createElement('script');fallback.src='https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js';document.head.appendChild(fallback);"></script>
+  <script>
+    window.maplibreReady = new Promise(resolve => {
+      const load = (src, fallback) => {
+        const script = document.createElement('script');
+        script.src = src;
+        script.onload = resolve;
+        script.onerror = () => fallback
+          ? load('https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js', false)
+          : resolve();
+        document.head.appendChild(script);
+      };
+      load('https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js', true);
+    });
+  </script>
   <script>
     window.addEventListener('error', event => {
       const loading = document.getElementById('map-loading');
