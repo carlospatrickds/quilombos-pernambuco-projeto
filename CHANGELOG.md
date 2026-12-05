@@ -1,5 +1,18 @@
 ## 2026-12-05
 
+### v168 — Ícone minimalista de casa para localidades quilombolas
+- Simplificado o marcador cartográfico: silhueta de casa em terracota, com porta em tom palha, sem janelas, contorno branco ou forma circular.
+- Reduzida a escala dos ícones, mantendo a proporcionalidade por quantidade de comunidades declaradas.
+- Mantidos pontos representativos municipais, coordenadas, interações, tooltips, critérios de visibilidade e camadas existentes.
+- Nenhuma alteração em zoom, enquadramento, GeoJSON, geometrias ou projeções.
+- Atualizado o identificador de cache do módulo cartográfico.
+
+**Arquivos alterados:** `js/mapa.js`, `js/app.js`, `CHANGELOG.md`.
+
+---
+
+## 2026-12-05
+
 ### v167 — Substituição das bolhas por ícones de casas no mapa de Pernambuco
 - Substituídos os círculos proporcionais da camada de comunidades quilombolas por ícones vetoriais de pequenas casas.
 - Mantida a cor terracota com contorno claro, em coerência com a identidade visual do Atlas.
