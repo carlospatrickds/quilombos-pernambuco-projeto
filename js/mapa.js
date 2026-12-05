@@ -236,16 +236,45 @@ export function addCommunityPointLayer(map, geojson) {
       },geometry:{type:'Point',coordinates}};
     }).filter(Boolean);
   map.addSource(sourceId,{type:'geojson',data:{type:'FeatureCollection',features}});
+
+  // Ícone vetorial de casa, desenhado em canvas para manter nitidez em alta densidade.
+  // Os pontos continuam sendo representativos dos municípios, não localizações exatas
+  // das comunidades quilombolas.
+  const houseImageId='quilombola-house-marker';
+  if(!map.hasImage(houseImageId)){
+    const canvas=document.createElement('canvas');
+    canvas.width=64;canvas.height=64;
+    const ctx=canvas.getContext('2d');
+    ctx.lineJoin='round';ctx.lineCap='round';
+    // Corpo da casa.
+    ctx.fillStyle='#C94F2D';
+    ctx.strokeStyle='#FFF8ED';
+    ctx.lineWidth=4;
+    ctx.beginPath();
+    ctx.moveTo(15,29);ctx.lineTo(15,54);ctx.lineTo(49,54);
+    ctx.lineTo(49,29);ctx.closePath();ctx.fill();ctx.stroke();
+    // Telhado.
+    ctx.beginPath();
+    ctx.moveTo(8,31);ctx.lineTo(32,9);ctx.lineTo(56,31);
+    ctx.closePath();ctx.fill();ctx.stroke();
+    // Porta e janela, em palha clara.
+    ctx.fillStyle='#FFF8ED';
+    ctx.fillRect(27,39,10,15);
+    ctx.fillRect(18,34,6,7);
+    ctx.fillRect(40,34,6,7);
+    map.addImage(houseImageId,canvas,{pixelRatio:2});
+  }
   map.addLayer({
-    id:layerId,type:'circle',source:sourceId,
-    layout:{visibility:'none'},
-    paint:{
-      'circle-radius':['interpolate',['linear'],['get','count'],1,5,3,7,6,10,11,14],
-      'circle-color':'#C94F2D',
-      'circle-opacity':0.9,
-      'circle-stroke-color':'#FFF8ED',
-      'circle-stroke-width':1.5
-    }
+    id:layerId,type:'symbol',source:sourceId,
+    layout:{
+      visibility:'none',
+      'icon-image':houseImageId,
+      'icon-size':['interpolate',['linear'],['get','count'],1,0.42,3,0.52,6,0.65,11,0.78],
+      'icon-anchor':'center',
+      'icon-allow-overlap':true,
+      'icon-ignore-placement':true
+    },
+    paint:{'icon-opacity':0.96}
   });
   return features.length;
 }
@@ -539,7 +568,7 @@ export function bindMapInteractions(map, geojson, options = {}) {
     if(id!==selectedId)map.setFeatureState({source:SOURCE_ID,id},{hover:true});
   });
   map.on('mousemove',FILL_ID,event=>{
-    // Na visualização por recortes territoriais, as etiquetas pertencem somente às bolhas proporcionais.
+    // Na visualização por recortes territoriais, as etiquetas pertencem somente às casinhas proporcionais.
     if(getMode()==='subregioes')return;
     const feature=event.features?.[0];if(feature)handleHover(feature,event.lngLat);
   });
