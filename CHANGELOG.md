@@ -1,5 +1,15 @@
 ## 2026-12-05
 
+### v164 — Legenda e dica contextual do indicador verde no ranking
+- Tornada mais explícita a legenda do ranking: a bolinha verde ao lado do município indica ao menos um registro catalogado na Biblioteca Visual ou Audiovisual do Atlas.
+- Adicionada etiqueta flutuante ao passar o mouse sobre a bolinha, também disponível por foco de teclado.
+- Mantidos o critério de identificação dos registros e os dados do ranking; nenhuma classificação territorial ou de reconhecimento foi alterada.
+
+**Arquivos alterados:** `js/community-ranking.js`, `css/mapa.css`, `CHANGELOG.md`.
+**Validação:** conferidos os atributos acessíveis, a legenda e os estados hover/focus. Teste visual no navegador ainda necessário.
+
+## 2026-12-05
+
 ### v163 — Ajuste do enquadramento da fotografia do Censo
 - Deslocada a área visível da fotografia aproximadamente 15 pontos percentuais para cima, ajustando o `object-position` vertical de 43% para 58%.
 - Aplicado o mesmo enquadramento vertical em telas móveis para manter a identificação “IBGE” na camisa azul sempre que o corte permitir.
