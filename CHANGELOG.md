@@ -1,5 +1,15 @@
 ## 2026-12-05
 
+### v162 — Clareamento dos cards de recursos educativos
+- Clareados em aproximadamente 30% os três fundos terracota, preservando a progressão do tom mais escuro ao mais claro.
+- Mantidos os textos claros, os contrastes, os efeitos de foco/hover e a estrutura responsiva.
+- Atualizada a referência de cache da folha de estilos.
+
+**Arquivos alterados:** `css/style.css`, `index.html`, `CHANGELOG.md`.
+**Validação:** conferidos os três gradientes e a referência de cache. Teste visual no navegador ainda necessário.
+
+## 2026-12-05
+
 ### v161 — Destaque visual dos recursos educativos do Censo
 - Aplicado degradê terracota progressivo aos três cards da seção “Como o Censo foi realizado?”, do tom mais escuro ao mais claro.
 - Ajustados textos, rótulos e links para contraste e legibilidade sobre os novos fundos.
