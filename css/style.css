@@ -1275,3 +1275,19 @@ body::after{
 @media(max-width:380px){
  .map-toolbar>.map-actions>.map-mode-toggle,.map-toolbar>.map-actions>#pernambuco-map-mode,.map-toolbar>.map-actions>#brazil-map-mode,.map-toolbar>.map-actions>.community-ranking-trigger{flex-basis:100%}
 }
+
+
+/* v160 — Recursos educativos do IBGE dentro do contexto do primeiro Censo Quilombola. */
+.census-learning{margin-top:28px;padding:22px 0 4px;border-top:1px solid rgba(120,63,50,.22)}
+.census-learning-heading{max-width:760px;margin-bottom:16px}
+.census-learning-heading h3{margin:7px 0 8px;color:#3D2500;font:500 clamp(21px,2.5vw,28px)/1.15 Fraunces,Georgia,serif}
+.census-learning-heading p{max-width:720px;margin:0;color:#665747;font-size:13px;line-height:1.65}
+.census-learning-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.census-learning-card{display:flex;flex-direction:column;align-items:flex-start;gap:9px;min-width:0;padding:17px 16px;border:1px solid rgba(120,63,50,.2);background:rgba(247,244,235,.72);color:#3D2500;text-decoration:none;transition:border-color .18s ease,background .18s ease,transform .18s ease}
+.census-learning-card:hover,.census-learning-card:focus-visible{border-color:#783F32;background:#F7F0E4;transform:translateY(-2px);outline:2px solid rgba(120,63,50,.18);outline-offset:2px}
+.census-learning-type{color:#783F32;font:700 9px/1.4 "DM Sans",sans-serif;letter-spacing:1.05px}
+.census-learning-card strong{font:600 17px/1.2 Fraunces,Georgia,serif}
+.census-learning-card>span:not(.census-learning-type):not(.census-learning-link){color:#665747;font-size:11px;line-height:1.6}
+.census-learning-link{margin-top:auto;padding-top:5px;color:#783F32;font-size:11px;font-weight:700}
+@media(max-width:850px){.census-learning-grid{grid-template-columns:1fr 1fr}.census-learning-card:last-child{grid-column:1/-1}}
+@media(max-width:560px){.census-learning{margin-top:22px;padding-top:18px}.census-learning-grid{grid-template-columns:1fr}.census-learning-card:last-child{grid-column:auto}.census-learning-card{padding:15px}}
