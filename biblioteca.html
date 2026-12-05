@@ -47,9 +47,7 @@
   </div>
 </div>
 <div class="library-card-body">
-  <span class="record-status">Acervo fotográfico · CC BY-SA 4.0</span>
-  <p class="record-meaning">Comunidade Quilombola Lambedor · Lagoa Grande, Pernambuco</p>
-  <p>Carrossel com três registros fotográficos da mesma comunidade. A legenda, a autoria, a data, a origem e as condições de uso são atualizadas conforme a fotografia selecionada.</p>
+  
   <dl>
     <div><dt>Autoria</dt><dd data-lambedor-author>Tiago Lubiana · obra própria</dd></div>
     <div><dt>Data do registro</dt><dd data-lambedor-date>17 de agosto de 2024</dd></div>
@@ -104,11 +102,13 @@
       note: 'Fotografia disponibilizada sob a licença CC BY-SA 4.0. A imagem é exibida sem alterações. Se houver adaptação, indicar as modificações e compartilhar o material adaptado sob a mesma licença ou licença compatível.'
     }
   ];
+  slides.forEach(item => { const preload = new Image(); preload.src = item.src; });
   let active = 0;
   const $ = selector => root.querySelector(selector);
   const show = index => {
     const item = slides[index];
-    $('[data-lambedor-image]').src = item.src;
+    const image = $('[data-lambedor-image]');
+    if (image.src !== item.src) { const ready = new Image(); ready.src = item.src; if (ready.complete) image.src = item.src; else ready.onload = () => { image.src = item.src; }; }
     $('[data-lambedor-image]').alt = item.alt;
     $('[data-lambedor-link]').href = item.href;
     $('[data-lambedor-title]').textContent = item.title;
@@ -159,9 +159,7 @@
   </div>
 </div>
 <div class="library-card-body">
-<span class="record-status">Acervo fotográfico · licença CC BY 2.0</span>
-<p class="record-meaning">Portão do Gelo · Olinda, Pernambuco</p>
-<p>O carrossel reúne registros do Terreiro de Santa Bárbara Nação Xambá, do Museu Severina Paraíso da Silva (Mãe Biu) e das manifestações culturais do Polo Afro Nação Xambá no Carnaval de Olinda. As legendas e os créditos acompanham cada fotografia.</p>
+
 <dl>
 <div><dt>Crédito fotográfico</dt><dd>Prefeitura de Olinda (crédito informado na publicação original: Passarinho / Prefeitura de Olinda).</dd></div>
 <div><dt>Data dos registros</dt><dd>20 de abril de 2006.</dd></div>
@@ -232,6 +230,7 @@
       license: 'CC BY 2.0. Fotografia exibida sem filtros, recortes ou modificações.'
     }
   ];
+  slides.forEach(item => { const preload = new Image(); preload.src = item.src; });
   let index = 0;
   const image = root.querySelector('[data-carousel-image]');
   const link = root.querySelector('[data-carousel-link]');
@@ -303,4 +302,4 @@
 </div>
 <div class="bibliographic-record"><span class="section-kicker">REFERÊNCIA BIBLIOGRÁFICA DA COLEÇÃO</span><h3>Obra de referência</h3><p><strong>NASCIMENTO, Elisa Larkin; GÁ, Luiz Carlos (org.).</strong> <em>Adinkra: sabedoria em símbolos africanos</em>. 2. ed. Rio de Janeiro: Cobogó; Ipeafro, 2022.</p><dl><div><dt>ISBN</dt><dd>978-65-5691-076-5</dd></div><div><dt>Classificação catalográfica</dt><dd>A183 · CIP-Brasil</dd></div><div><dt>Créditos editoriais identificados na página fotografada</dt><dd>Revisão final: Eduardo Carneiro. Projeto gráfico: Thiago Lacaz.</dd></div></dl><p class="record-note">Referência transcrita a partir da ficha catalográfica fotografada e enviada pelo responsável pelo projeto. Os registros de Sankofa, Nsaa e Nkyinkyim indicam as páginas específicas consultadas (28, 82 e 108).</p></div>
 </section>
-<section class="library-next"><span class="section-kicker">PRÓXIMA ETAPA DO ACERVO</span><h2>Imagens das comunidades</h2><p>Fotografias, mapas, documentos, registros históricos e ilustrações poderão ser cadastrados aqui e posteriormente vinculados aos painéis municipais e comunitários, sempre com legenda, autoria, fonte, data e condições de uso.</p><a href="index.html">Voltar ao Atlas territorial →</a></section><section class="library-next"><span class="section-kicker">OUTRO ACERVO</span><h2>Biblioteca documental</h2><p>Consulte livros, dissertações, artigos, bases estatísticas, documentos institucionais e legislação utilizados na fundamentação do Atlas.</p><a href="biblioteca-documental.html">Acessar biblioteca documental →</a></section><footer class="site-footer"><span>QUILOMBOS DE PERNAMBUCO</span><span>Biblioteca visual · Acervo em construção</span></footer></main></div><script type="module" src="js/biblioteca-visual.js?v=20261203-riacho-dos-porcos-v1"></script><script type="module" src="js/biblioteca-audio.js?v=20261130-tres-adinkra-v2"></script></body></html>
+<section class="library-next"><span class="section-kicker">PRÓXIMA ETAPA DO ACERVO</span><h2>Imagens das comunidades</h2><p>Fotografias, mapas, documentos, registros históricos e ilustrações poderão ser cadastrados aqui e posteriormente vinculados aos painéis municipais e comunitários, sempre com legenda, autoria, fonte, data e condições de uso.</p><a href="index.html">Voltar ao Atlas territorial →</a></section><section class="library-next"><span class="section-kicker">OUTRO ACERVO</span><h2>Biblioteca documental</h2><p>Consulte livros, dissertações, artigos, bases estatísticas, documentos institucionais e legislação utilizados na fundamentação do Atlas.</p><a href="biblioteca-documental.html">Acessar biblioteca documental →</a></section><footer class="site-footer"><span>QUILOMBOS DE PERNAMBUCO</span><span>Biblioteca visual · Acervo em construção</span></footer></main></div><script type="module" src="js/biblioteca-visual.js?v=20261204-modal-creditos-preload-v1"></script><script type="module" src="js/biblioteca-audio.js?v=20261130-tres-adinkra-v2"></script></body></html>
