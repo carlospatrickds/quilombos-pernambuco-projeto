@@ -1,5 +1,16 @@
 ## 2026-12-05
 
+### v161 — Destaque visual dos recursos educativos do Censo
+- Aplicado degradê terracota progressivo aos três cards da seção “Como o Censo foi realizado?”, do tom mais escuro ao mais claro.
+- Ajustados textos, rótulos e links para contraste e legibilidade sobre os novos fundos.
+- Incluídos estados de hover e foco com elevação discreta, sem alterar conteúdo ou destinos dos links.
+- Atualizada a referência de cache da folha de estilos.
+
+**Arquivos alterados:** `css/style.css`, `index.html`, `CHANGELOG.md`.
+**Validação:** conferidos os três seletores de cor, os estados de foco/hover e a referência de cache. Teste visual final no navegador ainda necessário.
+
+## 2026-12-05
+
 ### v160 — Recursos educativos do IBGE na seção do primeiro Censo Quilombola
 - Inserido, dentro da seção existente “O primeiro Censo Quilombola”, o bloco “Como o Censo foi realizado?”, com acesso ao vídeo explicativo, ao livreto educativo pré-censitário e à página de resultados do IBGE.
 - Identificada a natureza de cada material: vídeo explicativo; livreto produzido antes da coleta, com as perguntas previstas; e página educativa com resultados posteriores ao levantamento.
