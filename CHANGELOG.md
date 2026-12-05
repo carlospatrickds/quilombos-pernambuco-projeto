@@ -1,5 +1,21 @@
 ## 2026-12-05
 
+### v165 — Indicador de Territórios Quilombolas oficialmente delimitados no ranking municipal
+- Incluído indicador vermelho independente do indicador verde da Biblioteca Visual/Audiovisual.
+- O indicador vermelho identifica oito municípios pernambucanos com localidades associadas a Territórios Quilombolas oficialmente delimitados, conforme cruzamento dos códigos municipais do Apêndice 1 com os registros do Apêndice 2 e conferência dos nomes de territórios na Tabela de Resultado 3 do IBGE — Censo Demográfico 2022.
+- Municípios identificados: Cabrobó (2603009), Carnaubeira da Penha (2603926), Garanhuns (2606002), Mirandiba (2609303), Orocó (2609808), Salgueiro (2612208), Santa Maria da Boa Vista (2612604) e Terra Nova (2615201).
+- Atualizada a legenda para explicar os indicadores verde, vermelho e cinza.
+- Adicionada explicação acessível por mouse e teclado para o indicador vermelho, com os nomes dos territórios associados.
+- Identificadas no rodapé as quatro fontes do IBGE, com título completo e link para a página oficial da publicação.
+- Explicitado que delimitação territorial não equivale a certificação pela Fundação Cultural Palmares nem a titulação ou conclusão da regularização fundiária.
+- Preservadas a regra do indicador verde, a ordenação do ranking, a base cartográfica, as geometrias, as projeções e as demais camadas.
+
+**Arquivos alterados:** `js/community-ranking.js`, `css/mapa.css`, `CHANGELOG.md`.
+
+---
+
+## 2026-12-05
+
 ### v164 — Legenda e dica contextual do indicador verde no ranking
 - Tornada mais explícita a legenda do ranking: a bolinha verde ao lado do município indica ao menos um registro catalogado na Biblioteca Visual ou Audiovisual do Atlas.
 - Adicionada etiqueta flutuante ao passar o mouse sobre a bolinha, também disponível por foco de teclado.
