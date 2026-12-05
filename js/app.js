@@ -6,7 +6,7 @@ import {
 } from './mapa.js?v=20261203-riacho-dos-porcos-v1';
 import { initPanel, closePanel } from './panel.js?v=20261205-relatorios-contextuais-v155';
 import { initRegionalDashboard } from './dados-gerais.js?v=20261125-kpis-compactos';
-import { initCommunityRanking } from './community-ranking.js?v=20261202-ranking-comunidades-v1';
+import { initCommunityRanking } from './community-ranking.js?v=20261205-indicador-tq-v165';
 import { STATE_CENSUS_2022 } from '../data/populacao-quilombola-estados-censo-2022.js';
 
 const loading = document.querySelector('#map-loading');
