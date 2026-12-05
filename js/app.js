@@ -3,7 +3,7 @@ import {
   loadStates, addStateLayer, showStateView, loadMacroRegions, addMacroRegionLayer,
   setBrazilMapMode, applyMesorregionColors, addMesorregionBoundaries,
   setPernambucoMapMode, setCommunityLayer, addCommunityPointLayer, addPernambucoNortheastOverlay, setNortheastPeMode, clearTerritorialSelection
-} from './mapa.js?v=20261205-revert-confirmado-v169';
+} from './mapa.js?v=20261205-ranking-state-v170';
 import { initPanel, closePanel } from './panel.js?v=20261205-relatorios-contextuais-v155';
 import { initRegionalDashboard } from './dados-gerais.js?v=20261125-kpis-compactos';
 import { initCommunityRanking } from './community-ranking.js?v=20261205-indicador-tq-v165';
