@@ -1,5 +1,17 @@
 ## 2026-12-05
 
+### v166 — Correção do corte das etiquetas dos indicadores no ranking
+- Corrigido o alinhamento horizontal das etiquetas pretas dos indicadores verde, vermelho e cinza.
+- As etiquetas passam a se ancorar pela borda esquerda da bolinha, evitando que sejam cortadas pela borda esquerda do modal.
+- Preservados conteúdo, cores, critérios de identificação e comportamento acessível por mouse e teclado.
+- Atualizado o identificador de cache do CSS.
+
+**Arquivos alterados:** `css/mapa.css`, `index.html`, `CHANGELOG.md`.
+
+---
+
+## 2026-12-05
+
 ### v165 — Indicador de Territórios Quilombolas oficialmente delimitados no ranking municipal
 - Incluído indicador vermelho independente do indicador verde da Biblioteca Visual/Audiovisual.
 - O indicador vermelho identifica oito municípios pernambucanos com localidades associadas a Territórios Quilombolas oficialmente delimitados, conforme cruzamento dos códigos municipais do Apêndice 1 com os registros do Apêndice 2 e conferência dos nomes de territórios na Tabela de Resultado 3 do IBGE — Censo Demográfico 2022.
