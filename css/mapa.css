@@ -354,3 +354,26 @@
 .municipality-neutral-indicator:focus-visible::after{
   opacity:1;visibility:visible;transform:translate(-50%,0);
 }
+
+
+/* v166 — Evita que as etiquetas dos indicadores sejam cortadas pela borda esquerda do modal. */
+.municipality-record-indicator::after,
+.municipality-tq-indicator::after,
+.municipality-neutral-indicator::after{
+  left:0;
+  max-width:min(300px,calc(100vw - 36px));
+  transform:translate(0,4px);
+}
+.municipality-record-indicator::before,
+.municipality-tq-indicator::before{
+  left:8px;
+  transform:none;
+}
+.municipality-record-indicator:hover::after,
+.municipality-record-indicator:focus-visible::after,
+.municipality-tq-indicator:hover::after,
+.municipality-tq-indicator:focus-visible::after,
+.municipality-neutral-indicator:hover::after,
+.municipality-neutral-indicator:focus-visible::after{
+  transform:translate(0,0);
+}
