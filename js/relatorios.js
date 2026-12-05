@@ -29,7 +29,11 @@ function allCommunities(){
  const rows=[];
  Object.entries(QUILOMBOLA_LOCALITIES_BY_MUNICIPALITY).forEach(([code,local])=>{
   const municipality=POPULATION_TOTAL_2022[code]?.name||local.municipality||'Município não identificado';
-  (local.communities||[]).forEach(item=>rows.push({key:code+':'+item.id,code,municipality,...item}));
+  (local.communities||[]).forEach(item=>rows.push({key:code+':'+item.id,code,municipality,...item,source:'IBGE Censo 2022'}));
+ });
+ AUDIOVISUAL_RECORDS.forEach(record=>{
+  const key=norm(record.community);
+  if(!rows.some(item=>norm(item.name)===key))rows.push({key:'AUDIO:'+key,code:record.municipalityCode||null,municipality:record.municipality,name:record.community,id:null,localities:null,territories:[],source:'Biblioteca Audiovisual do Atlas'});
  });
  return rows.sort((a,b)=>a.name.localeCompare(b.name,'pt-BR')||a.municipality.localeCompare(b.municipality,'pt-BR'));
 }
@@ -86,7 +90,7 @@ function renderAvailability(){
  availabilityContainer.innerHTML=rows.map(item=>{
   const key=norm(item.name),visual=visualByCommunity.get(key),videos=audiovisualByCommunity.get(key)||[];
   const municipal=(item.code&&MUNICIPAL_ARCHIVES[item.code])||[];
-  const docs=municipal.filter(x=>x.communityName||x.communityGroup).filter(x=>{const label=norm(x.communityName||x.communityGroup);return label===key||label.includes(key)||key.includes(label);});
+  const docs=municipal.filter(x=>x.type!=='photograph'&&(x.communityName||x.communityGroup)).filter(x=>{const label=norm(x.communityName||x.communityGroup);return label===key||label.includes(key)||key.includes(label);});
   const historical=videos.length>0||docs.some(x=>x.description||x.panelReference);
   const visualLabel=visual?'Fotografias: '+visual.photos:'Fotografias: sem registro cadastrado';
   const videoLabel='Audiovisual: '+(videos.length?videos.length+' registro(s)':'sem registro cadastrado');
@@ -157,11 +161,11 @@ function generateCommunities(){
   return '<tr><td>'+esc(row.name)+'</td><td>'+fmt(row.populationTotal)+'</td><td>'+fmt(total)+'</td><td>'+fmt(inside)+'</td><td>'+fmt(outside)+'</td></tr>';
  }).join('');
  const detailRows=selected.map(item=>{
-  const match=FCP_MATCHES_BY_IBGE_COMMUNITY[item.code+':'+item.id]||null;
+  const match=item.id?FCP_MATCHES_BY_IBGE_COMMUNITY[item.code+':'+item.id]||null:null;
   const archives=archivesForCommunity(item);
   const municipality=POPULATION_TOTAL_2022[item.code]?.name||item.municipality;
   const territorial=item.territories?.length?item.territories.join(', '):'Não informado no registro consultado';
-  return '<tr><td>'+esc(item.name)+'</td><td>'+esc(municipality)+'</td><td>'+fmt(item.localities)+'</td><td>'+esc(territorial)+'</td><td>'+esc(fcpStatus(match))+'</td><td>'+esc(match?.processes||'—')+'</td></tr>';
+  return '<tr><td>'+esc(item.name)+'</td><td>'+esc(municipality)+'</td><td>'+fmt(item.localities)+'</td><td>'+esc(territorial)+'</td><td>'+esc(item.id?fcpStatus(match):'Não aplicável: denominação incluída pelo acervo audiovisual, sem identificador de comunidade na Tabela de Resultado 2 consultada')+'</td><td>'+esc(match?.processes||'—')+'</td></tr>';
  }).join('');
  const archiveItems=selected.flatMap(item=>archivesForCommunity(item).map(entry=>({item,entry})));
  const archiveHTML=archiveItems.length?'<ul>'+archiveItems.map(({item,entry})=>'<li><strong>'+esc(item.name)+' — '+esc(entry.title)+'</strong>. '+esc(entry.description||'')+' Autoria: '+esc(entry.author||'não informada')+'. Data: '+esc(entry.date||'não informada')+'. Licença/condição: '+esc(entry.license||'não informada')+'. <a href="'+esc(entry.sourceUrl||entry.url||'#')+'">Consultar registro original</a>.</li>').join('')+'</ul>':'<p>Não foram localizados registros do acervo municipal vinculados nominalmente às comunidades selecionadas. Consulte as bibliotecas do Atlas.</p>';
@@ -169,7 +173,7 @@ function generateCommunities(){
  selected.forEach(item=>{
   const m=municipalMetrics(item.code),match=FCP_MATCHES_BY_IBGE_COMMUNITY[item.code+':'+item.id]||null;
   csv.push(['Comunidade',item.municipality,item.code,item.name,'Localidades',item.localities,'IBGE Censo 2022 · Tabela de Resultado 2']);
-  csv.push(['Comunidade',item.municipality,item.code,item.name,'Vínculo FCP',fcpStatus(match),'Cruzamento FCP · '+FCP_MATCHES_SOURCE.snapshot]);
+  csv.push(['Comunidade',item.municipality,item.code||'',item.name,'Vínculo FCP',item.id?fcpStatus(match):'Não aplicável: sem identificador IBGE de comunidade nesta seleção','Cruzamento FCP · '+FCP_MATCHES_SOURCE.snapshot]);
   csv.push(['Municipal',item.municipality,item.code,item.name,'População residente',m.row?.populationTotal??'Não disponível','IBGE Censo 2022 · SIDRA 4709']);
   csv.push(['Municipal',item.municipality,item.code,item.name,'População quilombola',m.total??'Não disponível','IBGE Censo 2022 · SIDRA 9578']);
  });
