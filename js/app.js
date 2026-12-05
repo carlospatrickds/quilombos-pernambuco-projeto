@@ -17,6 +17,7 @@ async function start() {
   initPanel(closePanel);
   let municipalityGeoJSON = null;
   initCommunityRanking(() => municipalityGeoJSON?.features || []);
+  if (!window.maplibregl) throw new Error('A biblioteca MapLibre não foi carregada. Verifique a conexão ou o bloqueio do serviço de mapas.');
   const map = createMap();
   let mapReady = false;
   let statesLoaded = false;
@@ -269,10 +270,31 @@ async function start() {
 
   retryButton.addEventListener('click', () => changeRegion(pendingRegion));
 
+  let mapLoadHandled = false;
   map.on('load', async () => {
+    mapLoadHandled = true;
     mapReady = true;
     await changeRegion(pendingRegion);
   });
+  map.on('error', event => {
+    console.error('Erro reportado pelo MapLibre:', event?.error || event);
+  });
+  window.setTimeout(() => {
+    if (!mapLoadHandled) {
+      setLoading(false);
+      setError(true);
+      const detail = error.querySelector('p');
+      if (detail) detail.textContent = 'O mecanismo do mapa não concluiu a inicialização. Verifique se a biblioteca MapLibre e os serviços externos estão acessíveis e tente novamente.';
+    }
+  }, 20000);
 }
 
-start();
+start().catch(err => {
+  console.error('Falha na inicialização do Atlas:', err);
+  if (loading) loading.hidden = true;
+  if (error) {
+    error.hidden = false;
+    const detail = error.querySelector('p');
+    if (detail) detail.textContent = `Não foi possível iniciar o mapa: ${err?.message || 'erro inesperado'}. Verifique a conexão e tente novamente.`;
+  }
+});
