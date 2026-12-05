@@ -312,8 +312,23 @@
     </div>
   </aside>
 
-  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <script type="module" src="js/app.js?v=20261204-correcao-carregamento-v153"></script>
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js" onerror="this.onerror=null;const fallback=document.createElement('script');fallback.src='https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js';document.head.appendChild(fallback);"></script>
+  <script>
+    window.addEventListener('error', event => {
+      const loading = document.getElementById('map-loading');
+      const error = document.getElementById('map-error');
+      if (loading && error && !loading.hidden) {
+        loading.hidden = true;
+        error.hidden = false;
+        const detail = error.querySelector('p');
+        if (detail) detail.textContent = 'Falha ao carregar um módulo do Atlas: ' + (event.message || 'erro de carregamento') + '. Atualize a página e tente novamente.';
+      }
+    });
+    window.addEventListener('unhandledrejection', event => {
+      console.error('Erro assíncrono não tratado no Atlas:', event.reason);
+    });
+  </script>
+  <script type="module" src="js/app.js?v=20261204-diagnostico-mapa-v154"></script>
 <script>
   document.getElementById('refresh-atlas')?.addEventListener('click', () => window.location.reload());
 </script>
