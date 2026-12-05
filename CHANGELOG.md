@@ -1,5 +1,17 @@
 ## 2026-12-05
 
+### v170 — Retorno ao estado anterior às alterações dos marcadores do mapa
+- Restaurada a camada de círculos proporcionais da visualização por recortes territoriais, conforme estava antes da tentativa de substituição por casinhas.
+- Mantida a tela municipal, os controles, os dados, o enquadramento e as demais camadas cartográficas.
+- Preservadas as alterações anteriores do ranking municipal, incluindo indicadores verde, vermelho e cinza, fontes e correção das etiquetas.
+- Atualizados os identificadores de cache de `mapa.js` e `app.js`.
+
+**Arquivos alterados:** `js/mapa.js`, `js/app.js`, `index.html`, `CHANGELOG.md`.
+
+---
+
+## 2026-12-05
+
 ### v168 — Ícone minimalista de casa para localidades quilombolas
 - Simplificado o marcador cartográfico: silhueta de casa em terracota, com porta em tom palha, sem janelas, contorno branco ou forma circular.
 - Reduzida a escala dos ícones, mantendo a proporcionalidade por quantidade de comunidades declaradas.
