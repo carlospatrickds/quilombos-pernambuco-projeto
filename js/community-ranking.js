@@ -213,6 +213,22 @@ export function initCommunityRanking(getFeatures) {
         });
         name.append(indicator);
       }
+      if (!municipalityHasRecords && !delimitedTerritories?.length) {
+        const indicator = document.createElement('span');
+        const description = 'Nenhum registro catalogado nas bibliotecas do Atlas e nenhum vínculo com Território Quilombola oficialmente delimitado identificado nesta base do IBGE (Censo 2022).';
+        indicator.className = 'municipality-neutral-indicator';
+        indicator.setAttribute('role', 'img');
+        indicator.setAttribute('aria-label', description);
+        indicator.setAttribute('data-tooltip', description);
+        indicator.setAttribute('tabindex', '0');
+        indicator.title = description;
+        Object.assign(indicator.style, {
+          display: 'inline-block', width: '8px', height: '8px', minWidth: '8px',
+          marginLeft: '7px', borderRadius: '50%', backgroundColor: '#C9BBA9',
+          verticalAlign: 'middle', boxShadow: '0 0 0 2px rgba(201,187,169,.2)'
+        });
+        name.append(indicator);
+      }
       const count = document.createElement('span');
       count.className = 'community-ranking-count';
       count.textContent = format(row.count) + (row.count === 1 ? ' comunidade' : ' comunidades');
