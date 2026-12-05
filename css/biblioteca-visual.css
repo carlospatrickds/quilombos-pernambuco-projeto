@@ -80,3 +80,31 @@
  .visual-album-card .museum-carousel-image img{max-height:280px}
  .visual-album-card .library-card-body{padding:10px 5px!important}
 }
+
+/* Composição editorial compacta: fotografia, legenda e ficha técnica em modal. */
+.visual-community-album .visual-album-card,.visual-other-records .visual-album-card{
+ display:block!important;max-width:920px;margin:0 auto!important;padding:0!important;
+ border:1px solid var(--line)!important;background:rgba(248,244,235,.58)!important;
+}
+.visual-album-card>.museum-carousel{width:100%;max-width:none}
+.visual-album-card .museum-carousel-stage{min-height:0!important;max-height:520px!important}
+.visual-album-card .museum-carousel-image{min-height:0!important;height:auto!important;background:#e9ddcb}
+.visual-album-card .museum-carousel-image img{display:block;width:100%;height:auto;max-height:520px;aspect-ratio:auto;object-fit:contain}
+.visual-album-card .museum-carousel-caption{padding:16px 20px 18px;background:rgba(248,244,235,.96)}
+.visual-album-card .museum-carousel-caption .record-status{display:none}
+.visual-album-card .museum-carousel-caption h3{margin:0 0 7px;color:var(--brown-deep);font:500 21px/1.25 Fraunces,Georgia,serif}
+.visual-album-card .museum-carousel-caption p{margin:0;color:var(--text);font-size:13px;line-height:1.6}
+.visual-credits-button{margin-top:13px;padding:9px 13px;border:1px solid var(--terra);background:transparent;color:var(--terra);font:600 11px 'DM Sans',sans-serif;cursor:pointer}
+.visual-credits-button:hover{background:rgba(120,63,50,.08)}
+.visual-credits-modal[hidden]{display:none}
+.visual-credits-modal{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:22px}
+.visual-credits-backdrop{position:absolute;inset:0;background:rgba(35,29,23,.62)}
+.visual-credits-dialog{position:relative;width:min(680px,100%);max-height:min(82vh,760px);overflow:auto;padding:28px;background:#F8F4EB;border:1px solid #d8cbb7;box-shadow:0 18px 60px rgba(0,0,0,.24)}
+.visual-credits-close{position:absolute;right:14px;top:10px;border:0;background:none;color:var(--terra);font-size:28px;cursor:pointer}
+.visual-credits-dialog h2{margin:8px 34px 18px 0;color:var(--brown-deep);font:500 25px/1.2 Fraunces,Georgia,serif}
+.visual-credits-content dl{display:grid;gap:10px;margin:0}
+.visual-credits-content dl>div{padding-bottom:9px;border-bottom:1px solid var(--line)}
+.visual-credits-content dt{color:var(--green);font-size:10px;font-weight:700;letter-spacing:.45px;text-transform:uppercase}
+.visual-credits-content dd{margin:3px 0 0;color:var(--text);font-size:13px;line-height:1.55;overflow-wrap:anywhere}
+.visual-credits-content .record-note,.visual-credits-content .source-link,.visual-credits-current{display:block;margin-top:14px;font-size:12px;line-height:1.6}
+@media(max-width:700px){.visual-credits-modal{padding:12px}.visual-credits-dialog{padding:23px 18px}.visual-album-card .museum-carousel-caption{padding:13px}.visual-album-card .museum-carousel-caption h3{font-size:19px}}
