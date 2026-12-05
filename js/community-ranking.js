@@ -12,6 +12,23 @@ const normalize = value => String(value || '')
 
 const format = value => new Intl.NumberFormat('pt-BR').format(value);
 
+// Municípios com localidades associadas a Territórios Quilombolas
+// oficialmente delimitados, conforme o cruzamento dos Apêndices 1 e 2
+// e da Tabela de Resultado 3 do IBGE — Censo Demográfico 2022.
+// A chave é o código IBGE de sete dígitos do município.
+const OFFICIALLY_DELIMITED_TQ_BY_MUNICIPALITY = {
+  '2603009': ['Águas do Velho Chico', 'Cruz dos Riachos', 'Fazenda Santana', 'Jatobá'],
+  '2603926': ['Massapã', 'Tiririca dos Crioulos'],
+  '2606002': ['Castainho', 'Timbo'],
+  '2609303': ['Feijão e Posse'],
+  '2609808': ['Águas do Velho Chico'],
+  '2612208': ['Conceição das Crioulas', 'Contendas', 'Santana III'],
+  '2612604': ['Inhanhum', 'Serrote'],
+  '2615201': ['Contendas']
+};
+
+const IBGE_LOCALIDADES_URL = 'https://www.ibge.gov.br/geociencias/organizacao-do-territorio/estrutura-territorial/27385-localidades.html?edicao=40668';
+
 function matchesCommunity(recordNames, communityName) {
   const target = normalize(communityName);
   if (!target) return false;
@@ -102,13 +119,15 @@ function createModal() {
         <span id="community-ranking-total" class="community-ranking-total"></span>
       </div>
       <div class="community-ranking-legend">
-        <span><i class="community-record-dot"></i> Bolinha verde ao lado do município: possui ao menos um registro catalogado no acervo do Atlas (Biblioteca Visual ou Audiovisual).</span>
-        <span><i class="community-no-record-dot"></i> Sem ficha identificada no Atlas</span>
+        <span><i class="community-record-dot"></i> Verde: possui registro na Biblioteca Visual ou Audiovisual do Atlas.</span>
+        <span><i class="community-tq-dot"></i> Vermelho: possui localidade associada a Território Quilombola oficialmente delimitado pelo IBGE (Censo 2022).</span>
+        <span><i class="community-no-record-dot"></i> Cinza: nenhum dos dois indicadores identificados.</span>
       </div>
       <div id="community-ranking-list" class="community-ranking-list" aria-live="polite"></div>
       <footer class="community-ranking-footer">
-        <p><strong>Fontes:</strong> IBGE, Censo Demográfico 2022 — Localidades Quilombolas, Tabela de Resultado 2; UFPE, levantamento acadêmico 2022/2023, publicado em 2024.</p>
-        <p>“Sem ficha identificada” significa que não foi localizado registro editorial associado no acervo atual do Atlas; não significa ausência de documentação ou de reconhecimento da comunidade.</p>
+        <p><strong>Fontes IBGE:</strong> Censo Demográfico 2022 — <em>Tabela de resultado 2 – Territórios Quilombolas oficialmente delimitados, Comunidades Quilombolas declaradas e associadas a localidades quilombolas e Localidades Quilombolas, segundo os Municípios – Brasil – 2022</em>; <em>Tabela de resultado 3 – Localidades quilombolas, segundo os Territórios Quilombolas – Brasil – 2022</em>; <em>Apêndice 1 – Localidades quilombolas, segundo os Municípios – Brasil – 2022</em>; e <em>Apêndice 2 – Localidades quilombolas, segundo os Territórios Quilombolas oficialmente delimitados – Brasil – 2022</em>. <a href="${IBGE_LOCALIDADES_URL}" target="_blank" rel="noopener noreferrer">Consultar a publicação e os arquivos originais no IBGE</a>.</p>
+        <p>O indicador vermelho identifica vínculo entre localidades e Territórios Quilombolas oficialmente delimitados na base do IBGE de 2022. Não representa certificação pela Fundação Cultural Palmares, titulação ou conclusão da regularização fundiária.</p>
+        <p>O indicador verde representa a existência de registro catalogado na Biblioteca Visual ou Audiovisual do Atlas. A ausência de indicador significa apenas que nenhum dos dois critérios foi identificado nesta visualização.</p>
       </footer>
     </section>`;
   document.body.append(modal);
@@ -161,6 +180,23 @@ export function initCommunityRanking(getFeatures) {
       name.textContent = row.name;
       const municipalityHasRecords = (MUNICIPAL_ARCHIVES[row.code] || []).length > 0 ||
         AUDIOVISUAL_RECORDS.some(item => String(item.municipalityCode || '') === String(row.code));
+      const delimitedTerritories = OFFICIALLY_DELIMITED_TQ_BY_MUNICIPALITY[row.code];
+      if (delimitedTerritories?.length) {
+        const indicator = document.createElement('span');
+        const description = 'Possui localidade associada a Território Quilombola oficialmente delimitado pelo IBGE (Censo 2022): ' + delimitedTerritories.join(', ');
+        indicator.className = 'municipality-tq-indicator';
+        indicator.setAttribute('role', 'img');
+        indicator.setAttribute('aria-label', description);
+        indicator.setAttribute('data-tooltip', description);
+        indicator.setAttribute('tabindex', '0');
+        indicator.title = description;
+        Object.assign(indicator.style, {
+          display: 'inline-block', width: '8px', height: '8px', minWidth: '8px',
+          marginLeft: '7px', borderRadius: '50%', backgroundColor: '#B94D3F',
+          verticalAlign: 'middle', boxShadow: '0 0 0 2px rgba(185,77,63,.16)'
+        });
+        name.append(indicator);
+      }
       if (municipalityHasRecords) {
         const indicator = document.createElement('span');
         indicator.className = 'municipality-record-indicator';
