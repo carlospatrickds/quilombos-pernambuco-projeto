@@ -1,3 +1,16 @@
+## 2026-12-05
+
+### v155 — Acessos à Central de Relatórios
+- Adicionada a opção “Relatórios inteligentes” ao menu principal do Atlas.
+- Criada a página inicial da Central de Relatórios, apresentando os quatro eixos previstos: panorama estadual, relatório municipal, relatório de comunidades e cruzamentos IBGE × FCP.
+- Inserido, na ficha de cada município, o atalho “Gerar relatório deste município”, que abre a Central com o nome e o código IBGE do município selecionado.
+- A Central identifica o município encaminhado pela ficha e destaca o tipo de relatório correspondente.
+- Esta etapa implementa a navegação e a estrutura de apresentação; a geração efetiva de relatórios, exportação PDF/Excel e análise assistida por IA serão desenvolvidas em etapas posteriores. A página informa essa limitação para não sugerir uma geração ainda indisponível.
+- Preservados os dados, as geometrias, os identificadores territoriais e as demais bibliotecas do Atlas.
+
+**Arquivos alterados:** `index.html`, `js/app.js`, `js/panel.js`, `css/painel.css`, `css/style.css`, `relatorios.html`, `css/relatorios.css`, `CHANGELOG.md`.
+**Validação:** conferência estrutural dos links, do parâmetro municipal na URL e das referências de cache. Teste visual no navegador ainda necessário.
+
 ## 2026-12-04
 
 ### v154 — Diagnóstico de inicialização e redundância do MapLibre
