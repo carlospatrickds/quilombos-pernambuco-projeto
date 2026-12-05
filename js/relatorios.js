@@ -1,8 +1,8 @@
-import { POPULATION_TOTAL_2022, POPULATION_SOURCE_2022 } from './data/populacao-municipal-censo-2022.js';
-import { QUILOMBOLA_2022, QUILOMBOLA_SOURCE_2022 } from './data/populacao-quilombola-censo-2022.js';
-import { QUILOMBOLA_LOCALITIES_BY_MUNICIPALITY, QUILOMBOLA_LOCALITIES_SOURCE } from './data/localidades-quilombolas-municipais-censo-2022.js';
-import { FCP_MATCHES_BY_IBGE_COMMUNITY, FCP_MATCHES_SOURCE } from './data/certificacoes-fcp-cruzamento-pernambuco-2025.js';
-import { MUNICIPAL_ARCHIVES } from './js/data.js';
+import { POPULATION_TOTAL_2022, POPULATION_SOURCE_2022 } from '../data/populacao-municipal-censo-2022.js';
+import { QUILOMBOLA_2022, QUILOMBOLA_SOURCE_2022 } from '../data/populacao-quilombola-censo-2022.js';
+import { QUILOMBOLA_LOCALITIES_BY_MUNICIPALITY, QUILOMBOLA_LOCALITIES_SOURCE } from '../data/localidades-quilombolas-municipais-censo-2022.js';
+import { FCP_MATCHES_BY_IBGE_COMMUNITY, FCP_MATCHES_SOURCE } from '../data/certificacoes-fcp-cruzamento-pernambuco-2025.js';
+import { MUNICIPAL_ARCHIVES } from './data.js';
 
 const $ = selector => document.querySelector(selector);
 const fmt = value => value === null || value === undefined ? 'Não disponível na base consultada' : Number(value).toLocaleString('pt-BR');
