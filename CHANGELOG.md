@@ -1,5 +1,19 @@
 ## 2026-12-05
 
+### v167 — Substituição das bolhas por ícones de casas no mapa de Pernambuco
+- Substituídos os círculos proporcionais da camada de comunidades quilombolas por ícones vetoriais de pequenas casas.
+- Mantida a cor terracota com contorno claro, em coerência com a identidade visual do Atlas.
+- O tamanho dos ícones continua proporcional ao quantitativo de comunidades declarado no município, preservando a informação codificada anteriormente pelo raio dos círculos.
+- Preservados os pontos representativos municipais, as interações de seleção, os tooltips, os critérios de visibilidade e a alternância entre Municípios e Recortes territoriais.
+- Mantidos integralmente GeoJSON, geometrias, coordenadas, projeções, camadas territoriais e enquadramento/zoom do mapa.
+- Atualizado o identificador de cache do módulo cartográfico.
+
+**Arquivos alterados:** `js/mapa.js`, `js/app.js`, `CHANGELOG.md`.
+
+---
+
+## 2026-12-05
+
 ### v166 — Correção do corte das etiquetas dos indicadores no ranking
 - Corrigido o alinhamento horizontal das etiquetas pretas dos indicadores verde, vermelho e cinza.
 - As etiquetas passam a se ancorar pela borda esquerda da bolinha, evitando que sejam cortadas pela borda esquerda do modal.
