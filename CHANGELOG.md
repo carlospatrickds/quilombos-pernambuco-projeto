@@ -1,5 +1,17 @@
 ## 2026-12-05
 
+### v156 — Gerador inicial de relatórios municipais
+- Implementado gerador de panorama municipal a partir das bases integradas ao Atlas: população residente, população quilombola, localização em relação a territórios oficialmente delimitados e localidades quilombolas declaradas.
+- Incluído cruzamento por identificador de comunidade com a base FCP, preservando as categorias de correspondência e a posição de referência de 14/04/2025.
+- Incluída seção de registros documentais cadastrados no acervo municipal, quando existentes.
+- Adicionadas opções de impressão/salvamento em PDF pelo navegador e exportação dos indicadores sintéticos em CSV.
+- O relatório apresenta fontes, anos, limitações e ressalvas; ausência de registro não é interpretada como ausência de comunidade ou certificação.
+- Não foi adicionada geração narrativa por IA nesta etapa. O conteúdo é montado deterministicamente a partir das bases do Atlas.
+
+**Validação:** conferidos os caminhos dos módulos, os nomes dos campos e os exports das bases consultadas. Teste visual e execução no navegador ainda necessários.
+
+## 2026-12-05
+
 ### v155 — Acessos à Central de Relatórios
 - Adicionada a opção “Relatórios inteligentes” ao menu principal do Atlas.
 - Criada a página inicial da Central de Relatórios, apresentando os quatro eixos previstos: panorama estadual, relatório municipal, relatório de comunidades e cruzamentos IBGE × FCP.
