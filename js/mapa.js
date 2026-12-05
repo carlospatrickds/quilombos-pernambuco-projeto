@@ -1,5 +1,5 @@
 import { CONFIG } from './config.js?v=20261127-enquadramento-pe-centralizado-v146';
-import { normalizeCollection } from './data.js?v=20261127-caminho-localidades-fix';
+import { normalizeCollection } from './data.js?v=20261204-sintaxe-registros-v153';
 import { openMunicipality, openMesoregion } from './panel.js?v=20261203-riacho-dos-porcos-v1';
 import { MACROREGIONS_CENSUS_2022 } from '../data/populacao-quilombola-regioes-censo-2022.js';
 import { MESOREGION_BY_MUNICIPALITY } from '../data/mesorregioes-municipios.js';
