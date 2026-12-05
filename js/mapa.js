@@ -240,23 +240,25 @@ export function addCommunityPointLayer(map, geojson) {
   // Ícone vetorial de casa, desenhado em canvas para manter nitidez em alta densidade.
   // Os pontos continuam sendo representativos dos municípios, não localizações exatas
   // das comunidades quilombolas.
-  const houseImageId='quilombola-house-marker-minimal';
+  const houseImageId='quilombola-house-marker';
   if(!map.hasImage(houseImageId)){
     const canvas=document.createElement('canvas');
-    canvas.width=48;canvas.height=48;
+    canvas.width=64;canvas.height=64;
     const ctx=canvas.getContext('2d');
     ctx.lineJoin='round';ctx.lineCap='round';
-    // Silhueta única e simples: telhado e corpo formam um único ícone.
-    ctx.fillStyle='#A94E35';
+    ctx.fillStyle='#C94F2D';
+    ctx.strokeStyle='#FFF8ED';
+    ctx.lineWidth=4;
     ctx.beginPath();
-    ctx.moveTo(4,22);ctx.lineTo(24,5);ctx.lineTo(44,22);
-    ctx.lineTo(40,26);ctx.lineTo(38,24);ctx.lineTo(38,43);
-    ctx.lineTo(10,43);ctx.lineTo(10,24);ctx.lineTo(8,26);
-    ctx.closePath();
-    ctx.fill();
-    // Porta vazada em tom palha, sem janelas ou contorno circular.
-    ctx.fillStyle='#F1E4D0';
-    ctx.fillRect(21,29,6,14);
+    ctx.moveTo(15,29);ctx.lineTo(15,54);ctx.lineTo(49,54);
+    ctx.lineTo(49,29);ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(8,31);ctx.lineTo(32,9);ctx.lineTo(56,31);
+    ctx.closePath();ctx.fill();ctx.stroke();
+    ctx.fillStyle='#FFF8ED';
+    ctx.fillRect(27,39,10,15);
+    ctx.fillRect(18,34,6,7);
+    ctx.fillRect(40,34,6,7);
     map.addImage(houseImageId,canvas,{pixelRatio:2});
   }
   map.addLayer({
@@ -264,7 +266,7 @@ export function addCommunityPointLayer(map, geojson) {
     layout:{
       visibility:'none',
       'icon-image':houseImageId,
-      'icon-size':['interpolate',['linear'],['get','count'],1,0.38,3,0.46,6,0.54,11,0.64],
+      'icon-size':['interpolate',['linear'],['get','count'],1,0.42,3,0.52,6,0.65,11,0.78],
       'icon-anchor':'center',
       'icon-allow-overlap':true,
       'icon-ignore-placement':true
