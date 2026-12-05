@@ -5,6 +5,7 @@
 - O indicador vermelho identifica oito municípios pernambucanos com localidades associadas a Territórios Quilombolas oficialmente delimitados, conforme cruzamento dos códigos municipais do Apêndice 1 com os registros do Apêndice 2 e conferência dos nomes de territórios na Tabela de Resultado 3 do IBGE — Censo Demográfico 2022.
 - Municípios identificados: Cabrobó (2603009), Carnaubeira da Penha (2603926), Garanhuns (2606002), Mirandiba (2609303), Orocó (2609808), Salgueiro (2612208), Santa Maria da Boa Vista (2612604) e Terra Nova (2615201).
 - Atualizada a legenda para explicar os indicadores verde, vermelho e cinza.
+- Exibida bolinha cinza nos municípios em que nenhum dos dois critérios é identificado; os três indicadores possuem explicação acessível por foco de teclado e mouse.
 - Adicionada explicação acessível por mouse e teclado para o indicador vermelho, com os nomes dos territórios associados.
 - Identificadas no rodapé as quatro fontes do IBGE, com título completo e link para a página oficial da publicação.
 - Explicitado que delimitação territorial não equivale a certificação pela Fundação Cultural Palmares nem a titulação ou conclusão da regularização fundiária.
