@@ -13,7 +13,7 @@
   const collection = document.createElement("section");
   collection.className = "library-section visual-community-collections";
   collection.id = "acervos-comunidades";
-  collection.innerHTML = '<div class="library-section-heading"><div><span class="section-kicker">ACERVO FOTOGRÁFICO · PERNAMBUCO</span><h2>Fotografias por comunidade</h2><p>Álbuns fotográficos organizados por comunidade, com créditos e condições de uso associados a cada imagem.</p></div></div>';
+  collection.innerHTML = '<div class="library-section-heading"><div><span class="section-kicker">ACERVO FOTOGRÁFICO · PERNAMBUCO</span><h2>Fotografias por comunidade</h2></div></div>';
 
   const albumData = [
     {id:"foto-casa-farinha-castainho",name:"Castainho",municipality:"Garanhuns",count:"01 fotografia"},
@@ -22,20 +22,52 @@
     {id:"foto-riacho-dos-porcos",name:"Riacho dos Porcos",municipality:"Sertânia",count:"01 fotografia"}
   ];
 
+  let creditsModal;
+  function getCreditsModal() {
+    if (creditsModal) return creditsModal;
+    creditsModal = document.createElement("div");
+    creditsModal.className = "visual-credits-modal";
+    creditsModal.hidden = true;
+    creditsModal.innerHTML = '<div class="visual-credits-backdrop" data-close-credits></div><section class="visual-credits-dialog" role="dialog" aria-modal="true" aria-labelledby="visual-credits-title"><button type="button" class="visual-credits-close" aria-label="Fechar">×</button><span class="section-kicker">BIBLIOTECA VISUAL</span><h2 id="visual-credits-title">Créditos e informações técnicas</h2><div class="visual-credits-content"></div></section>';
+    document.body.append(creditsModal);
+    creditsModal.querySelectorAll("[data-close-credits],.visual-credits-close").forEach(el=>el.addEventListener("click",()=>{creditsModal.hidden=true;}));
+    document.addEventListener("keydown",event=>{if(event.key==="Escape"&&!creditsModal.hidden)creditsModal.hidden=true;});
+    return creditsModal;
+  }
+
   function makeTechnicalDetails(card) {
     const body=card.querySelector(".library-card-body");
-    if(!body||body.querySelector(".visual-technical"))return;
-    const nodes=[...body.children].filter(n=>n.matches("dl,.record-note,.source-link"));
-    if(!nodes.length)return;
-    const details=document.createElement("details");
-    details.className="visual-technical";
-    const summary=document.createElement("summary");
-    summary.textContent="Mostrar especificação técnica";
-    const content=document.createElement("div");
-    content.className="visual-technical-content";
-    details.append(summary,content);
-    nodes.forEach(n=>content.append(n));
-    body.append(details);
+    const caption=card.querySelector(".museum-carousel-caption");
+    if(!body||!caption||caption.querySelector(".visual-credits-button"))return;
+    const button=document.createElement("button");
+    button.type="button";
+    button.className="visual-credits-button";
+    button.textContent="Consultar créditos e informações técnicas";
+    caption.append(button);
+    button.addEventListener("click",()=>{
+      const modal=getCreditsModal();
+      const content=modal.querySelector(".visual-credits-content");
+      content.replaceChildren();
+      const title=caption.querySelector("h3")?.textContent||card.querySelector("h3")?.textContent||"Fotografia";
+      modal.querySelector("#visual-credits-title").textContent=title;
+      const technical=body.querySelector("dl");
+      const note=body.querySelector(".record-note");
+      const sourceLinks=[...body.querySelectorAll(".source-link")];
+      if(technical)content.append(technical.cloneNode(true));
+      if(note)content.append(note.cloneNode(true));
+      sourceLinks.forEach(link=>content.append(link.cloneNode(true)));
+      const attribution=document.createElement("p");
+      attribution.className="visual-credits-current";
+      const currentSource=body.querySelector("[data-lambedor-source],[data-carousel-source]");
+      if(currentSource){const link=currentSource.cloneNode(true);attribution.append("Fonte da imagem selecionada: ",link);content.append(attribution);}
+      modal.hidden=false;
+      modal.querySelector(".visual-credits-close").focus();
+    });
+    // A área lateral não repete informações já disponíveis na legenda ou no modal.
+    [...body.children].forEach(node=>{
+      if(node.matches(".record-status,.record-meaning,p,h3,dl,.record-note,.source-link"))node.remove();
+    });
+    body.remove();
   }
 
   function standardizeStaticPhoto(card) {
