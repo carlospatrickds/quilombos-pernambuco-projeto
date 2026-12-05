@@ -14,6 +14,7 @@ const error = document.querySelector('#map-error');
 const retryButton = document.querySelector('#retry-load');
 
 async function start() {
+  if (window.maplibreReady) await window.maplibreReady;
   initPanel(closePanel);
   let municipalityGeoJSON = null;
   initCommunityRanking(() => municipalityGeoJSON?.features || []);
