@@ -730,3 +730,10 @@ body.territory-visual-open{overflow:hidden}
 .archive-photo-carousel h4{margin:2px 0 0}
 .archive-photo-carousel-links{display:flex;flex-wrap:wrap;gap:5px 12px}
 .archive-photo-carousel-links a{font-size:10px}
+
+
+/* Acesso contextual à Central de Relatórios a partir da ficha municipal. */
+.municipality-report-action{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 20px;padding:12px 14px;border:1px solid rgba(120,63,50,.28);background:#F1E5D3;color:#783F32;text-decoration:none;font-size:12px;font-weight:700;transition:background .18s ease,border-color .18s ease}
+.municipality-report-action:hover,.municipality-report-action:focus-visible{background:#E9DDCB;border-color:#A85D43;outline:2px solid rgba(214,106,50,.28);outline-offset:2px}
+.municipality-report-action span:first-child{font-size:19px}
+.municipality-report-action span:nth-child(2){flex:1}
