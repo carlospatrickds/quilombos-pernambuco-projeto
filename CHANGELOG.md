@@ -1,5 +1,17 @@
 ## 2026-12-05
 
+### v157 — Correção de impressão e relatórios por comunidades
+- Corrigida a impressão para ocultar a faixa decorativa lateral do layout global, eliminando a sobreposição sobre o relatório e ajustando a área útil da página A4.
+- Adicionada modalidade de relatório por comunidades, com busca textual e seleção múltipla a partir das denominações da Tabela de Resultado 2 do IBGE.
+- O relatório de comunidades apresenta os vínculos cadastrais FCP por identificador, os registros do acervo quando associados nominalmente e os indicadores dos municípios correspondentes.
+- Reforçada a distinção metodológica entre indicadores municipais e dados específicos de comunidade; não são estimadas populações individuais sem fonte.
+- Exportação CSV ampliada para incluir as comunidades selecionadas, os resultados do cruzamento e os indicadores municipais relacionados.
+- Bases originais, dados estatísticos, identificadores e geometrias cartográficas preservados.
+
+**Validação:** revisão estática dos imports, estrutura dos dados, geração HTML, seleção múltipla, exportação CSV e regras CSS de impressão. O diálogo de impressão/PDF e a renderização final ainda dependem de teste em navegador.
+
+## 2026-12-05
+
 ### v156 — Gerador inicial de relatórios municipais
 - Implementado gerador de panorama municipal a partir das bases integradas ao Atlas: população residente, população quilombola, localização em relação a territórios oficialmente delimitados e localidades quilombolas declaradas.
 - Incluído cruzamento por identificador de comunidade com a base FCP, preservando as categorias de correspondência e a posição de referência de 14/04/2025.
