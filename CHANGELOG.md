@@ -1,5 +1,16 @@
 ## 2026-12-05
 
+### v160 — Recursos educativos do IBGE na seção do primeiro Censo Quilombola
+- Inserido, dentro da seção existente “O primeiro Censo Quilombola”, o bloco “Como o Censo foi realizado?”, com acesso ao vídeo explicativo, ao livreto educativo pré-censitário e à página de resultados do IBGE.
+- Identificada a natureza de cada material: vídeo explicativo; livreto produzido antes da coleta, com as perguntas previstas; e página educativa com resultados posteriores ao levantamento.
+- Aplicado layout responsivo em três cards, adaptável a telas menores, seguindo a paleta e a tipografia do Atlas.
+- Preservados os indicadores, mapas, bases de dados, geometrias e demais seções.
+
+**Arquivos alterados:** `index.html`, `css/style.css`, `CHANGELOG.md`.
+**Validação:** conferidos o ponto de inserção dentro da seção existente, os três endereços, a hierarquia semântica, os estilos responsivos e a referência de cache CSS. Teste visual no navegador publicado ainda necessário.
+
+## 2026-12-05
+
 ### v159 — Padronização do menu da Central de Relatórios
 - Aplicados à página de relatórios os estilos de navegação já utilizados nas demais páginas do Atlas: botão hambúrguer, painel suspenso, links, estados de foco e item da página atual.
 - Corrigido o comportamento responsivo do cabeçalho para telas estreitas, mantendo marca, acesso inicial e menu alinhados.
