@@ -128,6 +128,7 @@ function createModal() {
         <p><strong>Fontes IBGE:</strong> Censo Demográfico 2022 — <em>Tabela de resultado 2 – Territórios Quilombolas oficialmente delimitados, Comunidades Quilombolas declaradas e associadas a localidades quilombolas e Localidades Quilombolas, segundo os Municípios – Brasil – 2022</em>; <em>Tabela de resultado 3 – Localidades quilombolas, segundo os Territórios Quilombolas – Brasil – 2022</em>; <em>Apêndice 1 – Localidades quilombolas, segundo os Municípios – Brasil – 2022</em>; e <em>Apêndice 2 – Localidades quilombolas, segundo os Territórios Quilombolas oficialmente delimitados – Brasil – 2022</em>. <a href="${IBGE_LOCALIDADES_URL}" target="_blank" rel="noopener noreferrer">Consultar a publicação e os arquivos originais no IBGE</a>.</p>
         <p>O indicador vermelho identifica vínculo entre localidades e Territórios Quilombolas oficialmente delimitados na base do IBGE de 2022. Não representa certificação pela Fundação Cultural Palmares, titulação ou conclusão da regularização fundiária.</p>
         <p>O indicador verde representa a existência de registro catalogado na Biblioteca Visual ou Audiovisual do Atlas. A ausência de indicador significa apenas que nenhum dos dois critérios foi identificado nesta visualização.</p>
+        <p>Para os quantitativos municipais identificados como levantamento acadêmico, mantém-se a referência ao levantamento da UFPE (2022/2023, publicado em 2024), conforme a identificação apresentada em cada município.</p>
       </footer>
     </section>`;
   document.body.append(modal);
@@ -200,7 +201,6 @@ export function initCommunityRanking(getFeatures) {
       if (municipalityHasRecords) {
         const indicator = document.createElement('span');
         indicator.className = 'municipality-record-indicator';
-        indicator.setAttribute('role', 'img');
         indicator.setAttribute('role', 'img');
         indicator.setAttribute('aria-label', 'Possui ao menos um registro catalogado no acervo do Atlas');
         indicator.setAttribute('data-tooltip', 'Possui ao menos um registro catalogado no Atlas — Biblioteca Visual ou Audiovisual');
