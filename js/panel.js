@@ -354,6 +354,17 @@ export function openMunicipality(feature) {
   renderMunicipalityVignette(feature);
   $('#panel-title').textContent = name;
   $('#panel-code').textContent = `Código IBGE: ${p._app_code || 'A confirmar'}`;
+  let reportAction = content.querySelector('#municipality-report-action');
+  if (!reportAction) {
+    reportAction = document.createElement('a');
+    reportAction.id = 'municipality-report-action';
+    reportAction.className = 'municipality-report-action';
+    reportAction.innerHTML = '<span aria-hidden="true">▤</span><span>Gerar relatório deste município</span><span aria-hidden="true">↗</span>';
+    $('#panel-code').insertAdjacentElement('afterend', reportAction);
+  }
+  reportAction.href = 'relatorios.html?tipo=municipal&municipio=' + encodeURIComponent(name) + '&codigo=' + encodeURIComponent(p._app_code || id);
+  reportAction.setAttribute('aria-label', 'Abrir a Central de Relatórios com ' + name + ' selecionado');
+
   $('#population-total').textContent = formatNumber(data.populationTotal);
   $('#population-quilombola').textContent = formatNumber(data.populationQuilombola);
   const insideValue = $('#population-quilombola-inside');
