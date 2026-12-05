@@ -1,5 +1,15 @@
 ## 2026-12-05
 
+### v163 — Ajuste do enquadramento da fotografia do Censo
+- Deslocada a área visível da fotografia aproximadamente 15 pontos percentuais para cima, ajustando o `object-position` vertical de 43% para 58%.
+- Aplicado o mesmo enquadramento vertical em telas móveis para manter a identificação “IBGE” na camisa azul sempre que o corte permitir.
+- Preservados o arquivo fotográfico original, a proporção da imagem, a legenda e os créditos.
+
+**Arquivos alterados:** `css/style.css`, `index.html`, `CHANGELOG.md`.
+**Validação:** conferidos os seletores desktop/mobile e a referência de cache. O enquadramento final deve ser confirmado visualmente após a publicação.
+
+## 2026-12-05
+
 ### v162 — Clareamento dos cards de recursos educativos
 - Clareados em aproximadamente 30% os três fundos terracota, preservando a progressão do tom mais escuro ao mais claro.
 - Mantidos os textos claros, os contrastes, os efeitos de foco/hover e a estrutura responsiva.
