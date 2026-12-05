@@ -142,7 +142,7 @@ export const MUNICIPAL_ARCHIVES = {
       thumbnail: "https://commons.wikimedia.org/wiki/Special:FilePath/Casa_da_Farinha.jpg?width=1200",
       libraryUrl: "biblioteca.html#foto-casa-farinha-castainho"
     }
-  ]
+  ],
   // Sertânia — fotografia documental do Quilombo Riacho dos Porcos.
   "2614105": [
     {
