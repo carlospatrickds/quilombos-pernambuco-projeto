@@ -31,3 +31,13 @@
 .atlas-guide.is-disabled{gap:0}
 .atlas-guide.is-disabled .atlas-guide__preference{display:inline-flex}
 .atlas-guide__launcher[hidden]{display:none}
+
+/* Zundara descansa quando o visitante desliga o guia */
+.atlas-guide.is-sleeping .atlas-guide__panel{display:none}
+.atlas-guide.is-sleeping .atlas-guide__launcher{transform:rotate(-7deg) translateY(5px);filter:grayscale(.28) brightness(.88) drop-shadow(0 3px 6px #2e201d25);animation:zundara-sleep 2.8s ease-in-out infinite}
+.atlas-guide.is-sleeping .atlas-guide__launcher:after{content:"Zzz";position:absolute;right:-5px;top:-9px;color:#8b765d;font:700 19px "DM Serif",serif;letter-spacing:1px;text-shadow:0 1px #fbf7ef;animation:zundara-dream 2.8s ease-in-out infinite}
+.atlas-guide.is-sleeping .zundara-blink{opacity:1;left:38%;top:49%;width:35%;height:5px;background:#d6a45d;border-radius:50%;transform:rotate(0);box-shadow:0 0 5px #d6a45d}
+.atlas-guide.is-sleeping .atlas-guide__preference{background:#eee5d8;color:#6c6257}
+@keyframes zundara-sleep{0%,100%{transform:rotate(-7deg) translateY(5px)}50%{transform:rotate(-5deg) translateY(8px)}}
+@keyframes zundara-dream{0%,100%{transform:translate(0,4px) scale(.9);opacity:.55}50%{transform:translate(5px,-5px) scale(1.12);opacity:1}}
+@media(prefers-reduced-motion:reduce){.atlas-guide.is-sleeping .atlas-guide__launcher,.atlas-guide.is-sleeping .atlas-guide__launcher:after{animation:none}}
