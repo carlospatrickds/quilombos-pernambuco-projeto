@@ -59,5 +59,32 @@
     }
   });
   document.body.appendChild(root);
+
+  // Interação especial: ao abrir o painel do Censo, Zundara explica a metodologia
+  // e, em seguida, apresenta uma pergunta de descoberta.
+  const census = document.querySelector('.census-context');
+  const censusSummary = census?.querySelector('.census-context-summary');
+  let censusSequence = 0;
+  censusSummary?.addEventListener('click', () => {
+    window.setTimeout(() => {
+      if (!census.open) return;
+      censusSequence += 1;
+      root.classList.remove('is-talking','is-moving','is-winking');
+      panel.hidden = false;
+      root.querySelector('strong').textContent = 'Olha só! 🧭';
+      root.querySelector('p').textContent = 'Aqui estão as informações de como o Censo foi realizado: o IBGE identificou a população quilombola por meio da autodeclaração. As pessoas responderam se se consideravam quilombolas e informaram o nome de sua comunidade.';
+      launcher.setAttribute('aria-expanded','true');
+      void launcher.offsetWidth;
+      root.classList.add('is-talking','is-moving');
+      window.setTimeout(() => {
+        if (!census.open || !root.isConnected || censusSequence < 1) return;
+        root.classList.remove('is-talking','is-moving','is-winking');
+        root.querySelector('strong').textContent = 'Você sabia?';
+        root.querySelector('p').textContent = 'Este foi o primeiro Censo Demográfico do Brasil a identificar especificamente a população quilombola. Um marco para conhecer sua presença no país!';
+        void launcher.offsetWidth;
+        root.classList.add('is-winking','is-talking');
+      }, 4300);
+    }, 180);
+  });
   speak();
 })();
