@@ -57,46 +57,59 @@
     {pose:'hearts', title:'Que bom ter você aqui!', text:'Cada território guarda muitas histórias. Vamos conhecê-las com atenção.'}
   ];
   let enabled = localStorage.getItem(preferenceKey) !== 'false';
-  let sleepHideTimer = null;
+  const displayModeKey = 'atlas-zundara-display-mode';
+  let displayMode = localStorage.getItem(displayModeKey) === 'hidden' ? 'hidden' : 'sleep';
   const preference = document.createElement('button');
   preference.type = 'button';
   preference.className = 'atlas-guide__preference';
   preference.setAttribute('aria-pressed', String(enabled));
-  preference.textContent = enabled ? 'Zundara: ligado' : 'Acordar Zundara';
-  root.appendChild(preference);
+  preference.textContent = enabled ? 'Desligar Zundara' : 'Acordar Zundara';
+  const controlBar = document.createElement('div');
+  controlBar.className = 'atlas-guide__controlbar';
+  controlBar.appendChild(preference);
+  const modeControl = document.createElement('div');
+  modeControl.className = 'atlas-guide__mode';
+  modeControl.setAttribute('role', 'group');
+  modeControl.setAttribute('aria-label', 'Comportamento do Zundara quando desligado');
+  modeControl.innerHTML = `
+    <button type="button" class="atlas-guide__mode-option" data-mode="sleep" aria-label="Manter Zundara dormindo" title="Manter dormindo">M</button>
+    <button type="button" class="atlas-guide__mode-option" data-mode="hidden" aria-label="Esconder Zundara" title="Esconder personagem">E</button>`;
+  controlBar.appendChild(modeControl);
+  root.appendChild(controlBar);
+  const modeButtons = [...modeControl.querySelectorAll('[data-mode]')];
   const applyPreference = () => {
     root.classList.toggle('is-disabled', !enabled);
-    root.classList.toggle('is-sleeping', !enabled);
+    root.classList.toggle('is-sleeping', !enabled && displayMode === 'sleep');
+    root.classList.toggle('is-sleep-hidden', !enabled && displayMode === 'hidden');
     setPose(enabled ? 'idle' : 'sleep');
     panel.hidden = !enabled || panel.hidden;
     launcher.hidden = false;
-    window.clearTimeout(sleepHideTimer);
-    root.classList.remove('is-sleep-hidden');
-    if (!enabled) {
-      // Mantém o Zundara visível em sua animação de sono por 3 segundos;
-      // depois recolhe apenas o personagem, preservando o botão para acordá-lo.
-      sleepHideTimer = window.setTimeout(() => {
-        if (!enabled || !root.isConnected) return;
-        root.classList.add('is-sleep-hidden');
-        launcher.setAttribute('aria-hidden', 'true');
-        launcher.tabIndex = -1;
-      }, 3000);
-    } else {
-      launcher.removeAttribute('aria-hidden');
-      launcher.tabIndex = 0;
-    }
+    launcher.removeAttribute('aria-hidden');
+    launcher.tabIndex = 0;
+    preference.setAttribute('aria-pressed', String(enabled));
+    preference.textContent = enabled ? 'Desligar Zundara' : 'Acordar Zundara';
+    modeButtons.forEach(button => {
+      const selected = button.dataset.mode === displayMode;
+      button.classList.toggle('is-selected', selected);
+      button.setAttribute('aria-pressed', String(selected));
+    });
   };
   preference.addEventListener('click', () => {
     enabled = !enabled;
     localStorage.setItem(preferenceKey, String(enabled));
-    preference.setAttribute('aria-pressed', String(enabled));
-    preference.textContent = enabled ? 'Zundara: ligado' : 'Acordar Zundara';
-    if (enabled) panel.hidden = false;
+    if (enabled) {
+      displayMode = 'sleep';
+      localStorage.setItem(displayModeKey, displayMode);
+      panel.hidden = false;
+    } else panel.hidden = true;
     applyPreference();
   });
-  root.classList.toggle('is-disabled', !enabled);
-  root.classList.toggle('is-sleeping', !enabled);
-  if (!enabled) { panel.hidden = true; launcher.hidden = false; }
+  modeButtons.forEach(button => button.addEventListener('click', () => {
+    displayMode = button.dataset.mode;
+    localStorage.setItem(displayModeKey, displayMode);
+    applyPreference();
+  }));
+  applyPreference();
 
   const speak = () => {
     root.classList.remove('is-talking','is-moving');
