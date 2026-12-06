@@ -1,5 +1,17 @@
 ## 2026-12-06
 
+### v173 — Zundara reage à abertura do painel do Censo
+- Ao abrir “O primeiro Censo Quilombola”, Zundara salta e apresenta uma explicação breve sobre a metodologia de autodeclaração e as duas perguntas utilizadas.
+- Em seguida, apresenta uma segunda fala em formato de pergunta de descoberta: destaca que o Censo Demográfico 2022 foi o primeiro a identificar especificamente a população quilombola no Brasil.
+- O segundo momento inclui animação de piscada e movimento dos braços.
+- A interação é acionada somente quando o visitante abre o painel do Censo; não altera os dados, textos ou funcionamento do conteúdo do painel.
+
+**Arquivos atualizados:** `js/mascote-atlas.js`, `css/mascote-atlas.css`, `CHANGELOG.md`.
+
+---
+
+## 2026-12-06
+
 ### v172 — Zundara: apresentação, orientação por página e animações
 - Corrigido o arquivo de imagem do mascote com uma versão WebP otimizada e validada a partir do PNG transparente fornecido.
 - O personagem passa a se apresentar como **Zundara** na página inicial e explica que ajudará na navegação.
