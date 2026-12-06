@@ -33,6 +33,7 @@
   const close = root.querySelector('.atlas-guide__close');
   const preferenceKey = 'atlas-zundara-enabled';
   let enabled = localStorage.getItem(preferenceKey) !== 'false';
+  let sleepHideTimer = null;
   const preference = document.createElement('button');
   preference.type = 'button';
   preference.className = 'atlas-guide__preference';
@@ -44,6 +45,21 @@
     root.classList.toggle('is-sleeping', !enabled);
     panel.hidden = !enabled || panel.hidden;
     launcher.hidden = false;
+    window.clearTimeout(sleepHideTimer);
+    root.classList.remove('is-sleep-hidden');
+    if (!enabled) {
+      // Mantém o Zundara visível em sua animação de sono por 3 segundos;
+      // depois recolhe apenas o personagem, preservando o botão para acordá-lo.
+      sleepHideTimer = window.setTimeout(() => {
+        if (!enabled || !root.isConnected) return;
+        root.classList.add('is-sleep-hidden');
+        launcher.setAttribute('aria-hidden', 'true');
+        launcher.tabIndex = -1;
+      }, 3000);
+    } else {
+      launcher.removeAttribute('aria-hidden');
+      launcher.tabIndex = 0;
+    }
   };
   preference.addEventListener('click', () => {
     enabled = !enabled;
