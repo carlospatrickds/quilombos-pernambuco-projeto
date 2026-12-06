@@ -55,3 +55,23 @@
 @media(prefers-reduced-motion:reduce){
   .atlas-guide.is-sleep-hidden .atlas-guide__launcher{transition:none}
 }
+
+
+/* Poses PNG oficiais do Zundara */
+.atlas-guide__launcher img{
+  image-rendering:pixelated;
+  image-rendering:crisp-edges;
+}
+.atlas-guide:not(.is-disabled):not(.is-talking):not(.is-moving) .atlas-guide__launcher{
+  animation:zundara-breathe 2.8s ease-in-out infinite;
+}
+.atlas-guide .zundara-blink{
+  pointer-events:none;
+}
+@keyframes zundara-breathe{
+  0%,100%{transform:scaleY(1)}
+  50%{transform:scaleY(1.03)}
+}
+@media(prefers-reduced-motion:reduce){
+  .atlas-guide:not(.is-disabled):not(.is-talking):not(.is-moving) .atlas-guide__launcher{animation:none}
+}
