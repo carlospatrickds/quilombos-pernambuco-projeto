@@ -1,5 +1,20 @@
 ## 2026-12-06
 
+### v172 — Zundara: apresentação, orientação por página e animações
+- Corrigido o arquivo de imagem do mascote com uma versão WebP otimizada e validada a partir do PNG transparente fornecido.
+- O personagem passa a se apresentar como **Zundara** na página inicial e explica que ajudará na navegação.
+- Nas demais páginas, o balão apresenta uma orientação geral contextualizada ao conteúdo de cada seção.
+- O balão aparece ao entrar em cada página; o visitante pode fechá-lo e reabri-lo tocando no personagem.
+- Cada clique aciona movimento animado do personagem; a fala inicial também recebe uma animação curta.
+- Ajustados tamanho, posição e balão para telas de celular, sem bloquear os controles nem o conteúdo.
+- Aplicado às sete páginas HTML principais: Atlas, Biblioteca Visual, Biblioteca Audiovisual, Biblioteca Documental, Como ler o Atlas, Reconhecimentos e Relatórios.
+
+**Arquivos atualizados:** `assets/mascote-atlas.webp`, `css/mascote-atlas.css`, `js/mascote-atlas.js`, páginas HTML principais e `CHANGELOG.md`.
+
+---
+
+## 2026-12-06
+
 ### v171 — Mascote-guia do Atlas
 - Adicionado o personagem fornecido pelo pesquisador como mascote educativo do Atlas, preservando seu desenho e removendo apenas o fundo quadriculado para uso sobre a identidade visual do site.
 - Criado um guia discreto e interativo, acionado pelo usuário, com orientações contextuais para a página principal, Biblioteca Audiovisual e Biblioteca Documental.
