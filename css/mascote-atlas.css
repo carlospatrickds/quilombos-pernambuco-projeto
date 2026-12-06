@@ -75,3 +75,29 @@
 @media(prefers-reduced-motion:reduce){
   .atlas-guide:not(.is-disabled):not(.is-talking):not(.is-moving) .atlas-guide__launcher{animation:none}
 }
+
+
+
+/* v183 — controle horizontal com margens simétricas e modos persistentes */
+.atlas-guide__preference{pointer-events:auto;align-self:flex-end;margin:0;padding:0 8px!important;border:1px solid #d8c8b1;border-radius:999px 0 0 999px;background:#eee5d8;color:#6d6257;font:600 14px "DM Sans",sans-serif;box-shadow:none;cursor:pointer;white-space:nowrap}
+.atlas-guide__controlbar{pointer-events:none;position:relative;display:block;width:244px;height:40px;max-width:calc(100vw - 24px)}
+.atlas-guide__preference{position:absolute;left:0;top:0;bottom:0;z-index:1;display:flex;align-items:center;justify-content:center!important;box-sizing:border-box;width:calc(100% - 35px)!important;min-width:0!important;height:40px;text-align:center!important}
+.atlas-guide__mode{pointer-events:auto;position:absolute;right:0;top:0;bottom:0;z-index:2;display:flex;align-items:center;gap:0;height:40px;min-height:40px;padding:3px;border:1px solid #d8c8b1;border-left:0;border-radius:0 999px 999px 0;background:#eee5d8}
+.atlas-guide__mode-option{box-sizing:border-box;width:32px;height:32px;border:0;border-radius:999px;background:transparent;color:#6d6257;font:700 15px "DM Sans",sans-serif;cursor:pointer}
+.atlas-guide__mode-option.is-selected{background:#c9c9c9;color:#292b28;box-shadow:inset 0 0 0 1px #b9b9b9}
+.atlas-guide__mode-option:focus-visible,.atlas-guide__preference:focus-visible{outline:3px solid #b86a4b;outline-offset:2px;z-index:2}
+.atlas-guide.is-disabled{gap:0}
+.atlas-guide.is-disabled .atlas-guide__preference{display:inline-flex}
+.atlas-guide.is-sleeping .atlas-guide__panel{display:none}
+.atlas-guide.is-sleeping .atlas-guide__launcher{transform:rotate(-7deg) translateY(5px);filter:grayscale(.28) brightness(.88) drop-shadow(0 3px 6px #2e201d25);animation:zundara-sleep 2.8s ease-in-out infinite}
+.atlas-guide.is-sleeping .atlas-guide__launcher:after{content:"Zzz";position:absolute;right:-5px;top:-9px;color:#8b765d;font:700 19px "DM Serif",serif;letter-spacing:1px;text-shadow:0 1px #fbf7ef;animation:zundara-dream 2.8s ease-in-out infinite}
+.atlas-guide.is-sleeping .zundara-blink{opacity:1;left:38%;top:49%;width:35%;height:5px;background:#d6a45d;border-radius:50%;box-shadow:0 0 5px #d6a45d}
+@keyframes zundara-sleep{0%,100%{transform:rotate(-7deg) translateY(5px)}50%{transform:rotate(-5deg) translateY(8px)}}
+@keyframes zundara-dream{0%,100%{transform:translate(0,4px) scale(.9);opacity:.55}50%{transform:translate(5px,-5px) scale(1.12);opacity:1}}
+.atlas-guide__launcher img{image-rendering:pixelated;image-rendering:crisp-edges}
+.atlas-guide:not(.is-disabled):not(.is-talking):not(.is-moving) .atlas-guide__launcher{animation:zundara-breathe 2.8s ease-in-out infinite}
+@keyframes zundara-breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.03)}}
+.atlas-guide.is-sleep-hidden .atlas-guide__launcher{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(9px) scale(.88);transition:opacity .35s ease,transform .35s ease,visibility .35s}
+.atlas-guide.is-sleep-hidden .atlas-guide__launcher:after{opacity:0}
+@media(max-width:700px){.atlas-guide__controlbar{width:224px;height:38px}.atlas-guide__preference{width:calc(100% - 32px)!important;height:38px;min-height:38px;font-size:13px}.atlas-guide__mode{height:38px;min-height:38px}.atlas-guide__mode-option{width:29px;height:30px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){.atlas-guide.is-sleeping .atlas-guide__launcher,.atlas-guide.is-sleep-hidden .atlas-guide__launcher{animation:none;transition:none}}
