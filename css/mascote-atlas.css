@@ -1,36 +1,17 @@
-/* Guia do Atlas — mascote educativo */
-.atlas-guide{
-  position:fixed;right:22px;bottom:22px;z-index:1200;
-  display:flex;flex-direction:column;align-items:flex-end;gap:10px;
-  font-family:"DM Sans",sans-serif;
-}
-.atlas-guide__panel{
-  width:min(300px,calc(100vw - 36px));padding:15px 16px;
-  color:#3D2500;background:#FBF7EF;border:1px solid #D8C8B1;
-  border-radius:12px;box-shadow:0 10px 32px rgba(42,29,18,.2);
-  font-size:13px;line-height:1.55;
-}
+/* Zundara — guia animado do Atlas */
+.atlas-guide{position:fixed;right:14px;bottom:18px;z-index:1500;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none;font-family:"DM Sans",sans-serif}
+.atlas-guide__panel{pointer-events:auto;position:relative;width:min(310px,calc(100vw - 112px));padding:14px 16px;background:#fbf7ef;color:#4a3827;border:1px solid #d8c8b1;border-radius:14px 14px 4px 14px;box-shadow:0 8px 26px #38271930;font-size:13px;line-height:1.5;opacity:1;transform:translateY(0);transition:opacity .22s ease,transform .22s ease}
 .atlas-guide__panel[hidden]{display:none}
-.atlas-guide__panel strong{display:block;margin-bottom:5px;color:#783F32;font-family:"DM Serif",serif;font-size:17px;font-weight:600}
-.atlas-guide__close{
-  float:right;margin:-3px -4px 4px 8px;border:0;background:transparent;
-  color:#783F32;font-size:20px;line-height:1;cursor:pointer;
-}
-.atlas-guide__launcher{
-  width:76px;height:76px;padding:3px;border:1px solid rgba(120,63,50,.28);
-  border-radius:50%;background:#F4EBDD;box-shadow:0 5px 18px rgba(42,29,18,.2);
-  cursor:pointer;display:grid;place-items:center;transition:transform .18s ease,box-shadow .18s ease;
-}
-.atlas-guide__launcher:hover{transform:translateY(-3px);box-shadow:0 8px 22px rgba(42,29,18,.25)}
-.atlas-guide__launcher:focus-visible,.atlas-guide__close:focus-visible{
-  outline:3px solid #B86A4B;outline-offset:3px;
-}
+.atlas-guide__panel strong{display:block;color:#783f32;font-family:"DM Serif",serif;font-size:18px;margin:0 24px 5px 0}
+.atlas-guide__panel p{margin:0}
+.atlas-guide__close{position:absolute;right:9px;top:8px;border:0;background:transparent;color:#783f32;font-size:22px;line-height:1;cursor:pointer;padding:2px 5px}
+.atlas-guide__launcher{pointer-events:auto;position:relative;width:88px;height:88px;padding:2px;border:0;background:transparent;cursor:pointer;transform-origin:50% 85%;filter:drop-shadow(0 4px 7px #2e201d35);transition:transform .2s ease}
 .atlas-guide__launcher img{display:block;width:100%;height:100%;object-fit:contain}
-@media(max-width:700px){
-  .atlas-guide{right:12px;bottom:14px}
-  .atlas-guide__launcher{width:64px;height:64px}
-  .atlas-guide__panel{font-size:12px}
-}
-@media(prefers-reduced-motion:reduce){
-  .atlas-guide__launcher{transition:none}
-}
+.atlas-guide__launcher:focus-visible,.atlas-guide__close:focus-visible{outline:3px solid #b86a4b;outline-offset:3px;border-radius:50%}
+.atlas-guide.is-talking .atlas-guide__launcher{animation:zundara-talk .72s ease}
+.atlas-guide.is-moving .atlas-guide__launcher{animation:zundara-hop .62s cubic-bezier(.2,.8,.3,1)}
+.atlas-guide__panel:after{content:"";position:absolute;right:29px;bottom:-8px;width:15px;height:15px;background:#fbf7ef;border-right:1px solid #d8c8b1;border-bottom:1px solid #d8c8b1;transform:rotate(45deg)}
+@keyframes zundara-talk{0%,100%{transform:rotate(0)}20%{transform:rotate(-7deg) translateY(-3px)}42%{transform:rotate(7deg) translateY(-2px)}64%{transform:rotate(-4deg)}82%{transform:rotate(3deg)}}
+@keyframes zundara-hop{0%{transform:translate(0,0) rotate(0)}35%{transform:translate(-9px,-15px) rotate(-8deg)}65%{transform:translate(5px,-5px) rotate(6deg)}100%{transform:translate(0,0) rotate(0)}}
+@media(max-width:700px){.atlas-guide{right:8px;bottom:12px;gap:5px}.atlas-guide__launcher{width:72px;height:72px}.atlas-guide__panel{width:min(270px,calc(100vw - 92px));font-size:12px;padding:12px 13px}.atlas-guide__panel strong{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.atlas-guide__launcher,.atlas-guide__panel{transition:none}.atlas-guide.is-talking .atlas-guide__launcher,.atlas-guide.is-moving .atlas-guide__launcher{animation:none}}
