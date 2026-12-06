@@ -1,5 +1,17 @@
 ## 2026-12-06
 
+### v175 — Zundara entra em modo de descanso
+- Ao desligar o guia, Zundara deixa de exibir balões e passa para um estado visual de descanso, com inclinação suave, olhos fechados estilizados e indicação “Zzz”.
+- O botão passa a oferecer “Acordar Zundara” para reativar o guia.
+- A preferência continua salva no navegador e é respeitada na navegação entre páginas.
+- Nesta etapa, o modo de sono é aplicado sobre a ilustração-base por CSS; a nova pose enviada pelo pesquisador ainda não foi incorporada como arquivo de imagem independente.
+
+**Arquivos atualizados:** `js/mascote-atlas.js`, `css/mascote-atlas.css`, `CHANGELOG.md`.
+
+---
+
+## 2026-12-06
+
 ### v174 — Controle do Zundara e correção dos braços
 - Removidos os dois braços artificiais sobrepostos à imagem original, responsáveis pelo efeito de membros duplicados na fala “Você sabia?”.
 - Preservada a ilustração original do mascote; a animação dessa fala passa a movimentar o personagem como um todo, sem acrescentar partes ao desenho.
