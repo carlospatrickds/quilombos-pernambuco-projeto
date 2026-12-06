@@ -16,6 +16,22 @@
   const message = isHome
     ? 'Vou acompanhar você nesta navegação e ajudar a entender as páginas, os mapas e os recursos do Atlas. Quando precisar, é só tocar em mim!'
     : pageText[1];
+  // Pré-carrega as seis poses reais para trocas instantâneas.
+  const poses = {
+    idle: 'assets/zundara/zundara-idle.png',
+    wave: 'assets/zundara/zundara-acena.png',
+    point: 'assets/zundara/zundara-aponta.png',
+    sleep: 'assets/zundara/zundara-bocejo.png',
+    hearts: 'assets/zundara/zundara-coracoes.png',
+    blink: 'assets/zundara/zundara-piscando.png'
+  };
+  const poseImages = {};
+  Object.entries(poses).forEach(([key, src]) => {
+    const image = new Image();
+    image.src = src;
+    poseImages[key] = image;
+  });
+
   const root = document.createElement('aside');
   root.className = 'atlas-guide';
   root.innerHTML = `
@@ -24,14 +40,22 @@
       <strong></strong><p></p>
     </section>
     <button class="atlas-guide__launcher" type="button" aria-label="Conversar com Zundara" aria-expanded="true" aria-controls="zundara-panel">
-      <img src="assets/mascote-atlas.webp?v=20261206-zundara2" alt="Zundara, mascote-guia do Atlas" width="256" height="256"><span class="zundara-blink" aria-hidden="true"></span>
+      <img src="assets/zundara/zundara-idle.png" alt="Zundara, mascote-guia do Atlas" width="256" height="256" style="image-rendering:pixelated"><span class="zundara-blink" aria-hidden="true"></span>
     </button>`;
   root.querySelector('strong').textContent = isHome ? title : pageText[0] + ' · Zundara';
   root.querySelector('p').textContent = message;
   const launcher = root.querySelector('.atlas-guide__launcher');
   const panel = root.querySelector('.atlas-guide__panel');
   const close = root.querySelector('.atlas-guide__close');
+  const character = launcher.querySelector('img');
+  const setPose = (pose) => { if (poses[pose]) character.src = poses[pose]; };
   const preferenceKey = 'atlas-zundara-enabled';
+  let clickPoseIndex = 0;
+  const clickPoses = [
+    {pose:'wave', title:'Oi! Vamos explorar?', text:'Posso mostrar os caminhos e ajudar você a conhecer os recursos do Atlas.'},
+    {pose:'point', title:'Por aqui!', text:'Use os mapas, os filtros e o ranking para explorar os municípios e os registros.'},
+    {pose:'hearts', title:'Que bom ter você aqui!', text:'Cada território guarda muitas histórias. Vamos conhecê-las com atenção.'}
+  ];
   let enabled = localStorage.getItem(preferenceKey) !== 'false';
   let sleepHideTimer = null;
   const preference = document.createElement('button');
@@ -43,6 +67,7 @@
   const applyPreference = () => {
     root.classList.toggle('is-disabled', !enabled);
     root.classList.toggle('is-sleeping', !enabled);
+    setPose(enabled ? 'idle' : 'sleep');
     panel.hidden = !enabled || panel.hidden;
     launcher.hidden = false;
     window.clearTimeout(sleepHideTimer);
@@ -80,12 +105,22 @@
     launcher.setAttribute('aria-expanded', String(!panel.hidden));
   };
   const toggle = () => {
-    panel.hidden = !panel.hidden;
+    if (!enabled) return;
+    const action = clickPoses[clickPoseIndex % clickPoses.length];
+    clickPoseIndex += 1;
+    setPose(action.pose);
+    root.querySelector('strong').textContent = action.title;
+    root.querySelector('p').textContent = action.text;
+    panel.hidden = false;
     root.classList.remove('is-talking','is-moving');
     void launcher.offsetWidth;
     root.classList.add('is-moving');
     launcher.setAttribute('aria-expanded', String(!panel.hidden));
     if (!panel.hidden) root.classList.add('is-talking');
+    window.clearTimeout(window.__zundaraPoseTimer);
+    window.__zundaraPoseTimer = window.setTimeout(() => {
+      if (enabled && root.isConnected) { setPose('idle'); root.classList.remove('is-talking','is-moving'); }
+    }, 4000);
   };
   launcher.addEventListener('click', toggle);
   close.addEventListener('click', () => {
@@ -117,6 +152,7 @@
       root.querySelector('p').textContent = 'Aqui estão as informações de como o Censo foi realizado: o IBGE identificou a população quilombola por meio da autodeclaração. As pessoas responderam se se consideravam quilombolas e informaram o nome de sua comunidade.';
       launcher.setAttribute('aria-expanded','true');
       void launcher.offsetWidth;
+      setPose('wave');
       root.classList.add('is-talking','is-moving');
       window.setTimeout(() => {
         if (!enabled || !census.open || !root.isConnected || censusSequence < 1) return;
@@ -124,9 +160,14 @@
         root.querySelector('strong').textContent = 'Você sabia?';
         root.querySelector('p').textContent = 'Este foi o primeiro Censo Demográfico do Brasil a identificar especificamente a população quilombola. Um marco para conhecer sua presença no país!';
         void launcher.offsetWidth;
+        setPose('hearts');
         root.classList.add('is-winking','is-talking');
       }, 4300);
     }, 180);
   });
-  if (enabled) speak();
+  if (enabled) {
+    setPose('wave');
+    speak();
+    window.setTimeout(() => { if (enabled && root.isConnected) setPose('idle'); }, 2200);
+  }
 })();
