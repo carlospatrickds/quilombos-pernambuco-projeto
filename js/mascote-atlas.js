@@ -37,23 +37,25 @@
   preference.type = 'button';
   preference.className = 'atlas-guide__preference';
   preference.setAttribute('aria-pressed', String(enabled));
-  preference.textContent = enabled ? 'Zundara: ligado' : 'Ativar Zundara';
+  preference.textContent = enabled ? 'Zundara: ligado' : 'Acordar Zundara';
   root.appendChild(preference);
   const applyPreference = () => {
     root.classList.toggle('is-disabled', !enabled);
+    root.classList.toggle('is-sleeping', !enabled);
     panel.hidden = !enabled || panel.hidden;
-    launcher.hidden = !enabled;
+    launcher.hidden = false;
   };
   preference.addEventListener('click', () => {
     enabled = !enabled;
     localStorage.setItem(preferenceKey, String(enabled));
     preference.setAttribute('aria-pressed', String(enabled));
-    preference.textContent = enabled ? 'Zundara: ligado' : 'Ativar Zundara';
+    preference.textContent = enabled ? 'Zundara: ligado' : 'Acordar Zundara';
     if (enabled) panel.hidden = false;
     applyPreference();
   });
   root.classList.toggle('is-disabled', !enabled);
-  if (!enabled) { panel.hidden = true; launcher.hidden = true; }
+  root.classList.toggle('is-sleeping', !enabled);
+  if (!enabled) { panel.hidden = true; launcher.hidden = false; }
 
   const speak = () => {
     root.classList.remove('is-talking','is-moving');
