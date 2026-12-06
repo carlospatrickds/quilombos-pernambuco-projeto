@@ -1,5 +1,14 @@
 ## 2026-12-06
 
+### v183 — Margens simétricas no controle do Zundara
+- Centraliza o texto no espaço entre a borda esquerda do controle e o botão E.
+- Mantém os seletores M/E integrados ao controle horizontal.
+- Preserva as dimensões compactas em telas menores.
+
+---
+
+## 2026-12-06
+
 ### v183 — Controle horizontal do Zundara
 - Integra as opções M (manter dormindo) e E (esconder personagem).
 - Centraliza o texto com margens simétricas entre a borda esquerda e o botão E.
