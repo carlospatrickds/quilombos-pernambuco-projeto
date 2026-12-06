@@ -101,3 +101,10 @@
 .atlas-guide.is-sleep-hidden .atlas-guide__launcher:after{opacity:0}
 @media(max-width:700px){.atlas-guide__controlbar{width:224px;height:38px}.atlas-guide__preference{width:calc(100% - 32px)!important;height:38px;min-height:38px;font-size:13px}.atlas-guide__mode{height:38px;min-height:38px}.atlas-guide__mode-option{width:29px;height:30px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){.atlas-guide.is-sleeping .atlas-guide__launcher,.atlas-guide.is-sleep-hidden .atlas-guide__launcher{animation:none;transition:none}}
+
+
+/* v183 — margens simétricas conforme montagem aprovada */
+.atlas-guide__controlbar{width:244px;max-width:calc(100vw - 24px)}
+.atlas-guide__preference{justify-content:center!important;text-align:center!important;width:calc(100% - 35px)!important;min-width:0!important;box-sizing:border-box;padding-left:8px!important;padding-right:8px!important}
+.atlas-guide__mode{right:0;margin-left:0}
+@media(max-width:700px){.atlas-guide__controlbar{width:224px}.atlas-guide__preference{width:calc(100% - 32px)!important}}
