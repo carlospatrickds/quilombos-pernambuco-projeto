@@ -1,3 +1,17 @@
+## 2026-12-06
+
+### v171 — Mascote-guia do Atlas
+- Adicionado o personagem fornecido pelo pesquisador como mascote educativo do Atlas, preservando seu desenho e removendo apenas o fundo quadriculado para uso sobre a identidade visual do site.
+- Criado um guia discreto e interativo, acionado pelo usuário, com orientações contextuais para a página principal, Biblioteca Audiovisual e Biblioteca Documental.
+- Incluídos atributos de acessibilidade, navegação por teclado, fechamento por Escape e layout responsivo.
+- O mascote não cobre automaticamente o mapa nem abre mensagens sem solicitação do visitante.
+- Preservados dados, cartografia, ranking, zoom, controles e funcionalidades existentes.
+
+**Arquivos adicionados:** `assets/mascote-atlas.webp`, `css/mascote-atlas.css`, `js/mascote-atlas.js`.
+**Arquivos atualizados:** `index.html`, `biblioteca-audiovisual.html`, `biblioteca-documental.html`.
+
+---
+
 ## 2026-12-05
 
 ### v170 — Retorno ao estado anterior às alterações dos marcadores do mapa
