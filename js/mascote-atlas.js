@@ -24,8 +24,24 @@
       <strong></strong><p></p>
     </section>
     <button class="atlas-guide__launcher" type="button" aria-label="Conversar com Zundara" aria-expanded="true" aria-controls="zundara-panel">
-      <img src="assets/mascote-atlas.webp?v=20261206-zundara2" alt="Zundara, mascote-guia do Atlas" width="256" height="256"><span class="zundara-blink" aria-hidden="true"></span><span class="zundara-arm zundara-arm-left" aria-hidden="true"></span><span class="zundara-arm zundara-arm-right" aria-hidden="true"></span>
+      <img src="assets/mascote-atlas.webp?v=20261206-zundara2" alt="Zundara, mascote-guia do Atlas" width="256" height="256"><span class="zundara-blink" aria-hidden="true"></span>
     </button>`;
+  const preferenceKey = 'atlas-zundara-enabled';
+  let enabled = localStorage.getItem(preferenceKey) !== 'false';
+  const preference = document.createElement('button');
+  preference.type = 'button';
+  preference.className = 'atlas-guide__preference';
+  preference.setAttribute('aria-pressed', String(enabled));
+  preference.textContent = enabled ? 'Zundara: ligado' : 'Ativar Zundara';
+  root.appendChild(preference);
+  preference.addEventListener('click', () => {
+    enabled = !enabled;
+    localStorage.setItem(preferenceKey, String(enabled));
+    preference.setAttribute('aria-pressed', String(enabled));
+    preference.textContent = enabled ? 'Zundara: ligado' : 'Ativar Zundara';
+    root.hidden = !enabled;
+  });
+  root.hidden = !enabled;
   root.querySelector('strong').textContent = isHome ? title : pageText[0] + ' · Zundara';
   root.querySelector('p').textContent = message;
   const launcher = root.querySelector('.atlas-guide__launcher');
