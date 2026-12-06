@@ -39,7 +39,9 @@
     localStorage.setItem(preferenceKey, String(enabled));
     preference.setAttribute('aria-pressed', String(enabled));
     preference.textContent = enabled ? 'Zundara: ligado' : 'Ativar Zundara';
-    root.hidden = !enabled;
+    root.classList.toggle('is-disabled', !enabled);
+  panel.hidden = !enabled;
+  launcher.hidden = !enabled;
   });
   root.hidden = !enabled;
   root.querySelector('strong').textContent = isHome ? title : pageText[0] + ' · Zundara';
