@@ -24,7 +24,7 @@
       <strong></strong><p></p>
     </section>
     <button class="atlas-guide__launcher" type="button" aria-label="Conversar com Zundara" aria-expanded="true" aria-controls="zundara-panel">
-      <img src="assets/mascote-atlas.webp?v=20261206-zundara2" alt="Zundara, mascote-guia do Atlas" width="256" height="256">
+      <img src="assets/mascote-atlas.webp?v=20261206-zundara2" alt="Zundara, mascote-guia do Atlas" width="256" height="256"><span class="zundara-blink" aria-hidden="true"></span><span class="zundara-arm zundara-arm-left" aria-hidden="true"></span><span class="zundara-arm zundara-arm-right" aria-hidden="true"></span>
     </button>`;
   root.querySelector('strong').textContent = isHome ? title : pageText[0] + ' · Zundara';
   root.querySelector('p').textContent = message;
