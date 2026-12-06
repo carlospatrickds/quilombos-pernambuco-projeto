@@ -1,5 +1,19 @@
 ## 2026-12-06
 
+### v174 — Controle do Zundara e correção dos braços
+- Removidos os dois braços artificiais sobrepostos à imagem original, responsáveis pelo efeito de membros duplicados na fala “Você sabia?”.
+- Preservada a ilustração original do mascote; a animação dessa fala passa a movimentar o personagem como um todo, sem acrescentar partes ao desenho.
+- Adicionado controle compacto “Zundara: ligado / Ativar Zundara”.
+- A escolha é salva no navegador e permanece ao navegar entre as páginas do Atlas.
+- Quando desativado, o personagem e os balões ficam ocultos; o controle de reativação permanece disponível.
+- O mapa, o ranking e os demais recursos não foram alterados.
+
+**Arquivos atualizados:** `js/mascote-atlas.js`, `css/mascote-atlas.css`, `CHANGELOG.md`.
+
+---
+
+## 2026-12-06
+
 ### v173 — Zundara reage à abertura do painel do Censo
 - Ao abrir “O primeiro Censo Quilombola”, Zundara salta e apresenta uma explicação breve sobre a metodologia de autodeclaração e as duas perguntas utilizadas.
 - Em seguida, apresenta uma segunda fala em formato de pergunta de descoberta: destaca que o Censo Demográfico 2022 foi o primeiro a identificar especificamente a população quilombola no Brasil.
