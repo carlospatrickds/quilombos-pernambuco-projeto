@@ -27,3 +27,7 @@
 @keyframes zundara-blink{0%,35%,100%{opacity:0;transform:scaleY(.25)}45%,80%{opacity:1;transform:scaleY(1)}}
 @media(max-width:700px){.atlas-guide__preference{font-size:10px;padding:5px 8px}}
 @media(prefers-reduced-motion:reduce){.atlas-guide.is-winking .zundara-blink,.atlas-guide.is-winking .atlas-guide__launcher{animation:none}}
+
+.atlas-guide.is-disabled{gap:0}
+.atlas-guide.is-disabled .atlas-guide__preference{display:inline-flex}
+.atlas-guide__launcher[hidden]{display:none}
