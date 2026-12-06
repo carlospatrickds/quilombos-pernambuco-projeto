@@ -1,5 +1,18 @@
 ## 2026-12-06
 
+### v177 — Integração das seis poses PNG do Zundara
+- Integra os seis arquivos em `assets/zundara/` (idle, acena, aponta, bocejo, corações e piscando).
+- Pré-carrega as imagens para reduzir atrasos nas trocas de pose.
+- Aplica renderização pixelada e respiração sutil no estado ocioso.
+- Adiciona alternância inicial de poses e falas ao clicar no mascote.
+- Mantém o recolhimento após 3 segundos quando o guia é desligado.
+
+**Arquivos atualizados:** `js/mascote-atlas.js`, `css/mascote-atlas.css`.
+
+---
+
+## 2026-12-06
+
 ### v176 — Recolhimento do Zundara após o descanso
 - Ao desligar o guia, Zundara permanece visível na animação de sono por 3 segundos.
 - Após esse intervalo, o personagem desaparece suavemente para liberar a área de leitura.
