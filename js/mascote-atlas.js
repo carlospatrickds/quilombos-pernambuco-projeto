@@ -26,6 +26,11 @@
     <button class="atlas-guide__launcher" type="button" aria-label="Conversar com Zundara" aria-expanded="true" aria-controls="zundara-panel">
       <img src="assets/mascote-atlas.webp?v=20261206-zundara2" alt="Zundara, mascote-guia do Atlas" width="256" height="256"><span class="zundara-blink" aria-hidden="true"></span>
     </button>`;
+  root.querySelector('strong').textContent = isHome ? title : pageText[0] + ' · Zundara';
+  root.querySelector('p').textContent = message;
+  const launcher = root.querySelector('.atlas-guide__launcher');
+  const panel = root.querySelector('.atlas-guide__panel');
+  const close = root.querySelector('.atlas-guide__close');
   const preferenceKey = 'atlas-zundara-enabled';
   let enabled = localStorage.getItem(preferenceKey) !== 'false';
   const preference = document.createElement('button');
@@ -34,21 +39,22 @@
   preference.setAttribute('aria-pressed', String(enabled));
   preference.textContent = enabled ? 'Zundara: ligado' : 'Ativar Zundara';
   root.appendChild(preference);
+  const applyPreference = () => {
+    root.classList.toggle('is-disabled', !enabled);
+    panel.hidden = !enabled || panel.hidden;
+    launcher.hidden = !enabled;
+  };
   preference.addEventListener('click', () => {
     enabled = !enabled;
     localStorage.setItem(preferenceKey, String(enabled));
     preference.setAttribute('aria-pressed', String(enabled));
     preference.textContent = enabled ? 'Zundara: ligado' : 'Ativar Zundara';
-    root.classList.toggle('is-disabled', !enabled);
-  panel.hidden = !enabled;
-  launcher.hidden = !enabled;
+    if (enabled) panel.hidden = false;
+    applyPreference();
   });
-  root.hidden = !enabled;
-  root.querySelector('strong').textContent = isHome ? title : pageText[0] + ' · Zundara';
-  root.querySelector('p').textContent = message;
-  const launcher = root.querySelector('.atlas-guide__launcher');
-  const panel = root.querySelector('.atlas-guide__panel');
-  const close = root.querySelector('.atlas-guide__close');
+  root.classList.toggle('is-disabled', !enabled);
+  if (!enabled) { panel.hidden = true; launcher.hidden = true; }
+
   const speak = () => {
     root.classList.remove('is-talking','is-moving');
     void launcher.offsetWidth;
@@ -85,7 +91,7 @@
   let censusSequence = 0;
   censusSummary?.addEventListener('click', () => {
     window.setTimeout(() => {
-      if (!census.open) return;
+      if (!enabled || !census.open) return;
       censusSequence += 1;
       root.classList.remove('is-talking','is-moving','is-winking');
       panel.hidden = false;
@@ -95,7 +101,7 @@
       void launcher.offsetWidth;
       root.classList.add('is-talking','is-moving');
       window.setTimeout(() => {
-        if (!census.open || !root.isConnected || censusSequence < 1) return;
+        if (!enabled || !census.open || !root.isConnected || censusSequence < 1) return;
         root.classList.remove('is-talking','is-moving','is-winking');
         root.querySelector('strong').textContent = 'Você sabia?';
         root.querySelector('p').textContent = 'Este foi o primeiro Censo Demográfico do Brasil a identificar especificamente a população quilombola. Um marco para conhecer sua presença no país!';
@@ -104,5 +110,5 @@
       }, 4300);
     }, 180);
   });
-  speak();
+  if (enabled) speak();
 })();
