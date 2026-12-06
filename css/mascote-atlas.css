@@ -16,18 +16,14 @@
 @media(max-width:700px){.atlas-guide{right:8px;bottom:12px;gap:5px}.atlas-guide__launcher{width:72px;height:72px}.atlas-guide__panel{width:min(270px,calc(100vw - 92px));font-size:12px;padding:12px 13px}.atlas-guide__panel strong{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.atlas-guide__launcher,.atlas-guide__panel{transition:none}.atlas-guide.is-talking .atlas-guide__launcher,.atlas-guide.is-moving .atlas-guide__launcher{animation:none}}
 
-/* Gestos de Zundara durante a interação com o Censo */
-.atlas-guide__launcher{isolation:isolate}
-.zundara-blink{position:absolute;z-index:2;left:39%;top:49%;width:13%;height:3%;background:#30251e;border-radius:2px;opacity:0;transform:scaleY(.25);transform-origin:center;pointer-events:none}
-.zundara-arm{position:absolute;z-index:2;top:67%;width:17%;height:20%;background:#ad543e;border:3px solid #241d19;border-radius:45% 45% 55% 55%;opacity:0;pointer-events:none}
-.zundara-arm-left{left:10%;transform:rotate(28deg);transform-origin:85% 15%}
-.zundara-arm-right{right:10%;transform:rotate(-28deg);transform-origin:15% 15%}
+
+/* Controle de acessibilidade e animação sem membros artificiais */
+.atlas-guide__preference{pointer-events:auto;align-self:flex-end;margin-right:2px;padding:6px 10px;border:1px solid #cdb99f;border-radius:999px;background:#fbf7ef;color:#6d4938;font:600 11px "DM Sans",sans-serif;box-shadow:0 3px 10px #38271918;cursor:pointer}
+.atlas-guide__preference[aria-pressed="false"]{background:#eee5d8;color:#6c6257}
+.atlas-guide__preference:focus-visible{outline:3px solid #b86a4b;outline-offset:3px}
 .atlas-guide.is-winking .zundara-blink{animation:zundara-blink .48s steps(2,end) 1}
-.atlas-guide.is-winking .zundara-arm-left{animation:zundara-wave-left .72s ease-in-out 2}
-.atlas-guide.is-winking .zundara-arm-right{animation:zundara-wave-right .72s ease-in-out 2}
-.atlas-guide.is-winking .zundara-arm{opacity:1}
-.atlas-guide.is-moving .atlas-guide__launcher{animation:zundara-hop .62s cubic-bezier(.2,.8,.3,1)}
+.atlas-guide.is-winking .atlas-guide__launcher{animation:zundara-wink-body .7s ease-in-out}
+@keyframes zundara-wink-body{0%,100%{transform:translateY(0) rotate(0)}28%{transform:translateY(-8px) rotate(-5deg)}58%{transform:translateY(-3px) rotate(4deg)}}
 @keyframes zundara-blink{0%,35%,100%{opacity:0;transform:scaleY(.25)}45%,80%{opacity:1;transform:scaleY(1)}}
-@keyframes zundara-wave-left{0%,100%{transform:rotate(28deg)}25%,65%{transform:rotate(-48deg) translateY(-5px)}}
-@keyframes zundara-wave-right{0%,100%{transform:rotate(-28deg)}25%,65%{transform:rotate(48deg) translateY(-5px)}}
-@media(prefers-reduced-motion:reduce){.atlas-guide.is-winking .zundara-blink,.atlas-guide.is-winking .zundara-arm{animation:none}}
+@media(max-width:700px){.atlas-guide__preference{font-size:10px;padding:5px 8px}}
+@media(prefers-reduced-motion:reduce){.atlas-guide.is-winking .zundara-blink,.atlas-guide.is-winking .atlas-guide__launcher{animation:none}}
