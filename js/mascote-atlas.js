@@ -1,36 +1,63 @@
-/* Guia do Atlas — mascote educativo */
+/* Zundara — mascote-guia interativo */
 (() => {
   if (document.querySelector('.atlas-guide')) return;
-  const page = location.pathname.toLowerCase();
-  let message = 'Explore o mapa de Pernambuco, alterne entre municípios e recortes territoriais e consulte o ranking para conhecer os registros disponíveis.';
-  if (page.includes('audiovisual')) {
-    message = 'Nesta biblioteca você encontra documentários e vídeos relacionados às comunidades quilombolas. Consulte as informações de origem, autoria e créditos de cada registro.';
-  } else if (page.includes('documental')) {
-    message = 'Nesta biblioteca você pode consultar documentos e fontes para aprofundar a pesquisa. Observe sempre a instituição responsável, a data e a referência de cada material.';
-  }
+  const path = location.pathname.toLowerCase();
+  const pageText = (() => {
+    if (path.includes('biblioteca-audiovisual')) return ['Biblioteca Audiovisual','Aqui você encontra vídeos e documentários relacionados às comunidades quilombolas de Pernambuco. Abra cada registro para conhecer sua origem, autoria e informações de crédito.'];
+    if (path.includes('biblioteca-documental')) return ['Biblioteca Documental','Aqui estão reunidos documentos, publicações e fontes de consulta. Observe a instituição responsável, a data e a referência de cada material.'];
+    if (path.includes('biblioteca')) return ['Biblioteca Visual','Explore os registros visuais catalogados no Atlas. Cada imagem deve ser lida junto de sua identificação, contexto e crédito.'];
+    if (path.includes('reconhecimentos')) return ['Reconhecimentos','Esta página explica as diferentes formas de identificação, certificação, delimitação e titulação. Esses processos não significam a mesma coisa.'];
+    if (path.includes('relatorios')) return ['Relatórios e dados','Aqui você consulta sínteses e informações organizadas a partir das bases utilizadas pelo Atlas. Confira sempre a fonte e o ano de referência.'];
+    if (path.includes('como-ler-o-atlas')) return ['Como ler o Atlas','Vou ajudar você a interpretar os mapas, indicadores, legendas e critérios usados nesta ferramenta.'];
+    return ['Atlas Territorial','Explore o mapa de Pernambuco, alterne entre municípios e recortes territoriais e use o ranking para consultar os registros catalogados.'];
+  })();
+  const isHome = path.endsWith('/') || path.endsWith('/index.html');
+  const title = isHome ? 'Oi! Eu sou Zundara.' : 'Olá! Sou Zundara.';
+  const message = isHome
+    ? 'Vou acompanhar você nesta navegação e ajudar a entender as páginas, os mapas e os recursos do Atlas. Quando precisar, é só tocar em mim!'
+    : pageText[1];
   const root = document.createElement('aside');
   root.className = 'atlas-guide';
   root.innerHTML = `
-    <section class="atlas-guide__panel" id="atlas-guide-panel" role="status" hidden>
-      <button class="atlas-guide__close" type="button" aria-label="Fechar orientação">×</button>
-      <strong>Olá! Sou o guia do Atlas.</strong>
-      <span class="atlas-guide__message"></span>
+    <section class="atlas-guide__panel" id="zundara-panel" role="status">
+      <button class="atlas-guide__close" type="button" aria-label="Fechar fala">×</button>
+      <strong></strong><p></p>
     </section>
-    <button class="atlas-guide__launcher" type="button" aria-label="Abrir guia do Atlas" aria-expanded="false" aria-controls="atlas-guide-panel">
-      <img src="assets/mascote-atlas.webp" alt="" width="256" height="256">
+    <button class="atlas-guide__launcher" type="button" aria-label="Conversar com Zundara" aria-expanded="true" aria-controls="zundara-panel">
+      <img src="assets/mascote-atlas.webp?v=20261206-zundara2" alt="Zundara, mascote-guia do Atlas" width="256" height="256">
     </button>`;
-  root.querySelector('.atlas-guide__message').textContent = message;
+  root.querySelector('strong').textContent = isHome ? title : pageText[0] + ' · Zundara';
+  root.querySelector('p').textContent = message;
   const launcher = root.querySelector('.atlas-guide__launcher');
   const panel = root.querySelector('.atlas-guide__panel');
   const close = root.querySelector('.atlas-guide__close');
-  const toggle = (open) => {
-    panel.hidden = !open;
-    launcher.setAttribute('aria-expanded', String(open));
+  const speak = () => {
+    root.classList.remove('is-talking','is-moving');
+    void launcher.offsetWidth;
+    root.classList.add('is-talking');
+    launcher.setAttribute('aria-expanded', String(!panel.hidden));
   };
-  launcher.addEventListener('click', () => toggle(panel.hidden));
-  close.addEventListener('click', () => { toggle(false); launcher.focus(); });
+  const toggle = () => {
+    panel.hidden = !panel.hidden;
+    root.classList.remove('is-talking','is-moving');
+    void launcher.offsetWidth;
+    root.classList.add('is-moving');
+    launcher.setAttribute('aria-expanded', String(!panel.hidden));
+    if (!panel.hidden) root.classList.add('is-talking');
+  };
+  launcher.addEventListener('click', toggle);
+  close.addEventListener('click', () => {
+    panel.hidden = true;
+    launcher.setAttribute('aria-expanded','false');
+    root.classList.remove('is-talking');
+    root.classList.remove('is-moving'); void launcher.offsetWidth; root.classList.add('is-moving');
+    launcher.focus();
+  });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && !panel.hidden) { toggle(false); launcher.focus(); }
+    if (event.key === 'Escape' && !panel.hidden) {
+      panel.hidden = true; launcher.setAttribute('aria-expanded','false'); launcher.focus();
+    }
   });
   document.body.appendChild(root);
+  speak();
 })();
