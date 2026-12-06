@@ -1,5 +1,17 @@
 ## 2026-12-06
 
+### v176 — Recolhimento do Zundara após o descanso
+- Ao desligar o guia, Zundara permanece visível na animação de sono por 3 segundos.
+- Após esse intervalo, o personagem desaparece suavemente para liberar a área de leitura.
+- O controle “Acordar Zundara” permanece disponível para reativá-lo.
+- Ao religar, o personagem reaparece normalmente e o temporizador de recolhimento é cancelado.
+
+**Arquivos atualizados:** `js/mascote-atlas.js`, `css/mascote-atlas.css`.
+
+---
+
+## 2026-12-06
+
 ### v175 — Zundara entra em modo de descanso
 - Ao desligar o guia, Zundara deixa de exibir balões e passa para um estado visual de descanso, com inclinação suave, olhos fechados estilizados e indicação “Zzz”.
 - O botão passa a oferecer “Acordar Zundara” para reativar o guia.
