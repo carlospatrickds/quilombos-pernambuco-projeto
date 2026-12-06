@@ -1,5 +1,14 @@
 ## 2026-12-06
 
+### v183 — Controle horizontal do Zundara
+- Integra as opções M (manter dormindo) e E (esconder personagem).
+- Centraliza o texto com margens simétricas entre a borda esquerda e o botão E.
+- Persiste a preferência entre páginas e sessões.
+
+---
+
+## 2026-12-06
+
 ### v177 — Integração das seis poses PNG do Zundara
 - Integra os seis arquivos em `assets/zundara/` (idle, acena, aponta, bocejo, corações e piscando).
 - Pré-carrega as imagens para reduzir atrasos nas trocas de pose.
