@@ -1,18 +1,201 @@
-## 2026-12-06
+## 2026-12-08
 
-### v183 — Margens simétricas no controle do Zundara
-- Centraliza o texto no espaço entre a borda esquerda do controle e o botão E.
-- Mantém os seletores M/E integrados ao controle horizontal.
-- Preserva as dimensões compactas em telas menores.
+### v193 — catálogo recolhível e PDF do Guia de Reconhecimentos
+- O catálogo de disponibilidade por comunidade passa a iniciar recolhido; a busca permanece acessível e o catálogo pode ser expandido sob demanda.
+- Acrescenta cartão independente para gerar o PDF do Guia de Reconhecimentos, extraindo o conteúdo da página `reconhecimentos.html` para evitar duplicação editorial e divergência de conteúdo.
+- A impressão dos relatórios e do guia oculta a Zundara, os balões de diálogo, a personagem e os controles do mascote.
+- Mantém as modalidades de relatório por município e por comunidades, sem alterar os dados ou as regras de seleção.
+
+**Arquivos alterados:** `relatorios.html`, `css/relatorios.css`, `js/relatorios.js`, `VERSOES.md`, `CHANGELOG.md`.
+**Base:** v192.
+**Situação:** candidata para teste local; não publicada no GitHub.
+
+---
+
+## 2026-12-07
+
+### v192 — Mensagem de abertura da Zundara em Entenda os reconhecimentos
+- Ao entrar em `reconhecimentos.html`, Zundara apresenta automaticamente o título “Reconhecimentos · Zundara” e a mensagem introdutória solicitada.
+- O primeiro clique após essa apresentação inicia a sequência da v191 pela etapa “Autodefinição e certificação”.
+- A mensagem inicial não consome nenhuma etapa da sequência.
+- Quando a Zundara estiver desligada, a mensagem inicial não é exibida.
+- Preserva as etapas seguintes, a mensagem final, a pose de dormir, os assets otimizados e as demais páginas.
+
+**Arquivos alterados:** `js/mascote-atlas.js`, `reconhecimentos.html`, `CHANGELOG.md`, `VERSOES.md`.
+**Base:** v191.
+**Situação:** candidata para teste local; não publicada no GitHub.
+
+---
+
+## 2026-12-07
+
+### v191 — Mensagem de encerramento da Zundara nos reconhecimentos
+- Acrescenta uma fala final após a explicação sobre titulação coletiva: “Se você quiser saber ainda mais, leia o conteúdo desta página e acesse as fontes que estão no rodapé do texto.”
+- A mensagem final é apresentada como a sexta etapa da sequência, após o visitante clicar novamente na Zundara ao concluir a explicação da titulação.
+- Após alcançar a mensagem final, novos cliques mantêm essa mensagem, sem reiniciar o roteiro.
+- Preserva todas as etapas, textos e comportamentos da v190 e a base visual/funcional da v189.
+
+**Arquivos alterados:** `js/mascote-atlas.js`, `reconhecimentos.html`, `CHANGELOG.md`, `VERSOES.md`.
+**Situação:** candidata para teste local; não publicada no GitHub.
+
+---
+
+## 2026-12-07
+
+### v190 — Zundara como guia pedagógica na página de reconhecimentos
+- Cria uma sequência exclusiva de cinco interações por clique na página `reconhecimentos.html`.
+- Primeiro clique: explica autodefinição e certificação pela Fundação Cultural Palmares.
+- Segundo clique: apresenta a chamada “Vamos saber ainda mais?”.
+- Terceiro clique: explica a regularização territorial.
+- Quarto clique: apresenta a chamada “Sabia que existe ainda outro conceito?”.
+- Quinto clique: explica a titulação coletiva.
+- Oculta a mensagem genérica automática ao entrar na página; a primeira explicação aparece somente quando o visitante clica na Zundara.
+- Mantém o comportamento de clique das demais páginas, a pose de dormir WebP, os controles M/E, a otimização de imagens e os recursos cartográficos.
+- Textos construídos a partir do conteúdo já publicado em `reconhecimentos.html` e da documentação de fontes do projeto.
+
+**Arquivos alterados:** `js/mascote-atlas.js`, `reconhecimentos.html`, `CHANGELOG.md`, `VERSOES.md`.
+**Situação:** candidata para teste local; não publicada no GitHub.
+
+---
+
+## 2026-12-07
+
+### v189 — Zundara utiliza a pose própria ao dormir
+- Ao desligar o guia no modo M (dormir), a Zundara passa a utilizar `assets/zundara/zundara-dorme.webp`.
+- Remove o fundo quadriculado da imagem de dormir e preserva o personagem com transparência.
+- Mantém o tratamento visual apagado do estado de repouso: grayscale, brilho reduzido, sombra e balanço suave.
+- Desativa a sobreposição artificial dos olhos, pois a arte de dormir já contém a expressão fechada.
+- Preserva o restante do comportamento, controles e otimização do Atlas.
+
+**Arquivos alterados:** `assets/zundara/zundara-dorme.webp`, `js/mascote-atlas.js`, `css/mascote-atlas.css`.
+**Situação:** candidata para teste local; não publicada no GitHub.
+
+---
+
+## 2026-12-07
+
+### v188 — Correção da pose de repouso da Zundara
+- Corrige o corte inferior da personagem ao substituir a imagem de repouso pela pose de corpo inteiro `zundara-piscando.png`, que já existia no projeto e mantém expressão visual compatível.
+- Atualiza a imagem inicial e a referência da pose `idle` no JavaScript.
+- Não altera dimensões do componente, controles, animações, mapas ou dados.
+- Mantém as seis imagens WebP otimizadas da v186.
+- Mantém removida a perseguição do cursor e a corrida.
+
+**Arquivo alterado:** `js/mascote-atlas.js`.
+**Situação:** candidata para teste local; não publicada no GitHub.
+
+---
+
+## 2026-12-07
+
+### v187 — Retorno ao comportamento anterior da Zundara, mantendo otimização
+- Remove a perseguição do cursor e a animação de corrida introduzidas na v185.
+- Restaura `js/mascote-atlas.js` e `css/mascote-atlas.css` exatamente a partir da base v184, anterior à corrida.
+- Mantém as imagens WebP otimizadas da v186 e suas dimensões originais.
+- Preserva os controles Acordar/Desligar e M/E e as demais funcionalidades do Atlas.
+- Não reverte para as imagens PNG pesadas nem altera os mapas e dados.
+
+**Arquivos restaurados:** `js/mascote-atlas.js`, `css/mascote-atlas.css`.
+**Base de conteúdo e otimização:** v186.
+**Referência de comportamento da Zundara:** v184.
+**Situação:** candidata para teste local; não publicada no GitHub.
+
+---
+
+## 2026-12-07
+
+### v186 — Otimização das imagens da Zundara
+- Substitui as seis imagens PNG adicionadas na v184 por versões WebP de alta qualidade.
+- Preserva as dimensões originais e a transparência das imagens que já possuíam canal alfa.
+- Atualiza as referências das duas poses de corrida utilizadas pela animação da v185.
+- Mantém a lógica de movimento, os controles, os mapas e os demais recursos da v185.
+- Não altera as imagens originais já existentes na v183.
+
+**Arquivos convertidos:** seis imagens em `assets/zundara/`.
+**Arquivos de código com referências atualizadas:** `js/mascote-atlas.js`.
+**Situação:** candidata para teste local; não publicada no GitHub.
+
+---
+
+## 2026-12-07
+
+### v185 — Corrida reativa ao cursor (versão para teste local)
+- Adiciona acompanhamento do cursor por uma zona invisível ao redor da posição original da Zundara.
+- Alterna os quadros `zundara-corre-um.webp` e `zundra-corre-dois.webp` durante o movimento.
+- Aplica deslocamento suave, limite de percurso e distância mínima em relação ao cursor.
+- Interrompe a corrida quando o cursor para, sai da zona, a janela perde foco ou a Zundara é desligada.
+- Preserva os controles de ligar/desligar e M/E, além das interações existentes.
+- Respeita a preferência do sistema por movimento reduzido e não ativa a perseguição por toque.
+
+**Arquivos alterados:** `js/mascote-atlas.js`, `css/mascote-atlas.css`, `CHANGELOG.md`, `VERSOES.md`.
+**Arquivos de imagem utilizados:** `assets/zundara/zundara-corre-um.webp` e `assets/zundara/zundra-corre-dois.webp` (já existentes na v184).
+**Situação:** candidata para teste local; não publicada no GitHub.
+
+---
+
+## 2026-12-07
+
+### v184 — Inclusão de novas expressões do Zundara
+- Adiciona seis novas imagens PNG à pasta `assets/zundara/`.
+- Mantém os nomes originais dos arquivos recebidos.
+- Não altera o JavaScript, o CSS nem o comportamento atual do mascote; as novas expressões ficam disponíveis como recursos para integração posterior.
+
+**Arquivos adicionados:** `assets/zundara/` (6 imagens).
+**Arquivo atualizado:** `CHANGELOG.md`.
 
 ---
 
 ## 2026-12-06
 
-### v183 — Controle horizontal do Zundara
-- Integra as opções M (manter dormindo) e E (esconder personagem).
-- Centraliza o texto com margens simétricas entre a borda esquerda e o botão E.
-- Persiste a preferência entre páginas e sessões.
+### v183 — Margens simétricas no controle do Zundara
+- Centraliza o texto no espaço entre a borda esquerda do controle e o botão E.
+- Mantém os seletores M/E sobrepostos à área reservada, com prioridade de clique.
+- Preserva as dimensões compactas do conjunto em telas menores.
+
+---
+
+## 2026-12-06
+
+### v182 — Ajuste fino do controle do Zundara
+- Reduz em aproximadamente 20% a largura da área esquerda do controle.
+- Alinha o texto à direita, aproximando-o do seletor M/E.
+- Mantém o seletor M/E e a adaptação para telas estreitas.
+
+---
+
+## 2026-12-06
+
+### v181 — Redução da largura do controle do Zundara
+- Reduz a largura da ação principal e mantém o seletor M/E integrado.
+- Ajusta a largura em telas estreitas.
+
+---
+
+## 2026-12-06
+
+### v180 — Ajuste de dimensões do controle do Zundara
+- Centraliza o texto do botão principal horizontal e verticalmente.
+- Reduz a largura total do controle e a altura dos elementos.
+- Mantém o seletor M/E integrado ao botão principal, com dimensões menores.
+
+---
+
+## 2026-12-06
+
+### v179 — Controle horizontal do Zundara
+- Substitui os botões empilhados por uma única barra horizontal.
+- Botão principal para acordar/desligar e seletor M (manter dormindo) / E (esconder).
+- Mantém a escolha M/E persistente entre páginas e sessões.
+
+---
+
+## 2026-12-06
+
+### v178 — Escolha de exibição do Zundara ao desligar
+- Ao desligar o guia, o usuário pode manter Zundara dormindo na tela ou ocultar o personagem.
+- A opção de exibição fica disponível junto ao controle para acordar o mascote.
+- A escolha de exibição é salva no navegador e permanece entre páginas.
+- Remove o recolhimento automático após três segundos.
 
 ---
 

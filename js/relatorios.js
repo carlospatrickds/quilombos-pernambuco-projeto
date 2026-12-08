@@ -183,6 +183,51 @@ function generateCommunities(){
  report.hidden=false;status.textContent='Relatório de '+selected.length+' comunidade(s) gerado com dados disponíveis. Confira as fontes e os limites metodológicos.';
 }
 function generate(){if(reportMode==='municipal')generateMunicipal();else generateCommunities();}
+async function generateRecognitionGuidePDF(){
+ const popup=window.open('about:blank','_blank');
+ if(!popup){status.textContent='O navegador bloqueou a janela do PDF. Permita pop-ups para este site e tente novamente.';return;}
+ popup.document.open();popup.document.write('<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Guia de reconhecimentos quilombolas</title><style>body{font-family:Arial,sans-serif;padding:30px;color:#292B28}p{line-height:1.65}</style></head><body><p>Preparando o guia para impressão…</p></body></html>');popup.document.close();
+ try{
+  const response=await fetch('reconhecimentos.html',{cache:'no-store'});
+  if(!response.ok)throw new Error('Não foi possível carregar a página de reconhecimentos.');
+  const source=await response.text();
+  const parsed=new DOMParser().parseFromString(source,'text/html');
+  const main=parsed.querySelector('.recognition-main');
+  if(!main)throw new Error('O conteúdo principal da página de reconhecimentos não foi encontrado.');
+  main.querySelector('.recognition-back')?.remove();
+  const content=main.innerHTML;
+  const base=new URL('.',location.href).href;
+  popup.document.open();
+  popup.document.write(`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Guia de reconhecimentos quilombolas — Atlas de Pernambuco</title><base href="${base}"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/reconhecimentos.css"><style>
+html,body{width:100%;min-width:0;margin:0!important;padding:0!important;background:#fff!important;color:#292B28;overflow:visible!important}
+*{box-sizing:border-box}
+.app-shell{width:100%!important;max-width:none!important;min-height:0!important;margin:0!important;padding:0!important;background:#fff!important;background-image:none!important}
+.recognition-main{display:block;width:100%!important;max-width:1000px!important;min-width:0!important;margin:0 auto!important;padding:24px!important;overflow:visible!important}
+.recognition-back{display:none!important}.site-footer{margin-top:28px}
+@page{size:A4 portrait;margin:14mm 13mm 16mm}
+@media print{
+ html,body{width:auto!important;min-width:0!important;height:auto!important;margin:0!important;padding:0!important;overflow:visible!important;background:#fff!important}
+ body::before,body::after,.app-shell::before,.app-shell::after{display:none!important;content:none!important;visibility:hidden!important}
+ .app-shell{display:block!important;width:auto!important;max-width:none!important;min-height:0!important;margin:0!important;padding:0!important;overflow:visible!important;background:#fff!important;background-image:none!important}
+ .topbar,.site-footer,.atlas-guide,.atlas-guide *,.atlas-guide__panel,.atlas-guide__launcher,.atlas-guide__controlbar,[id*="zundara"],[class*="zundara"]{display:none!important;visibility:hidden!important}
+ .recognition-main{display:block!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:0!important;overflow:visible!important;transform:none!important;left:auto!important;right:auto!important}
+ .recognition-hero{max-width:none!important;width:100%!important;margin:0 0 8mm!important}
+ .recognition-cards{width:100%!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:3mm!important}
+ .recognition-card{min-width:0!important;padding:5mm!important;overflow-wrap:anywhere;break-inside:avoid;page-break-inside:avoid}
+ .recognition-section{width:100%!important;max-width:none!important;margin:0 0 7mm!important;padding:6mm!important;overflow:visible!important;break-inside:auto;page-break-inside:auto}
+ .recognition-section-heading,h2,h3{break-after:avoid;page-break-after:avoid}
+ .recognition-callout,.recognition-steps,.reading-table>div{break-inside:avoid;page-break-inside:avoid}
+ .reading-table{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .official-links{display:flex!important;flex-wrap:wrap!important}
+ .official-links a{overflow-wrap:anywhere;word-break:break-word;color:#292B28}
+ .recognition-sources{break-inside:auto;page-break-inside:auto}
+}
+</style></head><body><div class="app-shell">${content}</div><script>window.addEventListener('load',()=>setTimeout(()=>window.print(),450));</script></body></html>`);
+  popup.document.close();
+  status.textContent='Guia de reconhecimentos preparado. Na janela aberta, escolha “Salvar como PDF” na impressão.';
+ }catch(error){popup.close();status.textContent=error.message||'Não foi possível preparar o PDF do guia.';}
+}
+$('#generate-recognition-pdf').addEventListener('click',generateRecognitionGuidePDF);
 $('#generate-report').addEventListener('click',generate);
 $('#print-report').addEventListener('click',()=>{if(report.hidden)generate();if(!report.hidden)window.print();});
 $('#export-report').addEventListener('click',()=>{if(report.hidden)generate();if(report.hidden||!currentCSV)return;const blob=new Blob(['\ufeff'+currentCSV],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=(reportMode==='municipal'?'relatorio-municipal-'+select.value:'relatorio-comunidades-selecionadas')+'.csv';a.click();URL.revokeObjectURL(url);});

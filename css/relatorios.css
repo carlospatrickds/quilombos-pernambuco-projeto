@@ -124,3 +124,23 @@ body.reports-page .report-paper{width:100%;max-width:100%;box-sizing:border-box;
 @media print{
  .reports-page .topbar{display:none!important}
 }
+
+
+/* v193 — catálogo recolhível e guia de reconhecimentos */
+.availability-catalog{margin-top:12px;border:1px solid rgba(61,37,0,.16);background:#FFFCF6}
+.availability-catalog>summary{padding:11px 13px;color:#783F32;font-size:11px;font-weight:700;cursor:pointer;list-style:none}
+.availability-catalog>summary::-webkit-details-marker{display:none}
+.availability-catalog>summary::after{content:'＋';float:right;color:#A85D43;font-size:14px}
+.availability-catalog[open]>summary::after{content:'−'}
+.availability-catalog .availability-list{padding:0 10px 10px;margin-top:0}
+.recognition-report-card{display:flex;align-items:center;gap:18px;margin-top:22px;padding:20px 22px;border:1px solid rgba(61,37,0,.18);background:#F7F0E5}
+.recognition-report-icon{display:grid;place-items:center;flex:0 0 46px;height:46px;border:1px solid #D9B78C;background:#F1E5D3;color:#783F32;font-size:25px}
+.recognition-report-copy{flex:1;min-width:0}
+.recognition-report-copy h2{margin:4px 0;color:#3D2500;font:22px Fraunces,Georgia,serif}
+.recognition-report-copy p{margin:0;color:#705F4B;font-size:11px;line-height:1.6}
+#generate-recognition-pdf{flex:0 0 auto;padding:11px 15px;border:1px solid #783F32;background:#783F32;color:#fff;font:600 12px 'DM Sans',sans-serif;cursor:pointer}
+@media(max-width:650px){.recognition-report-card{align-items:stretch;flex-direction:column}.recognition-report-icon{display:none}#generate-recognition-pdf{width:100%}}
+@media print{
+ .atlas-guide,.atlas-guide *,.atlas-guide__panel,.atlas-guide__launcher,.atlas-guide__controlbar,#zundara-panel,[id*="zundara"],[class*="zundara"]{display:none!important;visibility:hidden!important}
+ .recognition-report-card,.availability-catalog{display:none!important}
+}

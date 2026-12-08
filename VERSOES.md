@@ -1,3 +1,11 @@
+## v193 — candidata para teste local
+- Data: 08/12/2026.
+- Torna recolhível, fechado por padrão, o catálogo de disponibilidade das comunidades; o campo de busca permanece visível.
+- Acrescenta geração de PDF do Guia de Reconhecimentos, reutilizando o conteúdo integral de `reconhecimentos.html`, inclusive fontes e links institucionais.
+- Oculta a Zundara, seus balões e controles na impressão dos relatórios e no PDF do guia.
+- Mantém os relatórios por município e por comunidade e preserva a seleção de comunidades.
+- Situação: candidata para teste local; não publicada no GitHub.
+
 # Versionamento — Atlas Territorial Quilombos de Pernambuco
 
 ## Política
@@ -5,6 +13,62 @@
 - MINOR: novas funcionalidades compatíveis.
 - PATCH: correções e refinamentos sem mudança de escopo funcional.
 - Versões candidatas usam sufixos `-rc.N` e só viram estáveis após teste e aprovação do responsável pelo projeto.
+
+## v192 — candidata para teste local
+- Data: 07/12/2026.
+- Ao abrir a página de reconhecimentos, exibe a mensagem introdutória “Reconhecimentos · Zundara”.
+- O primeiro clique avança para autodefinição e certificação, sem consumir a etapa inicial.
+- Situação: aguardando teste local; não publicada.
+
+## v191 — candidata para teste local
+- Data: 07/12/2026.
+- Inclui fala final convidando à leitura integral da página e às fontes do rodapé, após a explicação da titulação coletiva.
+- A sequência permanece na etapa final, sem reiniciar.
+- Situação: aguardando teste local; não publicada.
+
+## v190 — candidata para teste local
+- Data: 07/12/2026.
+- Zundara conduz cinco etapas de explicação na página de reconhecimentos, avançando a cada clique.
+- Mensagem genérica inicial desativada somente nessa página.
+- Demais páginas e recursos preservados.
+- Situação: aguardando teste local; não publicada.
+
+## v189 — candidata para teste local
+- Data: 07/12/2026.
+- Usa a arte `zundara-dorme.webp` quando o guia é desligado no modo dormir.
+- Fundo quadriculado removido; transparência preservada.
+- Mantém o efeito apagado e a animação suave de repouso.
+- Situação: aguardando teste local; não publicada.
+
+## v188 — candidata para teste local
+- Data: 07/12/2026.
+- Corrige a pose de repouso para exibir a Zundara de corpo inteiro.
+- Reutiliza `zundara-piscando.png`, sem criar imagem nova.
+- Mantém otimização WebP, controles e comportamento sem corrida.
+- Situação: aguardando teste local; não publicada.
+
+## v187 — candidata para teste local
+- Data: 07/12/2026.
+- Remove a corrida e a perseguição do cursor introduzidas na v185.
+- Restaura o JavaScript e CSS da Zundara da v184.
+- Mantém as imagens WebP otimizadas da v186.
+- Preserva os controles e as demais funcionalidades do Atlas.
+- Situação: aguardando teste local; não publicada.
+
+## v186 — candidata para teste local
+- Data: 07/12/2026.
+- Otimiza as seis expressões adicionadas na v184, substituindo PNG por WebP de alta qualidade.
+- Mantém dimensões originais e transparência quando existente.
+- Atualiza os caminhos das poses de corrida usadas pela v185.
+- Preserva o comportamento da Zundara, mapas e demais funcionalidades.
+- Situação: aguardando teste local; não publicada.
+
+## v185 — candidata para teste local
+- Data: 07/12/2026.
+- Zundara acompanha o cursor dentro de uma zona invisível próxima à personagem.
+- Alterna duas poses PNG de corrida, com deslocamento suave e distância mínima do ponteiro.
+- Interrompe o movimento ao parar/sair da zona, ao perder foco ou ao desligar o mascote.
+- Situação: aguardando teste funcional local; não publicada.
 
 ## v1.0.0 — referência estável inicial
 - Data de referência: 26/11/2026.

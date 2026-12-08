@@ -18,10 +18,10 @@
     : pageText[1];
   // Pré-carrega as seis poses reais para trocas instantâneas.
   const poses = {
-    idle: 'assets/zundara/zundara-idle.png',
+    idle: 'assets/zundara/zundara-piscando.png',
     wave: 'assets/zundara/zundara-acena.png',
     point: 'assets/zundara/zundara-aponta.png',
-    sleep: 'assets/zundara/zundara-bocejo.png',
+    sleep: 'assets/zundara/zundara-dorme.webp',
     hearts: 'assets/zundara/zundara-coracoes.png',
     blink: 'assets/zundara/zundara-piscando.png'
   };
@@ -40,7 +40,7 @@
       <strong></strong><p></p>
     </section>
     <button class="atlas-guide__launcher" type="button" aria-label="Conversar com Zundara" aria-expanded="true" aria-controls="zundara-panel">
-      <img src="assets/zundara/zundara-idle.png" alt="Zundara, mascote-guia do Atlas" width="256" height="256" style="image-rendering:pixelated"><span class="zundara-blink" aria-hidden="true"></span>
+      <img src="assets/zundara/zundara-piscando.png" alt="Zundara, mascote-guia do Atlas" width="256" height="256" style="image-rendering:pixelated"><span class="zundara-blink" aria-hidden="true"></span>
     </button>`;
   root.querySelector('strong').textContent = isHome ? title : pageText[0] + ' · Zundara';
   root.querySelector('p').textContent = message;
@@ -49,6 +49,40 @@
   const close = root.querySelector('.atlas-guide__close');
   const character = launcher.querySelector('img');
   const setPose = (pose) => { if (poses[pose]) character.src = poses[pose]; };
+  const isRecognitionPage = path.includes('reconhecimentos');
+  const recognitionSequence = [
+    {
+      pose: 'wave',
+      title: 'Autodefinição e certificação',
+      text: 'A autodefinição é o direito de a própria comunidade se reconhecer como quilombola, a partir de sua identidade e trajetória coletiva. A Fundação Cultural Palmares respeita essa autodefinição e realiza a certificação, registrando a comunidade em seu Cadastro Geral. Essa certidão não é título de propriedade nem significa que o território já esteja delimitado ou regularizado.'
+    },
+    {
+      pose: 'hearts',
+      title: 'Vamos saber ainda mais?',
+      text: 'A certificação é uma dimensão do reconhecimento, mas existe também um caminho relacionado à garantia do território. Toque em mim mais uma vez para conhecer a regularização territorial.'
+    },
+    {
+      pose: 'point',
+      title: 'Regularização territorial',
+      text: 'A regularização territorial reúne procedimentos técnicos e administrativos para identificar, reconhecer e delimitar o território tradicionalmente ocupado e garantir sua proteção jurídica. Na esfera federal, o INCRA atua nas áreas de sua competência; outros entes públicos podem atuar nas terras sob seu domínio. A certificação da Fundação Cultural Palmares, sozinha, não conclui esse processo.'
+    },
+    {
+      pose: 'hearts',
+      title: 'Sabia que existe ainda outro conceito?',
+      text: 'Mesmo quando um território passa por etapas de identificação e regularização, isso não significa necessariamente que já tenha recebido o título. Há uma etapa específica que formaliza a titulação coletiva. Toque novamente para conhecê-la.'
+    },
+    {
+      pose: 'wave',
+      title: 'Titulação coletiva',
+      text: 'A titulação é a etapa em que, após os procedimentos administrativos e fundiários cabíveis, é expedido o título coletivo do território. Conforme as informações apresentadas nesta página, o título é emitido em nome da associação legalmente constituída que representa a comunidade e tem caráter coletivo e pró-indiviso. Portanto, comunidade certificada, território em regularização e território titulado são situações diferentes.'
+    },
+    {
+      pose: 'hearts',
+      title: 'Quer saber ainda mais?',
+      text: 'Se você quiser saber ainda mais, leia o conteúdo desta página e acesse as fontes que estão no rodapé do texto.'
+    }
+  ];
+  let recognitionStep = 0;
   const preferenceKey = 'atlas-zundara-enabled';
   let clickPoseIndex = 0;
   const clickPoses = [
@@ -67,6 +101,7 @@
   const controlBar = document.createElement('div');
   controlBar.className = 'atlas-guide__controlbar';
   controlBar.appendChild(preference);
+
   const modeControl = document.createElement('div');
   modeControl.className = 'atlas-guide__mode';
   modeControl.setAttribute('role', 'group');
@@ -77,6 +112,7 @@
   controlBar.appendChild(modeControl);
   root.appendChild(controlBar);
   const modeButtons = [...modeControl.querySelectorAll('[data-mode]')];
+
   const applyPreference = () => {
     root.classList.toggle('is-disabled', !enabled);
     root.classList.toggle('is-sleeping', !enabled && displayMode === 'sleep');
@@ -94,21 +130,27 @@
       button.setAttribute('aria-pressed', String(selected));
     });
   };
+
   preference.addEventListener('click', () => {
     enabled = !enabled;
     localStorage.setItem(preferenceKey, String(enabled));
+    if (!enabled && !localStorage.getItem(displayModeKey)) displayMode = 'sleep';
     if (enabled) {
       displayMode = 'sleep';
       localStorage.setItem(displayModeKey, displayMode);
       panel.hidden = false;
-    } else panel.hidden = true;
+    } else {
+      panel.hidden = true;
+    }
     applyPreference();
   });
+
   modeButtons.forEach(button => button.addEventListener('click', () => {
     displayMode = button.dataset.mode;
     localStorage.setItem(displayModeKey, displayMode);
     applyPreference();
   }));
+
   applyPreference();
 
   const speak = () => {
@@ -119,6 +161,28 @@
   };
   const toggle = () => {
     if (!enabled) return;
+
+    if (isRecognitionPage) {
+      const action = recognitionSequence[Math.min(recognitionStep, recognitionSequence.length - 1)];
+      recognitionStep += 1;
+      setPose(action.pose);
+      root.querySelector('strong').textContent = action.title;
+      root.querySelector('p').textContent = action.text;
+      panel.hidden = false;
+      root.classList.remove('is-talking','is-moving','is-winking');
+      void launcher.offsetWidth;
+      root.classList.add('is-moving','is-talking');
+      launcher.setAttribute('aria-expanded', 'true');
+      window.clearTimeout(window.__zundaraPoseTimer);
+      window.__zundaraPoseTimer = window.setTimeout(() => {
+        if (enabled && root.isConnected) {
+          setPose('idle');
+          root.classList.remove('is-talking','is-moving','is-winking');
+        }
+      }, 5200);
+      return;
+    }
+
     const action = clickPoses[clickPoseIndex % clickPoses.length];
     clickPoseIndex += 1;
     setPose(action.pose);
@@ -178,9 +242,25 @@
       }, 4300);
     }, 180);
   });
-  if (enabled) {
+  if (enabled && !isRecognitionPage) {
     setPose('wave');
     speak();
     window.setTimeout(() => { if (enabled && root.isConnected) setPose('idle'); }, 2200);
+  } else if (isRecognitionPage) {
+    if (enabled) {
+      root.querySelector('strong').textContent = 'Reconhecimentos · Zundara';
+      root.querySelector('p').textContent = 'Esta página explica as diferentes formas de identificação, certificação, delimitação e titulação. Esses processos não significam a mesma coisa.';
+      panel.hidden = false;
+      launcher.setAttribute('aria-expanded', 'true');
+      setPose('wave');
+      speak();
+      window.setTimeout(() => {
+        if (enabled && root.isConnected) setPose('idle');
+      }, 2200);
+    } else {
+      panel.hidden = true;
+      launcher.setAttribute('aria-expanded', 'false');
+      setPose('sleep');
+    }
   }
 })();
