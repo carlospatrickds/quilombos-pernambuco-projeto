@@ -1,0 +1,379 @@
+.map-stage { height:min(54vh,540px); min-height:390px; position:relative; overflow:hidden; background:radial-gradient(ellipse at 50% 48%, #E9DDCB 0%, #F3EBDD 55%, #F3EBDD 100%); border:1px solid rgba(61,37,0,.16); }
+#map { position:absolute; inset:0; }
+.maplibregl-ctrl-group { background:#211a16!important; border:1px solid rgba(222,194,164,.2)!important; border-radius:2px!important; }
+.maplibregl-ctrl-group button { filter:invert(.8) sepia(.2); }
+.maplibregl-ctrl-attrib { background:rgba(23,18,15,.8)!important; color:#958577!important; }
+.maplibregl-ctrl-attrib a { color:#c79b7d!important; }
+.map-overlay { position:absolute; z-index:2; pointer-events:none; color:#5C4A38; background:rgba(251,248,241,.88); border:1px solid rgba(222,194,164,.14); padding:8px 11px; font-size:9px; letter-spacing:1.1px; backdrop-filter:blur(8px); }
+.top-left { top:14px; left:14px; }
+.bottom-left { bottom:14px; left:14px; text-transform:none; letter-spacing:.2px; font-size:11px; }
+.live-dot { width:6px; height:6px; }
+.map-compass { position:absolute; z-index:2; top:14px; right:16px; display:flex; flex-direction:column; align-items:center; color:#783F32; font:10px Georgia,serif; }
+.map-compass b { font-size:19px; font-weight:400; }
+.map-footer { display:flex; align-items:center; flex-wrap:wrap; gap:17px; padding:13px 2px 0; color:#705F4B; font-size:10px; }
+.legend { display:flex; align-items:center; gap:7px; }
+.legend-swatch { width:12px; height:12px; display:inline-block; background:#79614e; border:1px solid #b18b6d; }
+.legend-swatch.selected { background:#c57b5b; border-color:#f0c19a; }
+.map-footer p { margin:0 0 0 auto; color:#806C57; }
+.map-loading,.map-error { position:absolute; z-index:5; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; background:rgba(243,235,221,.94); text-align:center; padding:24px; color:#3D2500; }
+.map-loading strong,.map-error strong { font:20px Georgia,serif; }
+.map-loading span,.map-error p { color:#705F4B; font-size:12px; line-height:1.6; max-width:390px; }
+.map-loading[hidden], .map-error[hidden] { display:none !important; }
+.loader { width:30px; height:30px; border:2px solid rgba(209,139,104,.2); border-top-color:#A85D43; border-radius:50%; animation:spin .8s linear infinite; }
+@keyframes spin { to { transform:rotate(360deg); } }
+.maplibregl-canvas { outline:none; }
+@media(max-width:720px) { .map-stage { min-height:430px; height:62vh; } .map-footer p { width:100%; margin:0; } }
+.maplibregl-ctrl-group{background:#FBF8F1!important;border:1px solid rgba(61,37,0,.22)!important}.maplibregl-ctrl-group button{filter:none!important}.maplibregl-ctrl-attrib{background:rgba(251,248,241,.9)!important;color:#705F4B!important}.maplibregl-ctrl-attrib a{color:#783F32!important}
+
+/* Legenda temática das cinco mesorregiões pernambucanas */
+.mesoregion-legend{
+  display:flex;align-items:center;flex-wrap:wrap;gap:9px 18px;
+  margin:12px 0 2px;padding:12px 14px;
+  background:rgba(233,221,203,.58);border:1px solid rgba(61,37,0,.13);
+  color:#5C4A38;font-size:10px;
+}
+.mesoregion-legend>strong{width:100%;color:#3D2500;font-size:11px;font-weight:700}
+.mesoregion-legend-item{display:flex;align-items:center;gap:7px;min-width:210px}
+.mesoregion-swatch{display:inline-block;flex:0 0 13px;width:13px;height:13px;border:1px solid rgba(61,37,0,.16)}
+.mesoregion-name{flex:1}
+.mesoregion-legend-item strong{font-variant-numeric:tabular-nums;color:#3D2500;font-size:10px}
+.mesoregion-legend>small{width:100%;color:#806C57;font-size:9px}
+@media(max-width:720px){
+ .mesoregion-legend{display:grid;grid-template-columns:1fr;gap:8px}
+ .mesoregion-legend-item{min-width:0}
+}
+
+
+.map-hover-tooltip .maplibregl-popup-content{
+  padding:8px 12px;background:#FBF8F1;color:#3D2500;
+  border:1px solid rgba(61,37,0,.18);box-shadow:0 5px 18px rgba(61,37,0,.16);
+  font:600 11px "DM Sans",sans-serif;
+}
+.map-hover-tooltip .maplibregl-popup-tip{border-top-color:#FBF8F1;border-bottom-color:#FBF8F1}
+.mesoregion-panel-content{grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.mesoregion-panel-content .data-card{min-height:100px;padding:14px;background:#F1E5D3;border:1px solid rgba(120,63,50,.16)}
+.mesoregion-panel-content .data-card:first-child{grid-column:1/-1}
+.mesoregion-panel-content .data-card span{display:block;color:#3D2500;font-size:11px;font-weight:700}
+.mesoregion-panel-content .data-card strong{display:block;margin-top:9px;color:#783F32;font:500 25px Georgia,serif}
+.regional-panel-note{grid-column:1/-1;color:#705F4B;font-size:11px;line-height:1.6}
+
+/* Cursor territorial personalizado: apenas sobre a área cartográfica. */
+#map .maplibregl-canvas{
+  cursor:url("../assets/cursor-lanca.svg") 17 48, crosshair !important;
+}
+/* Revelação dos dados por escala: Brasil/Nordeste 1s; Pernambuco 2s. */
+.maplibregl-popup{
+  animation:atlas-popup-in 1s ease both;
+}
+@keyframes atlas-popup-in{
+  /* Não animar transform: o MapLibre usa essa propriedade para posicionar
+     o cartão exatamente nas coordenadas do clique. */
+  from{opacity:0}
+  to{opacity:1}
+}
+
+/* Ajustes responsivos dos cartões de dados e identificação da camada. */
+.maplibregl-popup-content{
+  max-width:100%;
+  max-height:min(48vh,440px);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+}
+.state-popup{
+  display:grid;
+  gap:7px;
+  min-width:0;
+  color:#292B28;
+  font-family:"DM Sans",sans-serif;
+}
+.state-popup strong{
+  display:block;
+  padding-right:22px;
+  color:#3D2500;
+  font:500 19px/1.25 Georgia,serif;
+  overflow-wrap:anywhere;
+}
+.state-popup span{
+  color:#705F4B;
+  font-size:11px;
+  line-height:1.4;
+}
+.state-popup b{
+  color:#783F32;
+  font:600 25px/1.15 "DM Sans",sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+.state-popup small{
+  display:block;
+  color:#705F4B;
+  font-size:11px;
+  line-height:1.45;
+  overflow-wrap:anywhere;
+}
+.state-popup small:last-child{
+  margin-top:3px;
+  padding-top:8px;
+  border-top:1px solid rgba(61,37,0,.12);
+  font-size:10px;
+}
+@media(max-width:720px){
+  .map-stage{min-height:430px;height:62vh;}
+  /* A etiqueta deixa de ocupar o mesmo canto do cartão aberto. */
+  .map-overlay.top-left{
+    top:48px;
+    left:auto;
+    right:10px;
+    max-width:calc(100% - 20px);
+    padding:7px 9px;
+    font-size:8px;
+    letter-spacing:.8px;
+    text-align:right;
+  }
+  .map-compass{top:10px;right:13px;}
+  .maplibregl-popup{
+    max-width:min(340px,calc(100vw - 76px)) !important;
+  }
+  .maplibregl-popup-content{
+    padding:14px 15px;
+    max-height:42vh;
+    border-radius:4px;
+  }
+  .maplibregl-popup-close-button{
+    width:28px;
+    height:28px;
+    font-size:19px;
+    line-height:26px;
+  }
+  .state-popup{gap:6px;}
+  .state-popup strong{font-size:17px;}
+  .state-popup b{font-size:23px;}
+  .state-popup small{font-size:10px;}
+}
+@media(max-width:380px){
+  .maplibregl-popup{max-width:calc(100vw - 66px) !important;}
+  .maplibregl-popup-content{padding:12px 13px;}
+  .state-popup strong{font-size:16px;}
+  .state-popup b{font-size:21px;}
+}
+
+/* Evita que a identificação da malha cubra cartões de seleção abertos.
+   O tooltip de hover permanece independente e não aciona esta regra. */
+.map-stage:has(#map .maplibregl-popup:not(.map-hover-tooltip)) .map-overlay.top-left{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+}
+.map-overlay.top-left{
+  transition:opacity .16s ease,visibility .16s ease;
+}
+
+
+/* v1.1.0-rc.6 — Etiquetas do mapa: título não colide com o botão fechar. */
+.map-hover-tooltip .maplibregl-popup-content{
+  position:relative;
+  padding:15px 38px 13px 14px;
+}
+.map-hover-tooltip .maplibregl-popup-close-button{
+  position:absolute;
+  top:5px;
+  right:5px;
+  width:27px;
+  height:27px;
+  padding:0;
+  display:grid;
+  place-items:center;
+  font-size:19px;
+  line-height:1;
+  border-radius:2px;
+}
+.atlas-feature-tooltip{min-width:0;max-width:100%;gap:7px}
+.atlas-feature-tooltip strong{
+  display:block;
+  min-width:0;
+  max-width:100%;
+  padding:0 2px 0 0;
+  overflow-wrap:anywhere;
+  word-break:normal;
+  line-height:1.18;
+}
+.atlas-feature-tooltip span{overflow-wrap:anywhere}
+.atlas-tooltip-action{margin-top:3px}
+@media(max-width:720px){
+  .map-hover-tooltip{max-width:min(300px,calc(100vw - 62px)) !important}
+  .map-hover-tooltip .maplibregl-popup-content{padding:16px 39px 13px 14px}
+  .map-hover-tooltip .maplibregl-popup-close-button{top:5px;right:5px;width:27px;height:27px}
+  .atlas-feature-tooltip strong{font-size:15px;line-height:1.2}
+  .atlas-tooltip-action{min-height:40px}
+}
+
+
+/* v148 — área cartográfica mobile mais próxima e enquadramento confortável. */
+@media(max-width:720px){
+  .map-stage{
+    height:56vh;
+    min-height:370px;
+    max-height:560px;
+  }
+  .map-footer{padding-top:9px;gap:10px}
+}
+
+
+/* Modal de ranking municipal e relação nominal de comunidades. */
+.community-ranking-trigger{
+  display:inline-flex;align-items:center;gap:9px;white-space:nowrap;
+  padding:10px 13px;border:1px solid rgba(120,63,50,.38);
+  background:#783F32;color:#FBF8F1;font:600 11px "DM Sans",sans-serif;
+  cursor:pointer;transition:background .18s ease,border-color .18s ease;
+}
+.community-ranking-trigger:hover,.community-ranking-trigger:focus-visible{background:#5F3028;border-color:#5F3028}
+.community-ranking-trigger[hidden]{display:none!important}
+.community-ranking-trigger span{font-size:14px}
+.community-ranking-open{overflow:hidden}
+.community-ranking-modal{position:fixed;z-index:1600;inset:0;display:grid;place-items:center;padding:22px}
+.community-ranking-modal[hidden]{display:none!important}
+.community-ranking-backdrop{position:absolute;inset:0;width:100%;height:100%;border:0;background:rgba(35,28,23,.62);backdrop-filter:blur(4px);cursor:default}
+.community-ranking-dialog{
+  position:relative;z-index:1;display:flex;flex-direction:column;
+  width:min(900px,100%);max-height:min(88dvh,900px);overflow:hidden;
+  background:#FBF8F1;border:1px solid rgba(61,37,0,.22);
+  box-shadow:0 22px 80px rgba(0,0,0,.28);color:#3D2500;
+}
+.community-ranking-header{display:flex;justify-content:space-between;gap:20px;padding:24px 26px 18px;background:#F1E5D3;border-bottom:1px solid rgba(61,37,0,.13)}
+.community-ranking-kicker{color:#806C57;font-size:9px;font-weight:700;letter-spacing:1.5px}
+.community-ranking-header h2{margin:7px 0 6px;font:500 27px/1.15 Georgia,serif;color:#3D2500}
+.community-ranking-header p{margin:0;color:#6B5B49;font-size:12px;line-height:1.55}
+.community-ranking-close{flex:0 0 36px;width:36px;height:36px;border:1px solid rgba(61,37,0,.2);background:#FBF8F1;color:#783F32;font-size:25px;line-height:1;cursor:pointer}
+.community-ranking-tools{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 26px 10px}
+.community-ranking-search{display:flex;align-items:center;gap:9px;flex:1;max-width:440px;padding:9px 12px;border:1px solid rgba(61,37,0,.2);background:#fffdf8;color:#806C57}
+.community-ranking-search input{width:100%;border:0;outline:0;background:transparent;color:#3D2500;font:12px "DM Sans",sans-serif}
+.community-ranking-total{color:#806C57;font-size:10px;white-space:nowrap}
+.community-ranking-legend{display:flex;flex-wrap:wrap;gap:8px 18px;padding:0 26px 12px;color:#786A59;font-size:10px}
+.community-ranking-legend span{display:inline-flex;align-items:center;gap:6px}
+.community-record-dot,.community-no-record-dot{width:8px;height:8px;border-radius:50%;background:#587447}
+.community-no-record-dot{background:#C9BBA9}
+.community-ranking-list{overflow:auto;padding:0 26px 16px;overscroll-behavior:contain}
+.community-ranking-municipality{margin:0 0 7px;border:1px solid rgba(61,37,0,.14);background:#fffdf8}
+.community-ranking-municipality summary{display:grid;grid-template-columns:34px minmax(0,1fr) auto 145px 20px;align-items:center;gap:10px;padding:12px 13px;cursor:pointer;list-style:none}
+.community-ranking-municipality summary::-webkit-details-marker{display:none}
+.community-ranking-position{color:#9B8066;font:16px Georgia,serif}
+.community-ranking-municipality-name{color:#3D2500;font-size:12px}
+.community-ranking-count{color:#783F32;font-size:11px;font-weight:700;white-space:nowrap}
+.community-ranking-source-tag{color:#8A7865;font-size:9px;text-align:right}
+.community-ranking-chevron{color:#783F32;font-size:16px;text-align:center}
+.community-ranking-municipality[open] .community-ranking-chevron{transform:rotate(45deg)}
+.community-ranking-community-list{padding:0 14px 12px 57px;border-top:1px solid rgba(61,37,0,.09)}
+.community-ranking-community{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:11px 0;border-bottom:1px solid rgba(61,37,0,.09)}
+.community-ranking-community:last-child{border-bottom:0}
+.community-ranking-community>strong{color:#3D2500;font-size:11px;line-height:1.4}
+.community-ranking-community>small{grid-column:1;color:#8A7865;font-size:9px}
+.community-ranking-record-status{grid-column:2;grid-row:1/3;align-self:center;display:flex;align-items:center;gap:6px;color:#806C57;font-size:9px;text-align:right}
+.community-ranking-record-status:before{content:"";width:7px;height:7px;flex:0 0 7px;border-radius:50%;background:#C9BBA9}
+.community-ranking-record-status.has-record{color:#4F7040;font-weight:700}
+.community-ranking-record-status.has-record:before{background:#587447}
+.community-ranking-record-link{grid-column:1/-1;width:max-content;max-width:100%;color:#783F32;font-size:10px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.community-ranking-source-limitation,.community-ranking-empty{margin:12px 0;padding:13px;background:#F3EBDD;border-left:2px solid #A85D43;color:#685744;font-size:11px;line-height:1.6}
+.community-ranking-footer{padding:12px 26px 16px;background:#F1E5D3;border-top:1px solid rgba(61,37,0,.13)}
+.community-ranking-footer p{margin:3px 0;color:#786A59;font-size:9px;line-height:1.5}
+@media(max-width:720px){
+ .community-ranking-trigger{padding:9px 10px;font-size:10px}
+ .community-ranking-modal{padding:8px}
+ .community-ranking-dialog{max-height:94dvh}
+ .community-ranking-header{padding:17px 16px 13px}
+ .community-ranking-header h2{font-size:22px}
+ .community-ranking-tools{padding:12px 16px 9px}
+ .community-ranking-legend{padding:0 16px 10px;gap:6px 12px;font-size:9px}
+ .community-ranking-list{padding:0 12px 12px}
+ .community-ranking-municipality summary{grid-template-columns:25px minmax(0,1fr) auto 17px;gap:6px;padding:11px 8px}
+ .community-ranking-source-tag{grid-column:2;grid-row:2;text-align:left}
+ .community-ranking-chevron{grid-column:4;grid-row:1/3}
+ .community-ranking-count{font-size:10px}
+ .community-ranking-community-list{padding-left:12px}
+ .community-ranking-community{grid-template-columns:1fr;gap:5px}
+ .community-ranking-record-status{grid-column:1;grid-row:auto;text-align:left}
+ .community-ranking-record-link{grid-column:1}
+ .community-ranking-footer{padding:10px 15px}
+}
+
+/* v164 — Explicação contextual do indicador verde no ranking municipal. */
+.municipality-record-indicator{position:relative;cursor:help;outline:none}
+.municipality-record-indicator:focus-visible{box-shadow:0 0 0 3px rgba(111,150,100,.28)!important}
+.municipality-record-indicator::after{content:attr(data-tooltip);position:absolute;left:50%;bottom:calc(100% + 10px);z-index:30;width:max-content;max-width:min(280px,70vw);padding:8px 10px;border:1px solid rgba(61,37,0,.18);border-radius:3px;background:#3D3028;color:#FBF8F1;font:500 10px/1.45 "DM Sans",sans-serif;white-space:normal;text-align:left;box-shadow:0 5px 16px rgba(0,0,0,.18);opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,4px);transition:opacity .15s ease,transform .15s ease,visibility .15s ease}
+.municipality-record-indicator::before{content:"";position:absolute;left:50%;bottom:calc(100% + 4px);z-index:31;border:5px solid transparent;border-top-color:#3D3028;opacity:0;visibility:hidden;transform:translateX(-50%);transition:opacity .15s ease,visibility .15s ease}
+.municipality-record-indicator:hover::after,.municipality-record-indicator:focus-visible::after,.municipality-record-indicator:hover::before,.municipality-record-indicator:focus-visible::before{opacity:1;visibility:visible}
+.municipality-record-indicator:hover::after,.municipality-record-indicator:focus-visible::after{transform:translate(-50%,0)}
+
+
+/* v165 — Indicador vermelho de vínculo com Território Quilombola oficialmente delimitado. */
+.community-tq-dot{
+  display:inline-block;width:8px;height:8px;flex:0 0 8px;
+  border-radius:50%;background:#B94D3F;
+  box-shadow:0 0 0 2px rgba(185,77,63,.14);
+}
+.municipality-tq-indicator{position:relative;cursor:help;outline:none}
+.municipality-tq-indicator:focus-visible{
+  box-shadow:0 0 0 3px rgba(185,77,63,.28)!important;
+}
+.municipality-tq-indicator::after{
+  content:attr(data-tooltip);position:absolute;left:50%;bottom:calc(100% + 10px);
+  z-index:32;width:max-content;max-width:min(300px,72vw);padding:8px 10px;
+  border:1px solid rgba(61,37,0,.18);border-radius:3px;background:#3D3028;
+  color:#FBF8F1;font:500 10px/1.45 "DM Sans",sans-serif;white-space:normal;
+  text-align:left;box-shadow:0 5px 16px rgba(0,0,0,.18);opacity:0;
+  visibility:hidden;pointer-events:none;transform:translate(-50%,4px);
+  transition:opacity .15s ease,transform .15s ease,visibility .15s ease;
+}
+.municipality-tq-indicator::before{
+  content:"";position:absolute;left:50%;bottom:calc(100% + 4px);z-index:33;
+  border:5px solid transparent;border-top-color:#3D3028;
+  opacity:0;visibility:hidden;transform:translateX(-50%);
+  transition:opacity .15s ease,visibility .15s ease;
+}
+.municipality-tq-indicator:hover::after,
+.municipality-tq-indicator:focus-visible::after,
+.municipality-tq-indicator:hover::before,
+.municipality-tq-indicator:focus-visible::before{
+  opacity:1;visibility:visible;
+}
+.municipality-tq-indicator:hover::after,
+.municipality-tq-indicator:focus-visible::after{transform:translate(-50%,0)}
+
+.municipality-neutral-indicator{position:relative;cursor:help;outline:none}
+.municipality-neutral-indicator:focus-visible{
+  box-shadow:0 0 0 3px rgba(128,108,87,.25)!important;
+}
+.municipality-neutral-indicator::after{
+  content:attr(data-tooltip);position:absolute;left:50%;bottom:calc(100% + 10px);
+  z-index:34;width:max-content;max-width:min(300px,72vw);padding:8px 10px;
+  border:1px solid rgba(61,37,0,.18);border-radius:3px;background:#3D3028;
+  color:#FBF8F1;font:500 10px/1.45 "DM Sans",sans-serif;white-space:normal;
+  text-align:left;box-shadow:0 5px 16px rgba(0,0,0,.18);opacity:0;
+  visibility:hidden;pointer-events:none;transform:translate(-50%,4px);
+  transition:opacity .15s ease,transform .15s ease,visibility .15s ease;
+}
+.municipality-neutral-indicator:hover::after,
+.municipality-neutral-indicator:focus-visible::after{
+  opacity:1;visibility:visible;transform:translate(-50%,0);
+}
+
+
+/* v166 — Evita que as etiquetas dos indicadores sejam cortadas pela borda esquerda do modal. */
+.municipality-record-indicator::after,
+.municipality-tq-indicator::after,
+.municipality-neutral-indicator::after{
+  left:0;
+  max-width:min(300px,calc(100vw - 36px));
+  transform:translate(0,4px);
+}
+.municipality-record-indicator::before,
+.municipality-tq-indicator::before{
+  left:8px;
+  transform:none;
+}
+.municipality-record-indicator:hover::after,
+.municipality-record-indicator:focus-visible::after,
+.municipality-tq-indicator:hover::after,
+.municipality-tq-indicator:focus-visible::after,
+.municipality-neutral-indicator:hover::after,
+.municipality-neutral-indicator:focus-visible::after{
+  transform:translate(0,0);
+}

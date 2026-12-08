@@ -1,0 +1,242 @@
+/* Zundara — guia animado do Atlas */
+.atlas-guide{position:fixed;right:14px;bottom:18px;z-index:1500;display:flex;flex-direction:column;align-items:flex-end;gap:8px;pointer-events:none;font-family:"DM Sans",sans-serif}
+.atlas-guide__panel{pointer-events:auto;position:relative;width:min(310px,calc(100vw - 112px));padding:14px 16px;background:#fbf7ef;color:#4a3827;border:1px solid #d8c8b1;border-radius:14px 14px 4px 14px;box-shadow:0 8px 26px #38271930;font-size:13px;line-height:1.5;opacity:1;transform:translateY(0);transition:opacity .22s ease,transform .22s ease}
+.atlas-guide__panel[hidden]{display:none}
+.atlas-guide__panel strong{display:block;color:#783f32;font-family:"DM Serif",serif;font-size:18px;margin:0 24px 5px 0}
+.atlas-guide__panel p{margin:0}
+.atlas-guide__close{position:absolute;right:9px;top:8px;border:0;background:transparent;color:#783f32;font-size:22px;line-height:1;cursor:pointer;padding:2px 5px}
+.atlas-guide__launcher{pointer-events:auto;position:relative;width:88px;height:88px;padding:2px;border:0;background:transparent;cursor:pointer;transform-origin:50% 85%;filter:drop-shadow(0 4px 7px #2e201d35);transition:transform .2s ease}
+.atlas-guide__launcher img{display:block;width:100%;height:100%;object-fit:contain}
+.atlas-guide__launcher:focus-visible,.atlas-guide__close:focus-visible{outline:3px solid #b86a4b;outline-offset:3px;border-radius:50%}
+.atlas-guide.is-talking .atlas-guide__launcher{animation:zundara-talk .72s ease}
+.atlas-guide.is-moving .atlas-guide__launcher{animation:zundara-hop .62s cubic-bezier(.2,.8,.3,1)}
+.atlas-guide__panel:after{content:"";position:absolute;right:29px;bottom:-8px;width:15px;height:15px;background:#fbf7ef;border-right:1px solid #d8c8b1;border-bottom:1px solid #d8c8b1;transform:rotate(45deg)}
+@keyframes zundara-talk{0%,100%{transform:rotate(0)}20%{transform:rotate(-7deg) translateY(-3px)}42%{transform:rotate(7deg) translateY(-2px)}64%{transform:rotate(-4deg)}82%{transform:rotate(3deg)}}
+@keyframes zundara-hop{0%{transform:translate(0,0) rotate(0)}35%{transform:translate(-9px,-15px) rotate(-8deg)}65%{transform:translate(5px,-5px) rotate(6deg)}100%{transform:translate(0,0) rotate(0)}}
+@media(max-width:700px){.atlas-guide{right:8px;bottom:12px;gap:5px}.atlas-guide__launcher{width:72px;height:72px}.atlas-guide__panel{width:min(270px,calc(100vw - 92px));font-size:12px;padding:12px 13px}.atlas-guide__panel strong{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.atlas-guide__launcher,.atlas-guide__panel{transition:none}.atlas-guide.is-talking .atlas-guide__launcher,.atlas-guide.is-moving .atlas-guide__launcher{animation:none}}
+
+
+/* Controle de acessibilidade e animação sem membros artificiais */
+.atlas-guide__preference{pointer-events:auto;align-self:flex-end;margin-right:2px;padding:6px 10px;border:1px solid #cdb99f;border-radius:999px;background:#fbf7ef;color:#6d4938;font:600 11px "DM Sans",sans-serif;box-shadow:0 3px 10px #38271918;cursor:pointer}
+.atlas-guide__preference[aria-pressed="false"]{background:#eee5d8;color:#6c6257}
+.atlas-guide__preference:focus-visible{outline:3px solid #b86a4b;outline-offset:3px}
+.atlas-guide.is-winking .zundara-blink{animation:zundara-blink .48s steps(2,end) 1}
+.atlas-guide.is-winking .atlas-guide__launcher{animation:zundara-wink-body .7s ease-in-out}
+@keyframes zundara-wink-body{0%,100%{transform:translateY(0) rotate(0)}28%{transform:translateY(-8px) rotate(-5deg)}58%{transform:translateY(-3px) rotate(4deg)}}
+@keyframes zundara-blink{0%,35%,100%{opacity:0;transform:scaleY(.25)}45%,80%{opacity:1;transform:scaleY(1)}}
+@media(max-width:700px){.atlas-guide__preference{font-size:10px;padding:5px 8px}}
+@media(prefers-reduced-motion:reduce){.atlas-guide.is-winking .zundara-blink,.atlas-guide.is-winking .atlas-guide__launcher{animation:none}}
+
+.atlas-guide.is-disabled{gap:0}
+.atlas-guide.is-disabled .atlas-guide__preference{display:inline-flex}
+.atlas-guide__launcher[hidden]{display:none}
+
+/* Zundara descansa quando o visitante desliga o guia */
+.atlas-guide.is-sleeping .atlas-guide__panel{display:none}
+.atlas-guide.is-sleeping .atlas-guide__launcher{transform:rotate(-7deg) translateY(5px);filter:grayscale(.28) brightness(.88) drop-shadow(0 3px 6px #2e201d25);animation:zundara-sleep 2.8s ease-in-out infinite}
+.atlas-guide.is-sleeping .atlas-guide__launcher:after{content:"Zzz";position:absolute;right:-5px;top:-9px;color:#8b765d;font:700 19px "DM Serif",serif;letter-spacing:1px;text-shadow:0 1px #fbf7ef;animation:zundara-dream 2.8s ease-in-out infinite}
+.atlas-guide.is-sleeping .zundara-blink{opacity:1;left:38%;top:49%;width:35%;height:5px;background:#d6a45d;border-radius:50%;transform:rotate(0);box-shadow:0 0 5px #d6a45d}
+.atlas-guide.is-sleeping .atlas-guide__preference{background:#eee5d8;color:#6c6257}
+@keyframes zundara-sleep{0%,100%{transform:rotate(-7deg) translateY(5px)}50%{transform:rotate(-5deg) translateY(8px)}}
+@keyframes zundara-dream{0%,100%{transform:translate(0,4px) scale(.9);opacity:.55}50%{transform:translate(5px,-5px) scale(1.12);opacity:1}}
+@media(prefers-reduced-motion:reduce){.atlas-guide.is-sleeping .atlas-guide__launcher,.atlas-guide.is-sleeping .atlas-guide__launcher:after{animation:none}}
+
+
+
+/* Poses PNG oficiais do Zundara */
+.atlas-guide__launcher img{
+  image-rendering:pixelated;
+  image-rendering:crisp-edges;
+}
+.atlas-guide:not(.is-disabled):not(.is-talking):not(.is-moving) .atlas-guide__launcher{
+  animation:zundara-breathe 2.8s ease-in-out infinite;
+}
+.atlas-guide .zundara-blink{
+  pointer-events:none;
+}
+@keyframes zundara-breathe{
+  0%,100%{transform:scaleY(1)}
+  50%{transform:scaleY(1.03)}
+}
+@media(prefers-reduced-motion:reduce){
+  .atlas-guide:not(.is-disabled):not(.is-talking):not(.is-moving) .atlas-guide__launcher{animation:none}
+}
+
+
+/* Controle horizontal: ação principal + seletor M/E */
+.atlas-guide__controlbar{pointer-events:none;display:flex;align-items:center;justify-content:flex-end;gap:0;align-self:flex-end;max-width:calc(100vw - 20px)}
+.atlas-guide__preference{
+  order:0;
+  align-self:stretch;
+  margin:0;
+  min-height:48px;
+  padding:0 16px;
+  border:1px solid #d8c8b1;
+  border-radius:999px 0 0 999px;
+  background:#eee5d8;
+  color:#6d6257;
+  font:600 15px "DM Sans",sans-serif;
+  box-shadow:none;
+  white-space:nowrap;
+}
+.atlas-guide__mode{
+  pointer-events:auto;
+  display:flex;
+  align-items:center;
+  align-self:stretch;
+  gap:0;
+  min-height:48px;
+  padding:4px;
+  margin-left:-9px;
+  border:1px solid #d8c8b1;
+  border-left:0;
+  border-radius:0 999px 999px 0;
+  background:#eee5d8;
+}
+.atlas-guide__mode-option{
+  width:42px;
+  height:38px;
+  border:0;
+  border-radius:999px;
+  background:transparent;
+  color:#6d6257;
+  font:700 17px "DM Sans",sans-serif;
+  cursor:pointer;
+}
+.atlas-guide__mode-option.is-selected{
+  background:#c9c9c9;
+  color:#292b28;
+  box-shadow:inset 0 0 0 1px #b9b9b9;
+}
+.atlas-guide__mode-option:focus-visible,
+.atlas-guide__preference:focus-visible{
+  outline:3px solid #b86a4b;
+  outline-offset:2px;
+  z-index:2;
+}
+.atlas-guide.is-disabled .atlas-guide__preference{background:#eee5d8;color:#6d6257}
+.atlas-guide__launcher[hidden]{display:none}
+.atlas-guide.is-sleep-hidden .atlas-guide__launcher{
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transform:translateY(9px) scale(.88);
+  transition:opacity .35s ease,transform .35s ease,visibility .35s;
+}
+.atlas-guide.is-sleep-hidden .atlas-guide__launcher:after{opacity:0}
+@media(max-width:700px){
+  .atlas-guide__preference{min-height:42px;padding:0 12px;font-size:13px}
+  .atlas-guide__mode{min-height:42px;padding:3px}
+  .atlas-guide__mode-option{width:34px;height:34px;font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){.atlas-guide.is-sleep-hidden .atlas-guide__launcher{transition:none}}
+
+
+/* v180 — controle compacto com ação principal centralizada */
+.atlas-guide__controlbar{
+  width:max-content;
+  max-width:calc(100vw - 24px);
+}
+.atlas-guide__preference{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-sizing:border-box;
+  width:188px;
+  min-width:188px;
+  min-height:40px;
+  padding:0 10px;
+  text-align:center;
+  font-size:14px;
+  line-height:1.15;
+  border-radius:999px 0 0 999px;
+}
+.atlas-guide__mode{
+  box-sizing:border-box;
+  min-height:40px;
+  padding:3px;
+  margin-left:-1px;
+}
+.atlas-guide__mode-option{
+  box-sizing:border-box;
+  width:32px;
+  height:32px;
+  font-size:15px;
+}
+@media(max-width:700px){
+  .atlas-guide__preference{
+    width:174px;
+    min-width:174px;
+    min-height:38px;
+    padding:0 8px;
+    font-size:13px;
+  }
+  .atlas-guide__mode{min-height:38px;padding:3px}
+  .atlas-guide__mode-option{width:29px;height:30px;font-size:14px}
+}
+
+
+
+/* v182 — reduzir em 20% a área esquerda e aproximar o texto do seletor M/E */
+.atlas-guide__preference{
+  width:174px !important;
+  min-width:174px !important;
+  flex:0 0 174px;
+  justify-content:flex-end !important;
+  text-align:right !important;
+  padding-left:8px !important;
+  padding-right:12px !important;
+}
+@media(max-width:700px){
+  .atlas-guide__preference{
+    width:157px !important;
+    min-width:157px !important;
+    flex-basis:157px;
+    padding-left:7px !important;
+    padding-right:10px !important;
+  }
+}
+
+
+/* v183 — centralizar o rótulo entre a borda esquerda e o botão E */
+.atlas-guide__controlbar{
+  position:relative;
+  display:block;
+  width:244px;
+  height:40px;
+  max-width:calc(100vw - 24px);
+}
+.atlas-guide__preference{
+  position:absolute;
+  left:0;
+  top:0;
+  bottom:0;
+  z-index:1;
+  display:flex;
+  align-items:center;
+  justify-content:center !important;
+  box-sizing:border-box;
+  width:calc(100% - 35px) !important;
+  min-width:0 !important;
+  height:40px;
+  padding:0 8px !important;
+  text-align:center !important;
+}
+.atlas-guide__mode{
+  position:absolute;
+  right:0;
+  top:0;
+  bottom:0;
+  z-index:2;
+  height:40px;
+}
+@media(max-width:700px){
+  .atlas-guide__controlbar{width:224px;height:38px}
+  .atlas-guide__preference{
+    width:calc(100% - 32px) !important;
+    height:38px;
+    min-height:38px;
+  }
+  .atlas-guide__mode{height:38px;min-height:38px}
+}
