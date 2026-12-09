@@ -14,7 +14,7 @@
   <link href="css/mapa.css?v=20261205-tooltip-v166" rel="stylesheet">
   <link href="css/painel.css?v=20261205-relatorios-contextuais-v155" rel="stylesheet">
   <link href="css/biblioteca.css?v=20261127-biblioteca-v120" rel="stylesheet">
-  <link rel="stylesheet" href="css/mascote-atlas.css?v=20261206-guia-v1">
+  <link rel="stylesheet" href="css/mascote-atlas.css?v=v195-pernambuco">
 </head>
 <body>
   <div class="app-shell">
@@ -194,6 +194,7 @@
           </div>
           <div class="map-actions">
             <div class="map-mode-toggle community-layer-control" id="community-layer-control" role="group" aria-label="Comunidades quilombolas" hidden><span class="community-layer-label">Comunidades quilombolas</span><div class="map-toggle-segment community-toggle-segment"><button type="button" class="map-mode-button community-show-button active" id="community-layer-show" aria-pressed="true">Mostrar</button><button type="button" class="map-mode-button community-hide-button" id="community-layer-hide" aria-pressed="false">Ocultar</button></div></div>
+            <div class="map-mode-toggle community-layer-control" id="population-layer-control" role="group" aria-label="População quilombola sem comunidade identificada" hidden><span class="community-layer-label">População quilombola sem comunidade identificada</span><div class="map-toggle-segment community-toggle-segment"><button type="button" class="map-mode-button active" id="population-layer-show" aria-pressed="true">Mostrar</button><button type="button" class="map-mode-button" id="population-layer-hide" aria-pressed="false">Ocultar</button></div></div>
             <div class="map-mode-toggle" id="pernambuco-map-mode" role="group" aria-label="Visualização do mapa de Pernambuco" hidden><button type="button" class="map-mode-button active" data-map-mode="municipios" aria-pressed="true">Municípios</button><button type="button" class="map-mode-button" data-map-mode="subregioes" aria-pressed="false" aria-label="Recortes territoriais de Pernambuco">Recortes territoriais</button></div>
             <div class="map-mode-toggle tooltip-layer-control" id="tooltip-layer-control" role="group" aria-label="Etiquetas informativas" hidden><span class="community-layer-label">Etiquetas informativas</span><div class="map-toggle-segment"><button type="button" class="map-mode-button active" id="map-tooltip-on" aria-pressed="true">Ligadas</button><button type="button" class="map-mode-button" id="map-tooltip-off" aria-pressed="false">Desligadas</button></div></div>
             <div class="map-mode-toggle" id="brazil-map-mode" role="group" aria-label="Modo de visualização do mapa do Brasil" hidden><button type="button" class="map-mode-button active" data-map-mode="regioes" aria-pressed="true">Regiões</button><button type="button" class="map-mode-button" data-map-mode="estados" aria-pressed="false">Estados</button></div>
@@ -373,6 +374,6 @@
 <script>
   document.getElementById('refresh-atlas')?.addEventListener('click', () => window.location.reload());
 </script>
-  <script src="js/mascote-atlas.js?v=20261206-guia-v1" defer></script>
+  <script src="js/mascote-atlas.js?v=v195-pernambuco" defer></script>
 </body>
 </html>

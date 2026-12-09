@@ -1454,3 +1454,8 @@ Registro cronológico das mudanças implementadas no projeto. Os horários segue
 - Alteração restrita ao posicionamento visual; preservados GeoJSON, geometrias, coordenadas, projeções, dados, camadas, controles e interações.
 
 **Arquivos alterados:** js/app.js, index.html, CHANGELOG.md.
+
+## v195 — Saudação de Pernambuco
+- Ao selecionar a aba Pernambuco, Zundara assume a pose regional e exibe “Pernambuco meu país”.
+- A imagem regional foi convertida para WebP lossless, preservando transparência e mantendo o PNG original como segurança.
+- Mantidas as demais poses e interações existentes.

@@ -23,7 +23,10 @@
     point: 'assets/zundara/zundara-aponta.png',
     sleep: 'assets/zundara/zundara-dorme.webp',
     hearts: 'assets/zundara/zundara-coracoes.png',
-    blink: 'assets/zundara/zundara-piscando.png'
+    blink: 'assets/zundara/zundara-piscando.png',
+    pernambuco: 'assets/zundara/zundara-pernambuco.webp?v=20261209-v196',
+    nordeste: 'assets/zundara/zundara-06-comemorando.png?v=20261209-v198',
+    brasil: 'assets/zundara/zundara-04-encantada.webp?v=20261209-v199'
   };
   const poseImages = {};
   Object.entries(poses).forEach(([key, src]) => {
@@ -49,6 +52,83 @@
   const close = root.querySelector('.atlas-guide__close');
   const character = launcher.querySelector('img');
   const setPose = (pose) => { if (poses[pose]) character.src = poses[pose]; };
+  // Falas territoriais: Brasil, Nordeste, Pernambuco e itens selecionados no mapa.
+  const speakTerritory = (title, text, pose = 'idle') => {
+    if (!enabled) return;
+    root.classList.remove('is-pernambuco-greeting');
+    setPose(pose);
+    root.querySelector('strong').textContent = title;
+    root.querySelector('p').textContent = text || '';
+    panel.hidden = false;
+    root.classList.remove('is-talking','is-moving','is-winking');
+    void launcher.offsetWidth;
+    root.classList.add('is-talking','is-moving');
+    launcher.setAttribute('aria-expanded', 'true');
+  };
+
+  // Mantém a escala selecionada pela navegação como fonte de verdade.
+  // Isso evita depender de um estado interno do mapa que pode ficar defasado
+  // durante a troca assíncrona entre Brasil, Nordeste e Pernambuco.
+  let activeTerritorialScale = 'pernambuco';
+  window.addEventListener('atlas:region-selected', (event) => {
+    const region = event.detail?.region;
+    if (region) activeTerritorialScale = region;
+    if (region === 'pernambuco') {
+      speakTerritory('Pernambuco meu país', '', 'pernambuco');
+    } else if (region === 'nordeste') {
+      speakTerritory('Ê NORDESTE!!', 'Pernambuco meu país', 'nordeste');
+    } else if (region === 'brasil') {
+      speakTerritory('BRASIL DOS BRASILEIROS', 'Explore as cinco grandes regiões do país.', 'brasil');
+    }
+  });
+
+  const macroregionByStateCode = {
+    '11':'NORTE','12':'NORTE','13':'NORTE','14':'NORTE','15':'NORTE','16':'NORTE','17':'NORTE',
+    '21':'NORDESTE','22':'NORDESTE','23':'NORDESTE','24':'NORDESTE','25':'NORDESTE','26':'NORDESTE','27':'NORDESTE','28':'NORDESTE','29':'NORDESTE',
+    '31':'SUDESTE','32':'SUDESTE','33':'SUDESTE','35':'SUDESTE',
+    '41':'SUL','42':'SUL','43':'SUL',
+    '50':'CENTRO-OESTE','51':'CENTRO-OESTE','52':'CENTRO-OESTE','53':'CENTRO-OESTE'
+  };
+
+  let lastMunicipalityCode = null;
+  let municipalitySpeechStage = 0;
+
+  window.addEventListener('atlas:map-item-selected', (event) => {
+    const { kind, name, view, hasCommunity, hasQuilombolaPopulation, code } = event.detail || {};
+    if (!name) return;
+
+    if (kind === 'state' && activeTerritorialScale === 'nordeste') {
+      speakTerritory(name.toLocaleUpperCase('pt-BR'), 'Estado selecionado no Nordeste.', 'nordeste');
+    } else if (kind === 'state' && activeTerritorialScale === 'brasil') {
+      const stateCode = String(event.detail?.code || '');
+      const macroregion = macroregionByStateCode[stateCode];
+      if (macroregion) speakTerritory(macroregion, 'Região do Brasil selecionada.', 'idle');
+    } else if (kind === 'macroregion' && activeTerritorialScale === 'brasil') {
+      speakTerritory(name.toLocaleUpperCase('pt-BR'), 'Região selecionada no Brasil.', 'idle');
+    } else if (kind === 'municipality' && activeTerritorialScale === 'pernambuco') {
+      const municipalityKey = String(code || name);
+      const hasIdentifiedCommunity = hasCommunity === true;
+      const hasPopulation = hasQuilombolaPopulation === true;
+
+      if (municipalityKey === lastMunicipalityCode && municipalitySpeechStage === 1 &&
+          (hasIdentifiedCommunity || hasPopulation)) {
+        speakTerritory('Memória viva', 'lembre-se onde há pessoas quilombolas há história viva!', 'hearts');
+        municipalitySpeechStage = 2;
+      } else {
+        lastMunicipalityCode = municipalityKey;
+        if (hasIdentifiedCommunity) {
+          speakTerritory(name, 'Eii! aqui tem comunidade quilombola viu?', 'idle');
+          municipalitySpeechStage = 1;
+        } else if (hasPopulation) {
+          speakTerritory(name, 'Que massa! aqui tem povo remanescente de quilombos, viu?', 'idle');
+          municipalitySpeechStage = 1;
+        } else {
+          speakTerritory(name, '', 'idle');
+          municipalitySpeechStage = 0;
+        }
+      }
+    }
+  });
   const isRecognitionPage = path.includes('reconhecimentos');
   const recognitionSequence = [
     {

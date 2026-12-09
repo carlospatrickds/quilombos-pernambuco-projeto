@@ -2,7 +2,7 @@ import {
   createMap, loadMunicipalities, addMunicipalLayer, bindMapInteractions,
   loadStates, addStateLayer, showStateView, loadMacroRegions, addMacroRegionLayer,
   setBrazilMapMode, applyMesorregionColors, addMesorregionBoundaries,
-  setPernambucoMapMode, setCommunityLayer, addCommunityPointLayer, addPernambucoNortheastOverlay, setNortheastPeMode, clearTerritorialSelection
+  setPernambucoMapMode, setCommunityLayer, addCommunityPointLayer, addPopulationOnlyPointLayer, setPopulationOnlyLayer, addPernambucoNortheastOverlay, setNortheastPeMode, clearTerritorialSelection
 } from './mapa.js?v=20261205-ranking-state-v170';
 import { initPanel, closePanel } from './panel.js?v=20261205-relatorios-contextuais-v155';
 import { initRegionalDashboard } from './dados-gerais.js?v=20261125-kpis-compactos';
@@ -30,6 +30,7 @@ async function start() {
   let brazilMapMode = 'regioes';
   let pernambucoMapMode = document.querySelector('#pernambuco-map-mode .map-mode-button.active')?.dataset.mapMode || 'municipios';
   let communityLayerEnabled = true;
+  let populationLayerEnabled = true;
   let mapTooltipEnabled = true;
   let switching = false;
 
@@ -58,6 +59,7 @@ async function start() {
     addMunicipalLayer(map, geojson);
     addMesorregionBoundaries(map, geojson);
     addCommunityPointLayer(map, geojson);
+    addPopulationOnlyPointLayer(map, geojson);
     bindMapInteractions(map, geojson, {
       getMode: () => pernambucoMapMode,
       isTooltipEnabled: () => pendingRegion === 'pernambuco' && mapTooltipEnabled,
@@ -125,6 +127,15 @@ async function start() {
       if (region === 'pernambuco') {
         setPernambucoMapMode(map, pernambucoMapMode);
         setCommunityLayer(map, communityLayerEnabled, pernambucoMapMode);
+        setPopulationOnlyLayer(map, populationLayerEnabled, pernambucoMapMode);
+        const populationControl = document.querySelector('#population-layer-control');
+        if (populationControl) populationControl.hidden = false;
+        const populationShow = document.querySelector('#population-layer-show');
+        const populationHide = document.querySelector('#population-layer-hide');
+        populationShow?.classList.toggle('active', populationLayerEnabled);
+        populationHide?.classList.toggle('active', !populationLayerEnabled);
+        populationShow?.setAttribute('aria-pressed', String(populationLayerEnabled));
+        populationHide?.setAttribute('aria-pressed', String(!populationLayerEnabled));
         const communityShow = document.querySelector('#community-layer-show');
         const communityHide = document.querySelector('#community-layer-hide');
         communityShow?.classList.toggle('active', communityLayerEnabled);
@@ -148,6 +159,9 @@ async function start() {
       if (pernambucoControl) pernambucoControl.hidden = region !== 'pernambuco';
       const communityControl = document.querySelector('#community-layer-control');
       if (communityControl) communityControl.hidden = region !== 'pernambuco';
+      const populationControl = document.querySelector('#population-layer-control');
+      if (populationControl) populationControl.hidden = region !== 'pernambuco';
+      if (region !== 'pernambuco') setPopulationOnlyLayer(map, false, pernambucoMapMode);
       const tooltipControl = document.querySelector('#tooltip-layer-control');
       if (tooltipControl) tooltipControl.hidden = region !== 'pernambuco';
       if (region !== 'pernambuco') {
@@ -220,6 +234,7 @@ async function start() {
     if (pendingRegion === 'pernambuco' && municipalityLoaded) {
       setPernambucoMapMode(map, pernambucoMapMode);
       setCommunityLayer(map, communityLayerEnabled, pernambucoMapMode);
+      setPopulationOnlyLayer(map, populationLayerEnabled, pernambucoMapMode);
       const communityControl = document.querySelector('#community-layer-control');
       if (communityControl) communityControl.hidden = false;
     }
@@ -247,6 +262,7 @@ async function start() {
     if (pendingRegion !== 'pernambuco' || !municipalityLoaded) return;
     communityLayerEnabled = enabled;
     setCommunityLayer(map, communityLayerEnabled, pernambucoMapMode);
+    setPopulationOnlyLayer(map, populationLayerEnabled, pernambucoMapMode);
     communityShow?.classList.toggle('active', enabled);
     communityHide?.classList.toggle('active', !enabled);
     communityShow?.setAttribute('aria-pressed', String(enabled));
@@ -256,6 +272,20 @@ async function start() {
   }
   communityShow?.addEventListener('click', () => setCommunityVisibility(true));
   communityHide?.addEventListener('click', () => setCommunityVisibility(false));
+
+  const populationShow = document.querySelector('#population-layer-show');
+  const populationHide = document.querySelector('#population-layer-hide');
+  function setPopulationVisibility(enabled) {
+    if (pendingRegion !== 'pernambuco' || !municipalityLoaded) return;
+    populationLayerEnabled = enabled;
+    setPopulationOnlyLayer(map, populationLayerEnabled, pernambucoMapMode);
+    populationShow?.classList.toggle('active', enabled);
+    populationHide?.classList.toggle('active', !enabled);
+    populationShow?.setAttribute('aria-pressed', String(enabled));
+    populationHide?.setAttribute('aria-pressed', String(!enabled));
+  }
+  populationShow?.addEventListener('click', () => setPopulationVisibility(true));
+  populationHide?.addEventListener('click', () => setPopulationVisibility(false));
 
   const tooltipOn = document.querySelector('#map-tooltip-on');
   const tooltipOff = document.querySelector('#map-tooltip-off');

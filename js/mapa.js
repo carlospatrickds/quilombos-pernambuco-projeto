@@ -6,10 +6,13 @@ import { MESOREGION_BY_MUNICIPALITY } from '../data/mesorregioes-municipios.js';
 import { MESOREGION_QUILOMBOLA_2022 } from '../data/populacao-quilombola-mesorregioes-censo-2022.js';
 import { getAgresteMunicipalityCommunityCount } from '../data/comunidades-agreste.js';
 import { QUILOMBOLA_LOCALITIES_BY_MUNICIPALITY } from '../data/localidades-quilombolas-municipais-censo-2022.js';
+import { QUILOMBOLA_2022 } from '../data/populacao-quilombola-censo-2022.js';
 
 const SOURCE_ID = 'municipios-pe';
 const FILL_ID = 'municipios-fill-3d';
 const LINE_ID = 'municipios-lines';
+
+let activeAtlasMapView = 'brasil';
 
 async function fetchGeoJSON(url) {
   const response = await fetch(url);
@@ -177,8 +180,13 @@ export function applyMesorregionColors(geojson) {
     feature.properties._mesoregion=region||'';
     const municipalityCode=String(feature.properties._app_code||feature.properties._app_id||'').padStart(7,'0');
     const ibgeRecord=QUILOMBOLA_LOCALITIES_BY_MUNICIPALITY[municipalityCode]||null;
+    const populationRecord=QUILOMBOLA_2022[municipalityCode]||null;
+    feature.properties._quilombola_population=populationRecord?.[0] ?? null;
     const academicRecord=getAgresteMunicipalityCommunityCount(feature.properties._app_name);
     feature.properties._community_count=ibgeRecord?.communitiesDeclared ?? academicRecord?.count ?? null;
+    feature.properties._population_without_community =
+      Number.isFinite(feature.properties._quilombola_population) && feature.properties._quilombola_population > 0 &&
+      !(Number.isFinite(feature.properties._community_count) && feature.properties._community_count > 0);
     feature.properties._community_source=ibgeRecord
       ? 'IBGE · Censo 2022'
       : academicRecord ? 'Levantamento acadêmico · UFPE' : '';
@@ -251,8 +259,35 @@ export function addCommunityPointLayer(map, geojson) {
   return features.length;
 }
 
+// Municípios com população quilombola registrada, mas sem comunidade identificada.
+export function addPopulationOnlyPointLayer(map, geojson) {
+  const sourceId='quilombola-population-only-points';
+  const layerId='quilombola-population-only-circles';
+  if(map.getLayer(layerId))map.removeLayer(layerId);
+  if(map.getSource(sourceId))map.removeSource(sourceId);
+  const features=geojson.features.filter(feature=>feature.properties?._population_without_community===true)
+    .map(feature=>{
+      const coordinates=getMunicipalityRepresentativePoint(feature.geometry);
+      if(!coordinates)return null;
+      return {type:'Feature',properties:{
+        municipality:feature.properties._app_name,
+        population:feature.properties._quilombola_population
+      },geometry:{type:'Point',coordinates}};
+    }).filter(Boolean);
+  map.addSource(sourceId,{type:'geojson',data:{type:'FeatureCollection',features}});
+  map.addLayer({id:layerId,type:'circle',source:sourceId,layout:{visibility:'none'},
+    paint:{'circle-radius':7,'circle-color':'#66734C','circle-opacity':0.96,
+      'circle-stroke-color':'#FFF8ED','circle-stroke-width':2}});
+  return features.length;
+}
+
 // Camada temática opcional: destaca somente municípios com quantitativo documentado.
  // Os demais permanecem sem classificação; ausência de registro não equivale a zero.
+export function setPopulationOnlyLayer(map, enabled, mode='municipios') {
+  const layer='quilombola-population-only-circles';
+  if(map.getLayer(layer)) map.setLayoutProperty(layer,'visibility',enabled && mode==='municipios'?'visible':'none');
+}
+
 export function setCommunityLayer(map, enabled, mode='municipios') {
   if (map.getLayer(FILL_ID)) {
     map.setPaintProperty(FILL_ID, 'fill-extrusion-color', [
@@ -423,6 +458,7 @@ export function bindMapInteractions(map, geojson, options = {}) {
   const isCommunityLayerEnabled = options.isCommunityLayerEnabled || (() => false);
   const isTouchDevice = () => window.matchMedia('(hover: none), (pointer: coarse)').matches;
   const CIRCLE_LAYER = 'quilombola-community-circles';
+  const POPULATION_LAYER = 'quilombola-population-only-circles';
 
   function resolveMunicipality(feature) {
     const props=feature?.properties||{};
@@ -446,6 +482,19 @@ export function bindMapInteractions(map, geojson, options = {}) {
       return;
     }
     const id=String(sourceFeature.properties._app_id);
+    const municipalityName=sourceFeature.properties._app_name || sourceFeature.properties.municipality || 'Município';
+    const communityCount=Number(sourceFeature.properties._community_count);
+    const quilombolaPopulation=Number(sourceFeature.properties._quilombola_population);
+    window.dispatchEvent(new CustomEvent('atlas:map-item-selected', {
+      detail: {
+        kind: 'municipality',
+        name: municipalityName,
+        code: id,
+        hasCommunity: Number.isFinite(communityCount) && communityCount > 0,
+        hasQuilombolaPopulation: Number.isFinite(quilombolaPopulation) && quilombolaPopulation > 0,
+        view: activeAtlasMapView
+      }
+    }));
     selectedIds.forEach(old=>map.setFeatureState({source:SOURCE_ID,id:old},{selected:false}));
     selectedIds=[id];
     if(selectedId!==null)map.setFeatureState({source:SOURCE_ID,id:selectedId},{selected:false});
@@ -544,6 +593,13 @@ export function bindMapInteractions(map, geojson, options = {}) {
     if(getMode()==='subregioes')return;
     const feature=event.features?.[0];if(feature)handleHover(feature,event.lngLat);
   });
+  map.on('mousemove',POPULATION_LAYER,event=>{
+    const feature=event.features?.[0];if(feature)handleHover(feature,event.lngLat,true);
+    map.getCanvas().style.cursor='pointer';
+  });
+  map.on('mouseleave',POPULATION_LAYER,()=>{
+    if(hoverPopup&&!isTouchDevice()){hoverPopup.remove();hoverPopup=null;}
+  });
   map.on('mousemove',CIRCLE_LAYER,event=>{
     const feature=event.features?.[0];if(feature)handleHover(feature,event.lngLat,true);
     map.getCanvas().style.cursor='pointer';
@@ -559,10 +615,10 @@ export function bindMapInteractions(map, geojson, options = {}) {
   });
 
   map.on('click',event=>{
-    const activeLayers=getMode()==='subregioes'?[CIRCLE_LAYER]:[CIRCLE_LAYER,FILL_ID];
+    const activeLayers=getMode()==='subregioes'?[CIRCLE_LAYER]:[CIRCLE_LAYER,POPULATION_LAYER,FILL_ID];
     const hits=map.queryRenderedFeatures(event.point,{layers:activeLayers.filter(id=>map.getLayer(id))});
     if(!hits.length)return;
-    const bubble=hits.find(item=>item.layer?.id===CIRCLE_LAYER);
+    const bubble=hits.find(item=>item.layer?.id===CIRCLE_LAYER||item.layer?.id===POPULATION_LAYER);
     const feature=bubble||(getMode()==='municipios'?hits.find(item=>item.layer?.id===FILL_ID):null);
     if(feature)handleFeatureClick(feature,event.lngLat,Boolean(bubble));
   });
@@ -719,6 +775,10 @@ export function addStateLayer(map, geojson, stateData) {
   map.on('click','estados-fill',event=>{
     const feature=event.features?.[0]; if(!feature)return;
     const p=feature.properties;
+    const stateName = p._app_name || p.name || 'Estado';
+    window.dispatchEvent(new CustomEvent('atlas:map-item-selected', {
+      detail: { kind: 'state', name: stateName, code: String(p._app_code || '').padStart(2,'0'), view: activeAtlasMapView }
+    }));
     const item=byCode.get(String(p._app_code).padStart(2,'0'));
     const fmt=value=>value===null||value===undefined||Number(value)<0?'Não divulgado':new Intl.NumberFormat('pt-BR').format(Number(value));
     const quilombola=item?.quilombolaTotal??null;
@@ -751,6 +811,7 @@ export function clearTerritorialSelection(map) {
 }
 
 export function showStateView(map, region) {
+  activeAtlasMapView = region;
   const macroLegend=document.querySelector('#macroregion-map-legend');
   if(macroLegend) macroLegend.style.display='none';
   ['grandes-regioes-fill','grandes-regioes-lines','grandes-regioes-labels'].forEach(id=>{if(map.getLayer(id))map.setLayoutProperty(id,'visibility','none');});
@@ -833,6 +894,9 @@ export function addMacroRegionLayer(map,geojson) {
   map.on('click','grandes-regioes-fill',event=>{
     const feature=event.features?.[0];if(!feature)return;
     const p=feature.properties;
+    window.dispatchEvent(new CustomEvent('atlas:map-item-selected', {
+      detail: { kind: 'macroregion', name: p._region_name || 'Região', view: activeAtlasMapView }
+    }));
     const fmt=value=>value<0?'Não disponível':new Intl.NumberFormat('pt-BR').format(value);
     const pct=value=>value<0?'Não disponível':value.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';
     const html='<div class="state-popup"><strong>'+p._region_name+'</strong><span>População quilombola</span><b>'+fmt(Number(p._quilombola))+'</b><small>População residente: '+fmt(Number(p._resident))+'</small><small>Participação: '+pct(Number(p._share))+'</small><small>Em territórios delimitados: '+fmt(Number(p._inside))+'</small><small>Fora de territórios delimitados: '+fmt(Number(p._outside))+'</small><small>IBGE · Censo 2022 · SIDRA 9578 e 4709</small></div>';

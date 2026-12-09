@@ -61,7 +61,10 @@ export function initRegionalDashboard(onRegionChange = () => {}) {
   }
 
   tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => selectRegion(tab.dataset.region));
+    tab.addEventListener('click', () => {
+      window.dispatchEvent(new CustomEvent('atlas:region-selected', { detail: { region: tab.dataset.region } }));
+      selectRegion(tab.dataset.region);
+    });
     tab.addEventListener('keydown', event => {
       if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
       event.preventDefault();
@@ -69,6 +72,7 @@ export function initRegionalDashboard(onRegionChange = () => {}) {
         event.key === 'End' ? tabs.length - 1 :
         (index + (event.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length;
       tabs[next].focus();
+      window.dispatchEvent(new CustomEvent('atlas:region-selected', { detail: { region: tabs[next].dataset.region } }));
       selectRegion(tabs[next].dataset.region);
     });
   });
