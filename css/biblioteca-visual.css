@@ -108,3 +108,9 @@
 .visual-credits-content dd{margin:3px 0 0;color:var(--text);font-size:13px;line-height:1.55;overflow-wrap:anywhere}
 .visual-credits-content .record-note,.visual-credits-content .source-link,.visual-credits-current{display:block;margin-top:14px;font-size:12px;line-height:1.6}
 @media(max-width:700px){.visual-credits-modal{padding:12px}.visual-credits-dialog{padding:23px 18px}.visual-album-card .museum-carousel-caption{padding:13px}.visual-album-card .museum-carousel-caption h3{font-size:19px}}
+
+
+/* v213 — metadados preservados para o modal de créditos */
+.library-card-body[hidden]{display:none!important}
+.visual-credits-content a{color:var(--terra);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.visual-credits-current{overflow-wrap:anywhere}

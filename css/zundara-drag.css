@@ -1,0 +1,20 @@
+/* Zundara arrastável — v208 */
+.atlas-guide__launcher{
+  cursor:grab;
+  touch-action:none;
+  -webkit-user-select:none;
+  user-select:none;
+}
+.atlas-guide.is-dragging{
+  transition:none !important;
+  cursor:grabbing;
+}
+.atlas-guide.is-dragging .atlas-guide__launcher{
+  cursor:grabbing;
+  animation:none !important;
+  transition:none !important;
+}
+.atlas-guide.is-dragging .atlas-guide__panel,
+.atlas-guide.is-dragging .atlas-guide__controlbar{
+  pointer-events:none;
+}

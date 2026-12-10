@@ -87,3 +87,34 @@
 
 ## Regra de publicação
 Uma candidata só será promovida a versão estável após teste em celular e computador. A última versão estável permanece preservada em branch própria. Cada atualização deve registrar versão, data, arquivos, alterações, testes, pendências e commit no `CHANGELOG.md`.
+
+
+## v210 — Posicionamento responsivo da Zundara
+- Margem mínima ampliada para 24 px no arraste e 30 px na posição padrão.
+- Balão limitado à largura disponível da janela.
+- Balão muda de alinhamento quando a mascote é arrastada para o lado esquerdo.
+
+
+## v211 — Reformulação do guia Como ler o Atlas
+- Reorganiza a página como guia editorial de navegação.
+- Acrescenta orientações sobre a Zundara, controles, arraste e uso em telas menores.
+- Reúne atalhos para Atlas territorial, reconhecimentos, bibliotecas e relatórios.
+- Preserva as explicações existentes sobre indicadores, comunidades, territórios, fontes e metodologia.
+
+
+## v211 — Reformulação do guia Como ler o Atlas
+- Reorganiza a página como guia editorial de navegação.
+- Acrescenta orientações sobre a Zundara, controles, arraste e uso em telas menores.
+- Reúne atalhos para Atlas territorial, reconhecimentos, bibliotecas e relatórios.
+- Preserva as explicações existentes sobre indicadores, comunidades, territórios, fontes e metodologia.
+
+
+## v212 — Abertura compacta e menu reorganizado
+- O título e a apresentação do guia aparecem antes da fotografia documental.
+- A fotografia da Comunidade Quilombola Lambedor foi mantida em formato horizontal compacto, com referência, autoria, data e licença preservadas.
+- Menu reorganizado em todas as páginas: Atlas territorial, Como ler o Atlas, Entenda os reconhecimentos, Biblioteca visual, Biblioteca documental, Biblioteca audiovisual e Relatórios inteligentes.
+
+
+## v213 — Créditos dinâmicos da Biblioteca Visual
+- Mantém os metadados técnicos ocultos no DOM para que os carrosséis atualizem autoria, fonte, crédito e licença conforme a imagem selecionada.
+- O modal de créditos passa a clonar os dados atuais da imagem selecionada, em vez de perder os metadados ao remover o corpo do cartão.

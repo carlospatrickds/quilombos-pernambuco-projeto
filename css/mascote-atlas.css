@@ -245,3 +245,110 @@
 .atlas-guide.is-pernambuco-greeting .atlas-guide__panel{border:2px solid #783f32;box-shadow:0 10px 30px #38271945;background:#fff8e9}
 .atlas-guide.is-pernambuco-greeting .atlas-guide__panel strong{font-family:'Fraunces','DM Serif',serif;font-size:23px;line-height:1.2;color:#783f32;margin:0 24px 0 0}
 @media(max-width:700px){.atlas-guide.is-pernambuco-greeting .atlas-guide__panel strong{font-size:19px}}
+
+
+/* v209 — controles compactos da Zundara */
+.atlas-guide__controlbar{
+  position:relative;
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:5px;
+  width:auto;
+  height:auto;
+  max-width:calc(100vw - 16px);
+}
+.atlas-guide__preference{
+  position:static;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center !important;
+  flex:0 0 32px;
+  width:32px !important;
+  min-width:32px !important;
+  height:32px;
+  min-height:32px;
+  margin:0;
+  padding:0 !important;
+  border:1px solid #cdb99f;
+  border-radius:50%;
+  background:#fbf7ef;
+  color:#783f32;
+  font:600 23px/1 "DM Sans",sans-serif;
+  text-align:center !important;
+  box-shadow:0 2px 7px #38271920;
+  cursor:pointer;
+}
+.atlas-guide__preference[aria-pressed="false"]{
+  background:#e8eee2;
+  border-color:#aab99a;
+  color:#49633d;
+}
+.atlas-guide__mode{
+  position:static;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  height:32px;
+  min-height:32px;
+  padding:0;
+  margin:0;
+  border:0;
+  border-radius:0;
+  background:transparent;
+}
+.atlas-guide__mode-option{
+  width:28px;
+  height:28px;
+  padding:0;
+  border:1px solid #d8c8b1;
+  border-radius:50%;
+  background:#eee5d8;
+  color:#6d6257;
+  font:700 12px "DM Sans",sans-serif;
+}
+.atlas-guide__mode-option.is-selected{
+  background:#c9c9c9;
+  border-color:#b9b9b9;
+  color:#292b28;
+  box-shadow:inset 0 0 0 1px #b9b9b9;
+}
+.atlas-guide.is-disabled .atlas-guide__preference{display:inline-flex}
+@media(max-width:700px){
+  .atlas-guide__preference{flex-basis:30px;width:30px !important;min-width:30px !important;height:30px;min-height:30px;font-size:22px}
+  .atlas-guide__mode{height:30px;min-height:30px}
+  .atlas-guide__mode-option{width:26px;height:26px;font-size:11px}
+}
+
+
+/* v210 — margem responsiva e balão protegido das bordas */
+.atlas-guide{
+  right:30px;
+  bottom:30px;
+  max-width:calc(100vw - 60px);
+}
+.atlas-guide__panel{
+  box-sizing:border-box;
+  width:min(310px, calc(100vw - 60px));
+  max-width:calc(100vw - 60px);
+}
+.atlas-guide__launcher,
+.atlas-guide__controlbar{
+  max-width:calc(100vw - 60px);
+}
+/* Quando a mascote é arrastada para o lado esquerdo, o balão abre para a direita. */
+.atlas-guide.is-panel-left{align-items:flex-start}
+.atlas-guide.is-panel-left .atlas-guide__panel:after{
+  right:auto;
+  left:29px;
+}
+@media(max-width:700px){
+  .atlas-guide{right:24px;bottom:24px;max-width:calc(100vw - 48px)}
+  .atlas-guide__panel{
+    width:min(270px, calc(100vw - 48px));
+    max-width:calc(100vw - 48px);
+  }
+  .atlas-guide__launcher,
+  .atlas-guide__controlbar{max-width:calc(100vw - 48px)}
+}

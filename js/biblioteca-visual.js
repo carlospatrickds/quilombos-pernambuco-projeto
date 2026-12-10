@@ -63,11 +63,11 @@
       modal.hidden=false;
       modal.querySelector(".visual-credits-close").focus();
     });
-    // A área lateral não repete informações já disponíveis na legenda ou no modal.
-    [...body.children].forEach(node=>{
-      if(node.matches(".record-status,.record-meaning,p,h3,dl,.record-note,.source-link"))node.remove();
-    });
-    body.remove();
+    // Mantém os metadados no DOM, ocultos visualmente. Os carrosséis atualizam
+    // esses campos conforme a fotografia selecionada; o modal clona sempre os
+    // créditos atuais, sem perder autoria, origem ou licença.
+    body.hidden = true;
+    body.setAttribute("aria-hidden", "true");
   }
 
   function standardizeStaticPhoto(card) {

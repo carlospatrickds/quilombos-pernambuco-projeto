@@ -83,3 +83,67 @@
  .guide-hero h1{font-size:clamp(34px,9vw,44px);line-height:1.04}
  .guide-hero-copy p{font-size:13px;line-height:1.55;max-width:42ch}
 }
+
+
+/* v211 — guia editorial integrado à experiência da Zundara */
+.guide-redesign{padding-bottom:30px}
+.guide-opening-redesign{max-width:900px;padding:8px 0 4px}
+.guide-opening-note{padding-left:16px;border-left:3px solid var(--terra);font-size:13px!important;color:var(--muted)!important}
+.guide-index-redesign{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:28px 0 38px}
+.guide-index-redesign a{display:flex;align-items:center;gap:10px;min-height:48px;background:rgba(251,248,241,.55);font-size:12px}
+.guide-index-redesign a span{font:20px Fraunces,Georgia,serif;color:var(--terra)}
+.guide-feature-section{padding:34px 0;border-top:1px solid var(--line);scroll-margin-top:24px}
+.guide-feature-heading{display:grid;grid-template-columns:72px minmax(0,1fr);gap:18px;max-width:950px}
+.guide-feature-heading h2{font:clamp(28px,4vw,38px) Fraunces,Georgia,serif;color:var(--brown-deep);margin:7px 0 14px}
+.guide-feature-heading p,.zundara-guide-copy p,.zundara-guide-copy li{font-size:14px;line-height:1.8;color:var(--text)}
+.zundara-guide-card{display:grid;grid-template-columns:220px minmax(0,1fr);gap:26px;align-items:center;margin:22px 0 0 90px;padding:24px;background:rgba(233,221,203,.48);border:1px solid var(--line)}
+.zundara-guide-card>img{display:block;width:100%;max-width:200px;max-height:220px;object-fit:contain;margin:auto}
+.zundara-guide-copy h3{font:24px Fraunces,Georgia,serif;color:var(--brown-deep);margin:0 0 8px}
+.zundara-guide-copy ul{padding-left:19px}
+.zundara-guide-copy li{padding:3px 0}
+.guide-small-note{font-size:12px!important;color:var(--muted)!important}
+.guide-resource-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:22px 0 0 90px}
+.guide-resource-card{display:flex;flex-direction:column;gap:9px;min-height:190px;padding:17px;background:rgba(251,248,241,.7);border:1px solid var(--line);color:var(--text);text-decoration:none;transition:transform .18s ease,background .18s ease}
+.guide-resource-card:hover{transform:translateY(-2px);background:rgba(233,221,203,.55)}
+.guide-resource-card .resource-index{font:22px Fraunces,Georgia,serif;color:var(--terra)}
+.guide-resource-card .resource-title{font:20px Fraunces,Georgia,serif;color:var(--brown-deep)}
+.guide-resource-card>span:nth-child(3){font-size:12px;line-height:1.65;color:var(--muted)}
+.guide-resource-card .resource-link{margin-top:auto;font-size:12px;font-weight:700;color:var(--terra)}
+.guide-mobile-section{background:rgba(233,221,203,.24);padding-left:12px;padding-right:12px}
+@media(max-width:800px){
+ .guide-index-redesign{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .guide-resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:650px){
+ .guide-index-redesign{gap:6px;margin:20px 0 28px}
+ .guide-index-redesign a{font-size:10px;line-height:1.35;padding:8px;min-height:44px}
+ .guide-index-redesign a span{font-size:17px}
+ .guide-feature-section{padding:24px 0}
+ .guide-feature-heading{grid-template-columns:34px minmax(0,1fr);gap:8px}
+ .guide-feature-heading h2{font-size:27px;line-height:1.12}
+ .guide-feature-heading p,.zundara-guide-copy p,.zundara-guide-copy li{font-size:13px;line-height:1.7}
+ .zundara-guide-card{grid-template-columns:1fr;gap:12px;margin:16px 0 0 42px;padding:16px}
+ .zundara-guide-card>img{max-height:155px}
+ .zundara-guide-copy h3{font-size:21px}
+ .guide-resource-grid{grid-template-columns:1fr;margin:16px 0 0 42px;gap:8px}
+ .guide-resource-card{min-height:0;padding:14px}
+ .guide-mobile-section{padding-left:0;padding-right:0;background:transparent}
+}
+@media(prefers-reduced-motion:reduce){.guide-resource-card{transition:none}.guide-resource-card:hover{transform:none}}
+
+
+/* v212 — abertura editorial: título e apresentação antes da fotografia */
+.guide-hero{gap:0}
+.guide-hero-copy{order:0;padding-top:4px;padding-bottom:12px}
+.guide-documentary-photo{max-width:760px;margin:22px 0 30px}
+.guide-documentary-photo .guide-photo-figure{max-width:100%;margin:0;display:grid;grid-template-columns:minmax(0,1.35fr) minmax(220px,.65fr);align-items:stretch}
+.guide-documentary-photo .guide-photo-figure>a{min-width:0;height:100%;min-height:170px}
+.guide-documentary-photo .guide-photo-figure img{width:100%;height:100%;min-height:170px;aspect-ratio:auto;object-fit:cover;object-position:center}
+.guide-documentary-photo .guide-photo-credit{display:flex;align-content:center;align-items:flex-start;flex-direction:column;justify-content:center;padding:18px;font-size:11px;gap:8px}
+@media(max-width:650px){
+ .guide-documentary-photo{margin:16px 0 24px}
+ .guide-documentary-photo .guide-photo-figure{display:block}
+ .guide-documentary-photo .guide-photo-figure>a{height:145px;min-height:145px}
+ .guide-documentary-photo .guide-photo-figure img{height:145px;min-height:145px;aspect-ratio:auto;object-fit:cover}
+ .guide-documentary-photo .guide-photo-credit{padding:10px 12px;font-size:10px}
+}

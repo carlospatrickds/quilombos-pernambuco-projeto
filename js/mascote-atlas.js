@@ -177,7 +177,9 @@
   preference.type = 'button';
   preference.className = 'atlas-guide__preference';
   preference.setAttribute('aria-pressed', String(enabled));
-  preference.textContent = enabled ? 'Desligar Zundara' : 'Acordar Zundara';
+  preference.textContent = enabled ? '×' : '✓';
+  preference.setAttribute('aria-label', enabled ? 'Desligar Zundara' : 'Ligar Zundara');
+  preference.title = enabled ? 'Desligar Zundara' : 'Ligar Zundara';
   const controlBar = document.createElement('div');
   controlBar.className = 'atlas-guide__controlbar';
   controlBar.appendChild(preference);
@@ -203,7 +205,9 @@
     launcher.removeAttribute('aria-hidden');
     launcher.tabIndex = 0;
     preference.setAttribute('aria-pressed', String(enabled));
-    preference.textContent = enabled ? 'Desligar Zundara' : 'Acordar Zundara';
+    preference.textContent = enabled ? '×' : '✓';
+    preference.setAttribute('aria-label', enabled ? 'Desligar Zundara' : 'Ligar Zundara');
+    preference.title = enabled ? 'Desligar Zundara' : 'Ligar Zundara';
     modeButtons.forEach(button => {
       const selected = button.dataset.mode === displayMode;
       button.classList.toggle('is-selected', selected);
@@ -293,6 +297,22 @@
     }
   });
   document.body.appendChild(root);
+
+  // v210: mantém o balão dentro da janela, abrindo para o lado com mais espaço.
+  const positionSpeechPanel = () => {
+    if (!root.isConnected) return;
+    const launcherRect = launcher.getBoundingClientRect();
+    const centerX = launcherRect.left + launcherRect.width / 2;
+    root.classList.toggle('is-panel-left', centerX < window.innerWidth / 2);
+  };
+  positionSpeechPanel();
+  window.addEventListener('resize', positionSpeechPanel, { passive: true });
+  if (window.ResizeObserver) {
+    const zundaraResizeObserver = new ResizeObserver(positionSpeechPanel);
+    zundaraResizeObserver.observe(root);
+  }
+  launcher.addEventListener('pointerup', () => requestAnimationFrame(positionSpeechPanel));
+
 
   // Interação especial: ao abrir o painel do Censo, Zundara explica a metodologia
   // e, em seguida, apresenta uma pergunta de descoberta.
