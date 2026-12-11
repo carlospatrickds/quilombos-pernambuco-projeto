@@ -1508,3 +1508,9 @@ Registro cronológico das mudanças implementadas no projeto. Os horários segue
 - Move o mesmo elemento de ranking para a faixa no Nordeste e o devolve à área do mapa nas demais regiões.
 - Atualiza a referência de cache do módulo mapa.js.
 - No botão de Pernambuco, empilha somente o texto de “Recortes territoriais”, sem alterar os botões vizinhos.
+
+
+## v219 — Correção do rótulo Recortes territoriais
+- No layout responsivo, o botão de recortes de Pernambuco usa uma grade interna de duas linhas para separar “Recortes” e “territoriais”.
+- A regra afeta somente o botão `data-map-mode="subregioes"`; não altera o grupo nem os botões vizinhos.
+- Mantém integralmente a correção do ranking do Nordeste da v218.

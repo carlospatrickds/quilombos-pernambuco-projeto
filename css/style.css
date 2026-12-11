@@ -1370,3 +1370,25 @@ body::after{
     white-space:nowrap;
   }
 }
+
+
+/* v219 — força as duas palavras em linhas distintas sem alterar os controles vizinhos */
+@media (max-width: 1024px) {
+  #pernambuco-map-mode .map-mode-button[data-map-mode="subregioes"] {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto auto !important;
+    align-content: center !important;
+    justify-items: center !important;
+    white-space: normal !important;
+    line-height: 1.05 !important;
+    row-gap: 2px !important;
+  }
+  #pernambuco-map-mode .map-mode-button[data-map-mode="subregioes"] > span {
+    display: block !important;
+    grid-column: 1 !important;
+    width: 100% !important;
+    white-space: nowrap !important;
+    text-align: center !important;
+  }
+}
