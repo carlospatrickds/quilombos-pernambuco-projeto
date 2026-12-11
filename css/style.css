@@ -1293,3 +1293,80 @@ body::after{
 .census-learning-link{margin-top:auto;padding-top:5px;color:#FFF4E4;font-size:11px;font-weight:700;text-decoration:underline;text-decoration-color:rgba(255,244,228,.5);text-underline-offset:3px}
 @media(max-width:850px){.census-learning-grid{grid-template-columns:1fr 1fr}.census-learning-card:last-child{grid-column:1/-1}}
 @media(max-width:560px){.census-learning{margin-top:22px;padding-top:18px}.census-learning-grid{grid-template-columns:1fr}.census-learning-card:last-child{grid-column:auto}.census-learning-card{padding:15px}}
+
+
+/* v214 — quebra responsiva do seletor de recortes territoriais */
+.map-mode-button{white-space:normal;line-height:1.2;text-align:center}
+.map-mode-second-line::before{content:" "}
+@media(max-width:720px){
+  .map-mode-button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;padding:7px 8px}
+  .map-mode-second-line::before{content:""}
+  .map-mode-second-line{display:block}
+}
+
+
+/* v217 — quebra exclusiva do rótulo Recortes territoriais no celular */
+@media (max-width: 720px) {
+  #pernambuco-map-mode .map-mode-button[data-map-mode="subregioes"] {
+    flex-direction: column !important;
+    white-space: normal !important;
+  }
+  #pernambuco-map-mode .map-mode-button[data-map-mode="subregioes"] .map-mode-second-line {
+    display: block !important;
+    white-space: nowrap !important;
+  }
+}
+
+
+/* v218 — faixa inferior exclusiva para o ranking dos estados do Nordeste */
+.northeast-ranking-band:not([hidden]) {
+  display:block;
+  width:100%;
+  box-sizing:border-box;
+  margin:12px 0 0;
+  padding:14px 16px;
+  background:#F0E7D7;
+  border:1px solid rgba(61,37,0,.18);
+}
+.northeast-ranking-band .state-map-legend.northeast-ranking-legend {
+  position:static;
+  inset:auto;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:8px 18px;
+  width:100%;
+  min-width:0;
+  max-width:none;
+  max-height:none;
+  overflow:visible;
+  box-sizing:border-box;
+  padding:0;
+  background:transparent;
+  border:0;
+  box-shadow:none;
+  backdrop-filter:none;
+}
+.northeast-ranking-band .state-map-legend.northeast-ranking-legend > strong,
+.northeast-ranking-band .state-map-legend.northeast-ranking-legend > small {
+  grid-column:1/-1;
+}
+@media(max-width:720px) {
+  .northeast-ranking-band:not([hidden]) {padding:12px}
+  .northeast-ranking-band .state-map-legend.northeast-ranking-legend {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px 12px;
+  }
+}
+
+/* v218 — quebra somente as duas partes do rótulo de Pernambuco */
+@media(max-width:720px) {
+  #pernambuco-map-mode .map-mode-button[data-map-mode="subregioes"] {
+    flex-direction:column;
+    white-space:normal;
+    gap:2px;
+  }
+  #pernambuco-map-mode .map-mode-button[data-map-mode="subregioes"] > span {
+    display:block;
+    white-space:nowrap;
+  }
+}

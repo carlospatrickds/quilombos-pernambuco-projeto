@@ -824,7 +824,18 @@ export function showStateView(map, region) {
   if(reset) reset.style.display=region==='pernambuco'?'':'none';
   const legend=document.querySelector('#state-map-legend');
   if(legend) {
-    legend.style.display=region==='pernambuco'?'none':'grid';
+    const northeastBand=document.querySelector('#northeast-ranking-band');
+    if(region==='nordeste' && northeastBand) {
+      northeastBand.hidden=false;
+      northeastBand.append(legend);
+      legend.classList.add('northeast-ranking-legend');
+      legend.style.display='grid';
+    } else {
+      if(northeastBand) northeastBand.hidden=true;
+      document.querySelector('.map-stage')?.append(legend);
+      legend.classList.remove('northeast-ranking-legend');
+      legend.style.display=region==='pernambuco'?'none':'grid';
+    }
     if(typeof legend._renderRanking==='function') legend._renderRanking(region);
   }
   document.querySelectorAll('.map-footer .legend').forEach(item=>item.style.display=region==='pernambuco'?'flex':'none');

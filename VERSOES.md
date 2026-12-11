@@ -118,3 +118,21 @@ Uma candidata só será promovida a versão estável após teste em celular e co
 ## v213 — Créditos dinâmicos da Biblioteca Visual
 - Mantém os metadados técnicos ocultos no DOM para que os carrosséis atualizem autoria, fonte, crédito e licença conforme a imagem selecionada.
 - O modal de créditos passa a clonar os dados atuais da imagem selecionada, em vez de perder os metadados ao remover o corpo do cartão.
+
+
+## v214 — Ajuste do seletor de recortes territoriais
+- Em telas estreitas, o rótulo do botão passa a ocupar duas linhas: “Recortes” e “territoriais”.
+- Em telas maiores, o rótulo permanece em uma linha.
+
+
+## v217 — Quebra exclusiva de Recortes territoriais
+- Em telas de até 720 px, força “Recortes” e “territoriais” em linhas separadas somente no botão de recortes do seletor de Pernambuco.
+- Não altera a estrutura, largura, altura, visibilidade ou comportamento dos demais botões e controles.
+- Mantém a apresentação desktop inalterada.
+
+
+## v218 — Correção efetiva do ranking do Nordeste e do rótulo de Pernambuco
+- Inclui o elemento de destino do ranking logo abaixo da área cartográfica.
+- Move o mesmo elemento de ranking para a faixa no Nordeste e o devolve à área do mapa nas demais regiões.
+- Atualiza a referência de cache do módulo mapa.js.
+- No botão de Pernambuco, empilha somente o texto de “Recortes territoriais”, sem alterar os botões vizinhos.

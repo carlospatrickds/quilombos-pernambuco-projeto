@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> 
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
   <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
-  <link href="css/style.css?v=20261205-foto-censo-v163" rel="stylesheet">
+  <link href="css/style.css?v=v218-fixed-band-label" rel="stylesheet">
   <link href="css/mapa.css?v=20261205-tooltip-v166" rel="stylesheet">
   <link href="css/painel.css?v=20261205-relatorios-contextuais-v155" rel="stylesheet">
   <link href="css/biblioteca.css?v=20261127-biblioteca-v120" rel="stylesheet">
@@ -196,7 +196,7 @@
           <div class="map-actions">
             <div class="map-mode-toggle community-layer-control" id="community-layer-control" role="group" aria-label="Comunidades quilombolas" hidden><span class="community-layer-label">Comunidades quilombolas</span><div class="map-toggle-segment community-toggle-segment"><button type="button" class="map-mode-button community-show-button active" id="community-layer-show" aria-pressed="true">Mostrar</button><button type="button" class="map-mode-button community-hide-button" id="community-layer-hide" aria-pressed="false">Ocultar</button></div></div>
             <div class="map-mode-toggle community-layer-control" id="population-layer-control" role="group" aria-label="População quilombola sem comunidade identificada" hidden><span class="community-layer-label">População quilombola sem comunidade identificada</span><div class="map-toggle-segment community-toggle-segment"><button type="button" class="map-mode-button active" id="population-layer-show" aria-pressed="true">Mostrar</button><button type="button" class="map-mode-button" id="population-layer-hide" aria-pressed="false">Ocultar</button></div></div>
-            <div class="map-mode-toggle" id="pernambuco-map-mode" role="group" aria-label="Visualização do mapa de Pernambuco" hidden><button type="button" class="map-mode-button active" data-map-mode="municipios" aria-pressed="true">Municípios</button><button type="button" class="map-mode-button" data-map-mode="subregioes" aria-pressed="false" aria-label="Recortes territoriais de Pernambuco">Recortes territoriais</button></div>
+            <div class="map-mode-toggle" id="pernambuco-map-mode" role="group" aria-label="Visualização do mapa de Pernambuco" hidden><button type="button" class="map-mode-button active" data-map-mode="municipios" aria-pressed="true">Municípios</button><button type="button" class="map-mode-button" data-map-mode="subregioes" aria-pressed="false" aria-label="Recortes territoriais de Pernambuco"><span>Recortes</span><span class="map-mode-second-line">territoriais</span></button></div>
             <div class="map-mode-toggle tooltip-layer-control" id="tooltip-layer-control" role="group" aria-label="Etiquetas informativas" hidden><span class="community-layer-label">Etiquetas informativas</span><div class="map-toggle-segment"><button type="button" class="map-mode-button active" id="map-tooltip-on" aria-pressed="true">Ligadas</button><button type="button" class="map-mode-button" id="map-tooltip-off" aria-pressed="false">Desligadas</button></div></div>
             <div class="map-mode-toggle" id="brazil-map-mode" role="group" aria-label="Modo de visualização do mapa do Brasil" hidden><button type="button" class="map-mode-button active" data-map-mode="regioes" aria-pressed="true">Regiões</button><button type="button" class="map-mode-button" data-map-mode="estados" aria-pressed="false">Estados</button></div>
             <button id="community-ranking-trigger" class="community-ranking-trigger" type="button" hidden>Ranking de comunidades <span aria-hidden="true">↗</span></button>
@@ -219,6 +219,7 @@
             <button id="retry-load" class="button button-outline" type="button">Tentar novamente</button>
           </div>
         </div>
+        <div id="northeast-ranking-band" class="northeast-ranking-band" hidden></div>
         <div class="map-footer">
           <div class="legend"><span class="legend-swatch"></span> Município</div>
           <div class="legend"><span class="legend-swatch selected"></span> Município selecionado</div>
