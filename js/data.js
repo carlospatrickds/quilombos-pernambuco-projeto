@@ -105,13 +105,13 @@ export const MUNICIPAL_ARCHIVES = {
       thumbnail: "https://commons.wikimedia.org/wiki/Special:FilePath/14.02.18_Polo_Xamb%C3%A1_(39558174174).jpg?width=1200"
     }
   ],
-  // Camaragibe — imagem de representação geográfica vinculada ao Quilombo do Catucá.
-  // Goiana — representação geográfica histórica do Quilombo do Catucá.
+  // Goiana (código municipal 2606200) — representação cartográfica histórica associada ao Catucá.
+  // O registro é específico da memória territorial do Catucá; não deve ser tratado como mapa nacional.
   "2606200": [
     {
       type: "historical-map",
-      title: "O Quilombo de Catucá",
-      description: "Representação geográfica histórica do Quilombo do Catucá, com indicação de localidades e referências territoriais da região. O mapa é um registro documental que contribui para conhecer a presença histórica dos quilombos em Pernambuco.",
+      title: "Mapa histórico do Quilombo do Catucá",
+      description: "Representação cartográfica histórica associada à memória territorial do Quilombo do Catucá, em Goiana-PE. O registro tem recorte histórico específico e não corresponde a um mapa administrativo atual nem a uma representação nacional.",
       panelReference: "Referência: Marcus Carvalho, “O Quilombo de Malunguinho: O Rei das Matas de Pernambuco”, em Liberdade por um fio: história dos quilombos no Brasil.",
       author: "Marcus Carvalho (autoria indicada na descrição do arquivo)",
       date: "17/02/2021",
@@ -141,6 +141,38 @@ export const MUNICIPAL_ARCHIVES = {
       url: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Casa_da_Farinha.jpg",
       thumbnail: "https://commons.wikimedia.org/wiki/Special:FilePath/Casa_da_Farinha.jpg?width=1200",
       libraryUrl: "biblioteca.html#foto-casa-farinha-castainho"
+    },
+    {
+      type: "photograph",
+      title: "Sítio Histórico de Cruz das Almas",
+      communityName: "Castainho",
+      communityGroup: "Castainho",
+      description: "Sítio Histórico de Cruz das Almas, no quilombo Castainho, preserva suas características arquitetônicas e rituais, mesmo diante de transformações externas.",
+      author: "Eduardo Cunha",
+      date: "Não informada",
+      source: "G1 — reportagem sobre o tombamento do Sítio Histórico de Cruz das Almas; crédito fotográfico: Eduardo Cunha/Fundarpe/Secult-PE.",
+      sourceUrl: "https://g1.globo.com/pe/caruaru-regiao/noticia/2025/09/18/sitio-historico-de-cruz-das-almas-em-comunidade-quilombola-de-garanhuns-e-tombado-pelo-governo-de-pernambuco.ghtml",
+      license: "Condições de uso não informadas; confirmar com a Fundarpe/Secult-PE antes de reutilização externa.",
+      licenseUrl: "",
+      url: "assets/sitio-historico-cruz-das-almas-castainho.jpg",
+      thumbnail: "assets/sitio-historico-cruz-das-almas-castainho.jpg",
+      libraryUrl: "biblioteca.html#foto-sitio-cruz-das-almas-castainho"
+    },
+    {
+      type: "photograph",
+      title: "Interior do monumento religioso de Cruz das Almas",
+      communityName: "Castainho",
+      communityGroup: "Castainho",
+      description: "O monumento religioso é uma construção do século XVIII.",
+      author: "Eduardo Cunha",
+      date: "Não informada",
+      source: "G1 — reportagem sobre o tombamento do Sítio Histórico de Cruz das Almas; crédito fotográfico: Eduardo Cunha/Fundarpe/Secult-PE.",
+      sourceUrl: "https://g1.globo.com/pe/caruaru-regiao/noticia/2025/09/18/sitio-historico-de-cruz-das-almas-em-comunidade-quilombola-de-garanhuns-e-tombado-pelo-governo-de-pernambuco.ghtml",
+      license: "Condições de uso não informadas; confirmar com a Fundarpe/Secult-PE antes de reutilização externa.",
+      licenseUrl: "",
+      url: "assets/interior-monumento-religioso-cruz-das-almas-castainho.jpg",
+      thumbnail: "assets/interior-monumento-religioso-cruz-das-almas-castainho.jpg",
+      libraryUrl: "biblioteca.html#foto-interior-monumento-religioso-cruz-das-almas-castainho"
     }
   ],
   // Sertânia — fotografia documental do Quilombo Riacho dos Porcos.

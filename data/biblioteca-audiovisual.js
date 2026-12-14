@@ -66,6 +66,33 @@ export const AUDIOVISUAL_RECORDS = [
     imageCredit: "Miniatura oficial do vídeo, disponibilizada pelo YouTube."
   },
   {
+    id: "pocos-dos-cavalos-itacuruba-2007",
+    title: "Entrevistas com lideranças do Quilombo de Poços dos Cavalos, Itacuruba-PE (2007)",
+    community: "Quilombo de Poços dos Cavalos",
+    // Denominação equivalente usada pelo IBGE no Censo 2022 (singular).
+    communityAliases: ["POÇO DOS CAVALOS", "POÇOS DOS CAVALOS"],
+    municipality: "Itacuruba",
+    municipalityCode: "2607406",
+    state: "Pernambuco",
+    year: 2007,
+    format: "Registro audiovisual com entrevistas",
+    platform: "YouTube",
+    videoId: "PMzh9uJ7auc",
+    url: "https://www.youtube.com/watch?v=PMzh9uJ7auc",
+    thumbnail: "https://i.ytimg.com/vi/PMzh9uJ7auc/hqdefault.jpg",
+    production: "Crioulas Vídeo",
+    responsibleForImages: "Adalmir da Silva",
+    individualCredits: "Entrevistas realizadas por Adalmir da Silva, do Crioulas Vídeo. Outros créditos individuais não informados.",
+    participants: [],
+    description: "Registro de entrevistas com lideranças do Quilombo de Poços dos Cavalos, em Itacuruba (PE), sobre a história da comunidade, dança, cultura, esportes, território e a memória do período anterior à inundação relacionada à construção da barragem de Itaparica.",
+    themes: ["História e memória quilombola","Dança e cultura","Esportes e vida comunitária","Território e pertencimento","Memória da inundação e da barragem de Itaparica","História oral"],
+    reference: "CRIOULAS VÍDEO. Entrevistas com lideranças do Quilombo de Poços dos Cavalos, Itacuruba-PE (2007). Entrevistas: Adalmir da Silva. YouTube. Disponível em: https://youtu.be/PMzh9uJ7auc. Acesso em: 11 dez. 2026.",
+    source: "Crioulas Vídeo · YouTube",
+    sourceUrl: "https://youtu.be/PMzh9uJ7auc",
+    status: "Registro catalogado",
+    imageCredit: "Miniatura oficial do vídeo, disponibilizada pelo YouTube."
+  },
+  {
     id: "quilombo-negros-do-osso-terra-de-viver-2026",
     title: "Quilombo Negros do Osso — Terra de Viver",
     community: "Quilombo Negros do Osso",

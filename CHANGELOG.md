@@ -1,3 +1,19 @@
+## v232 — Refinamento dos filtros e cartografia específica do Catucá
+- Filtro renomeado para “Comunidade quilombola”, contendo apenas comunidades efetivas.
+- Criado filtro separado “Coleção / referência cultural” para Adinkra e referências institucionais.
+- Mapa histórico do Quilombo do Catucá retirado da seção genérica de outros registros e apresentado em seção cartográfica própria.
+- Registro associado ao município de Goiana e à comunidade Catucá; preservados autoria, fonte, licença e metadados documentais.
+- Texto explicita que se trata de representação histórica específica, não de mapa nacional, mapa administrativo atual ou fotografia contemporânea.
+- Alteração restrita à Biblioteca Visual e à descrição do registro cartográfico.
+
+
+## v231 — Filtros da Biblioteca Visual
+- Mantidos os filtros de município/abrangência, comunidade/referência, tipo de registro, ano/período e temática.
+- Incluída busca textual por município, comunidade e conteúdo do registro.
+- Os filtros atuam sobre os álbuns comunitários, símbolos Adinkra e registros institucionais sem desmontar carrosséis nem alterar créditos.
+- Contador atualizado conforme a quantidade de fotografias e referências visíveis.
+- Limpar filtros restaura todo o acervo.
+- Alteração exclusiva da Biblioteca Visual.
 ## 2026-12-08
 
 ### v193 — catálogo recolhível e PDF do Guia de Reconhecimentos
@@ -1514,3 +1530,26 @@ Registro cronológico das mudanças implementadas no projeto. Os horários segue
 - No layout responsivo, o botão de recortes de Pernambuco usa uma grade interna de duas linhas para separar “Recortes” e “territoriais”.
 - A regra afeta somente o botão `data-map-mode="subregioes"`; não altera o grupo nem os botões vizinhos.
 - Mantém integralmente a correção do ranking do Nordeste da v218.
+
+
+## v226 — Carrossel de Castainho
+As três fotografias de Castainho passam a ser exibidas em carrossel, uma por vez. Cada fotografia mantém sua legenda, ficha técnica e crédito individual no botão de consulta.
+
+## v228 — Biblioteca Adinkra
+- Cartões Sankofa, Nsaa e Nkyinkyim reorganizados: símbolo, nome, pronúncia, áudio e significado permanecem visíveis.
+- Fontes, presença no Brasil, referências bibliográficas e notas técnicas ficam recolhidas em “Consultar créditos e informações técnicas”.
+- Alteração restrita à seção Adinkra da Biblioteca Visual.
+
+
+## v229 — Carrossel único de Castainho com legendas individuais
+
+- As três fotografias de Castainho agora ocupam um único cartão/carrossel.
+- Cada slide apresenta título e descrição próprios: Casa de Farinha; Santuário religioso — fachada no Sítio Histórico de Cruz das Almas; interior do santuário religioso.
+- O modal de créditos acompanha a fotografia selecionada e exibe os metadados correspondentes.
+
+## v230 — Correção do vínculo audiovisual de Poço dos Cavalos no ranking municipal
+
+- Corrigida a correspondência entre a denominação do catálogo audiovisual “Poços dos Cavalos” e a denominação singular “POÇO DOS CAVALOS” utilizada pelo IBGE.
+- Adicionados aliases nominais explícitos ao registro audiovisual de Itacuruba; o vínculo continua condicionado ao código municipal IBGE `2607406`.
+- O ranking municipal passa a considerar os aliases do registro audiovisual ao verificar materiais catalogados, permitindo exibir o indicador verde e o link para a Biblioteca Audiovisual em Poço dos Cavalos.
+- Nenhum quantitativo, denominação original do IBGE ou dado de delimitação territorial foi alterado.

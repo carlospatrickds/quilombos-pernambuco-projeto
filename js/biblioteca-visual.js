@@ -3,12 +3,13 @@
   const main = document.querySelector(".library-main");
   const symbols = document.getElementById("biblioteca-visual");
   const photoSection = document.getElementById("fotografias-comunidades");
+  const catalog = document.querySelector(".visual-catalog");
   const historySection = document.getElementById("representacoes-historicas-cartograficas");
   if (!main || !symbols || !photoSection) return;
 
   const intro = main.querySelector(".library-intro");
-  if (intro) intro.after(symbols);
-  document.querySelector(".visual-catalog")?.remove();
+  if (intro && catalog) intro.after(catalog);
+  if (catalog && symbols) catalog.after(symbols);
 
   const collection = document.createElement("section");
   collection.className = "library-section visual-community-collections";
@@ -16,7 +17,7 @@
   collection.innerHTML = '<div class="library-section-heading"><div><span class="section-kicker">ACERVO FOTOGRÁFICO · PERNAMBUCO</span><h2>Fotografias por comunidade</h2></div></div>';
 
   const albumData = [
-    {id:"foto-casa-farinha-castainho",name:"Castainho",municipality:"Garanhuns",count:"01 fotografia"},
+    {ids:["foto-casa-farinha-castainho","foto-sitio-cruz-das-almas-castainho","foto-interior-monumento-religioso-cruz-das-almas-castainho"],name:"Castainho",municipality:"Garanhuns",count:"03 fotografias"},
     {id:"fotos-comunidade-lambedor",name:"Lambedor",municipality:"Lagoa Grande",count:"03 fotografias"},
     {id:"foto-fachada-museu-mae-biu",name:"Nação Xambá",municipality:"Olinda · Portão do Gelo",count:"06 fotografias"},
     {id:"foto-riacho-dos-porcos",name:"Riacho dos Porcos",municipality:"Sertânia",count:"01 fotografia"}
@@ -106,32 +107,200 @@
   }
 
   albumData.forEach((album,index)=>{
-    const card=document.getElementById(album.id);
-    if(!card)return;
-    standardizeStaticPhoto(card);
-    makeTechnicalDetails(card);
-    card.classList.add("visual-album-card");
+    const ids=album.ids||[album.id];
+    const cards=ids.map(id=>document.getElementById(id)).filter(Boolean);
+    if(!cards.length)return;
     const block=document.createElement("section");
     block.className="visual-community-album";
     const heading=document.createElement("div");
     heading.className="visual-album-heading";
     heading.innerHTML='<div><h3>'+album.name+'</h3><p>'+album.municipality+' · Pernambuco</p></div><span class="visual-album-count">'+album.count+'</span>';
-    block.append(heading,card);
+    block.append(heading);
+
+    if(album.name === "Castainho" && cards.length > 1){
+      // Um único cartão/carrossel para Castainho. Cada slide mantém sua
+      // legenda, descrição e documentação próprias, atualizadas no modal.
+      cards.forEach(standardizeStaticPhoto);
+      const slides=cards.map(card=>{
+        const carousel=card.querySelector('.museum-carousel');
+        const link=carousel?.querySelector('.museum-carousel-image');
+        const image=link?.querySelector('img');
+        const caption=carousel?.querySelector('.museum-carousel-caption');
+        const body=card.querySelector('.library-card-body');
+        return {
+          href:link?.getAttribute('href')||image?.getAttribute('src')||'',
+          src:image?.getAttribute('src')||'', alt:image?.alt||'',
+          title:caption?.querySelector('h3')?.textContent||card.querySelector('h3')?.textContent||'',
+          description:caption?.querySelector('p:not(.record-meaning)')?.textContent||'',
+          status:caption?.querySelector('.record-status')?.cloneNode(true)||null,
+          metadata:body?[...body.children].map(el=>el.cloneNode(true)):[]
+        };
+      });
+      const primary=cards[0];
+      const carousel=primary.querySelector('.museum-carousel');
+      const stage=carousel?.querySelector('.museum-carousel-stage');
+      const link=carousel?.querySelector('.museum-carousel-image');
+      const image=link?.querySelector('img');
+      const count=carousel?.querySelector('.museum-carousel-count');
+      const caption=carousel?.querySelector('.museum-carousel-caption');
+      const body=primary.querySelector('.library-card-body');
+      if(carousel&&stage&&link&&image&&count&&caption&&body){
+        const title=caption.querySelector('h3');
+        const description=caption.querySelector('p:not(.record-meaning)');
+        let active=0;
+        const previous=document.createElement('button');
+        previous.type='button'; previous.className='museum-carousel-arrow museum-carousel-prev';
+        previous.setAttribute('aria-label','Fotografia anterior'); previous.textContent='‹';
+        const next=document.createElement('button');
+        next.type='button'; next.className='museum-carousel-arrow museum-carousel-next';
+        next.setAttribute('aria-label','Próxima fotografia'); next.textContent='›';
+        stage.append(previous,next);
+        const show=(index)=>{
+          active=(index+slides.length)%slides.length;
+          const slide=slides[active];
+          link.href=slide.href; image.src=slide.src; image.alt=slide.alt;
+          if(title)title.textContent=slide.title;
+          if(description)description.textContent=slide.description;
+          count.textContent=(active+1)+' / '+slides.length;
+          body.replaceChildren(...slide.metadata.map(el=>el.cloneNode(true)));
+          const status=caption.querySelector('.record-status');
+          if(status&&slide.status)status.replaceWith(slide.status.cloneNode(true));
+        };
+        previous.addEventListener('click',()=>show(active-1));
+        next.addEventListener('click',()=>show(active+1));
+        show(0);
+        makeTechnicalDetails(primary);
+        primary.classList.add('visual-album-card');
+        block.append(primary);
+        cards.slice(1).forEach(card=>card.remove());
+      } else {
+        cards.forEach(card=>{makeTechnicalDetails(card);card.classList.add('visual-album-card');block.append(card);});
+      }
+    } else {
+      cards.forEach(card=>{
+        standardizeStaticPhoto(card);
+        makeTechnicalDetails(card);
+        card.classList.add("visual-album-card");
+        block.append(card);
+      });
+    }
     collection.append(block);
   });
 
   const census=document.getElementById("foto-censo-quilombola");
   if(census){standardizeStaticPhoto(census);makeTechnicalDetails(census);census.classList.add("visual-album-card");}
+  const catucaSection=document.createElement("section");
+  catucaSection.className="library-section visual-catuca-cartography";
+  catucaSection.id="cartografia-catuca-goiana";
+  catucaSection.innerHTML='<div class="library-section-heading"><div><span class="section-kicker">CARTOGRAFIA HISTÓRICA · GOIANA</span><h2>Quilombo do Catucá</h2><p>Mapa histórico com recorte territorial próprio, associado à memória do Catucá em Goiana. Não é uma representação cartográfica nacional.</p></div></div>';
   const other=document.createElement("section");
   other.className="library-section visual-other-records";
   other.innerHTML='<div class="library-section-heading"><div><span class="section-kicker">OUTROS REGISTROS</span><h2>Referências institucionais e históricas</h2><p>Materiais que não constituem álbuns de uma comunidade específica.</p></div></div>';
   if(census)other.append(census);
   if(historySection){
     const catuca=document.getElementById("foto-quilombo-catuca");
-    if(catuca){standardizeStaticPhoto(catuca);makeTechnicalDetails(catuca);catuca.classList.add("visual-album-card");other.append(catuca);}
+    if(catuca){standardizeStaticPhoto(catuca);makeTechnicalDetails(catuca);catuca.classList.add("visual-album-card");catucaSection.append(catuca);}
     historySection.remove();
   }
   photoSection.remove();
   symbols.after(collection);
-  collection.after(other);
+  collection.after(catucaSection);
+  catucaSection.after(other);
+
+  // Filtros da Biblioteca Visual: aplicados aos álbuns comunitários,
+  // símbolos Adinkra e registros institucionais, sem desmontar carrosséis.
+  const filterMunicipality=document.getElementById("visual-filter-municipality");
+  const filterCommunity=document.getElementById("visual-filter-community");
+  const filterCollection=document.getElementById("visual-filter-collection");
+  const filterType=document.getElementById("visual-filter-type");
+  const filterYear=document.getElementById("visual-filter-year");
+  const filterTheme=document.getElementById("visual-filter-theme");
+  const filterSearch=document.getElementById("visual-filter-search");
+  const countLabel=document.getElementById("visual-count");
+  const clearButton=document.getElementById("clear-visual-filters");
+
+  const records=[];
+  const addRecord=(element,meta)=>{
+    if(!element)return;
+    element.dataset.visualMunicipality=meta.municipality||"";
+    element.dataset.visualCommunity=meta.community||"";
+    element.dataset.visualCollection=meta.collection||"";
+    element.dataset.visualCategory=meta.category||"community";
+    element.dataset.visualType=meta.type||"";
+    element.dataset.visualYear=meta.year||"Não informado";
+    element.dataset.visualTheme=meta.theme||"";
+    element.dataset.visualQuantity=String(meta.quantity||1);
+    records.push(element);
+  };
+  collection.querySelectorAll(".visual-community-album").forEach(album=>{
+    const name=album.querySelector(".visual-album-heading h3")?.textContent.trim()||"";
+    const municipality=album.querySelector(".visual-album-heading p")?.textContent.split("·")[0].trim()||"";
+    const themes={
+      "Castainho":"Patrimônio; Arquitetura; Religiosidade",
+      "Lambedor":"Território; Paisagem; Cotidiano",
+      "Nação Xambá":"Memória; Patrimônio; Cultura",
+      "Riacho dos Porcos":"Território; Paisagem; Patrimônio"
+    };
+    addRecord(album,{municipality,community:name,collection:"",category:"community",type:"Fotografia",year:"Não informado",theme:themes[name]||"Fotografia",quantity:({"Castainho":3,"Lambedor":3,"Nação Xambá":6,"Riacho dos Porcos":1}[name]||1)});
+  });
+  symbols.querySelectorAll(".adinkra-card").forEach(card=>{
+    const name=card.querySelector("h3")?.textContent.trim()||"Símbolo Adinkra";
+    addRecord(card,{municipality:"África Ocidental · tradição Akan",community:"",collection:name,category:"reference",type:"Símbolo Adinkra",year:"Não informado",theme:"Referência cultural; Simbologia; Cultura Akan",quantity:1});
+  });
+  if(census)addRecord(census,{municipality:"Abrangência nacional",community:"",collection:"Censo Demográfico 2022",category:"reference",type:"Fotografia institucional",year:"2023",theme:"Censo; População quilombola; Institucional",quantity:1});
+  const catucaRecord=document.getElementById("foto-quilombo-catuca");
+  if(catucaRecord)addRecord(catucaRecord,{municipality:"Goiana",community:"Catucá",collection:"",category:"community",type:"Mapa histórico específico",year:"2021",theme:"Cartografia histórica; História; Território",quantity:1});
+
+  const fillOptions=(select,values)=>{
+    if(!select)return;
+    const first=select.options[0];
+    select.replaceChildren(first);
+    [...new Set(values.filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt-BR")).forEach(value=>{
+      const option=document.createElement("option");option.value=value;option.textContent=value;select.append(option);
+    });
+  };
+  fillOptions(filterMunicipality,records.map(el=>el.dataset.visualMunicipality));
+  fillOptions(filterCommunity,records.filter(el=>el.dataset.visualCategory==="community").map(el=>el.dataset.visualCommunity));
+  fillOptions(filterCollection,records.filter(el=>el.dataset.visualCategory==="reference").map(el=>el.dataset.visualCollection));
+  fillOptions(filterType,records.map(el=>el.dataset.visualType));
+  fillOptions(filterYear,records.map(el=>el.dataset.visualYear));
+  const themes=[...new Set(records.flatMap(el=>el.dataset.visualTheme.split(";").map(v=>v.trim()).filter(Boolean)))];
+  fillOptions(filterTheme,themes);
+
+  const normalize=value=>String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("pt-BR");
+  const applyFilters=()=>{
+    const municipality=filterMunicipality?.value||"";
+    const community=filterCommunity?.value||"";
+    const collectionValue=filterCollection?.value||"";
+    const type=filterType?.value||"";
+    const year=filterYear?.value||"";
+    const theme=filterTheme?.value||"";
+    const search=normalize(filterSearch?.value||"");
+    let visible=0;
+    records.forEach(element=>{
+      const haystack=normalize(element.textContent+" "+element.dataset.visualMunicipality+" "+element.dataset.visualCommunity);
+      const match=(!municipality||element.dataset.visualMunicipality===municipality)
+        &&(!community||element.dataset.visualCommunity===community)
+        &&(!collectionValue||element.dataset.visualCollection===collectionValue)
+        &&(!type||element.dataset.visualType===type)
+        &&(!year||element.dataset.visualYear===year)
+        &&(!theme||element.dataset.visualTheme.split(";").map(v=>v.trim()).includes(theme))
+        &&(!search||haystack.includes(search));
+      element.hidden=!match;
+      if(match)visible+=Number(element.dataset.visualQuantity||1);
+    });
+    if(symbols)symbols.hidden=!records.some(el=>el.classList.contains("adinkra-card")&&!el.hidden);
+    if(collection)collection.hidden=!records.some(el=>el.classList.contains("visual-community-album")&&!el.hidden);
+    if(catucaSection)catucaSection.hidden=!records.some(el=>el.id==="foto-quilombo-catuca"&&!el.hidden);
+    if(other)other.hidden=!records.some(el=>el.id==="foto-censo-quilombola"&&!el.hidden);
+    if(countLabel)countLabel.textContent=visible+ (visible===1?" fotografia ou referência":" fotografias e referências");
+  };
+  [filterMunicipality,filterCommunity,filterCollection,filterType,filterYear,filterTheme].forEach(el=>el?.addEventListener("change",applyFilters));
+  filterSearch?.addEventListener("input",applyFilters);
+  clearButton?.addEventListener("click",()=>{
+    [filterMunicipality,filterCommunity,filterCollection,filterType,filterYear,filterTheme].forEach(el=>{if(el)el.value="";});
+    if(filterSearch)filterSearch.value="";
+    applyFilters();
+  });
+  applyFilters();
 })();

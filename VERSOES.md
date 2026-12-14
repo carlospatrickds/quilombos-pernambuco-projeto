@@ -1,3 +1,19 @@
+## v232 — Refinamento dos filtros e cartografia específica do Catucá
+- Filtro renomeado para “Comunidade quilombola”, contendo apenas comunidades efetivas.
+- Criado filtro separado “Coleção / referência cultural” para Adinkra e referências institucionais.
+- Mapa histórico do Quilombo do Catucá retirado da seção genérica de outros registros e apresentado em seção cartográfica própria.
+- Registro associado ao município de Goiana e à comunidade Catucá; preservados autoria, fonte, licença e metadados documentais.
+- Texto explicita que se trata de representação histórica específica, não de mapa nacional, mapa administrativo atual ou fotografia contemporânea.
+- Alteração restrita à Biblioteca Visual e à descrição do registro cartográfico.
+
+
+## v231 — Filtros da Biblioteca Visual
+- Mantidos os filtros de município/abrangência, comunidade/referência, tipo de registro, ano/período e temática.
+- Incluída busca textual por município, comunidade e conteúdo do registro.
+- Os filtros atuam sobre os álbuns comunitários, símbolos Adinkra e registros institucionais sem desmontar carrosséis nem alterar créditos.
+- Contador atualizado conforme a quantidade de fotografias e referências visíveis.
+- Limpar filtros restaura todo o acervo.
+- Alteração exclusiva da Biblioteca Visual.
 ## v193 — candidata para teste local
 - Data: 08/12/2026.
 - Torna recolhível, fechado por padrão, o catálogo de disponibilidade das comunidades; o campo de busca permanece visível.
@@ -142,3 +158,16 @@ Uma candidata só será promovida a versão estável após teste em celular e co
 - No layout responsivo, o botão de recortes de Pernambuco usa uma grade interna de duas linhas para separar “Recortes” e “territoriais”.
 - A regra afeta somente o botão `data-map-mode="subregioes"`; não altera o grupo nem os botões vizinhos.
 - Mantém integralmente a correção do ranking do Nordeste da v218.
+
+
+## v226 — Carrossel de Castainho
+As três fotografias de Castainho passam a ser exibidas em carrossel, uma por vez. Cada fotografia mantém sua legenda, ficha técnica e crédito individual no botão de consulta.
+
+
+## v229 — Carrossel único de Castainho com legendas individuais
+
+- As três fotografias de Castainho agora ocupam um único cartão/carrossel.
+- Cada slide apresenta título e descrição próprios: Casa de Farinha; Santuário religioso — fachada no Sítio Histórico de Cruz das Almas; interior do santuário religioso.
+- O modal de créditos acompanha a fotografia selecionada e exibe os metadados correspondentes.
+
+- **v230** — correção pontual do vínculo entre o registro audiovisual de Poços dos Cavalos e a localidade IBGE “POÇO DOS CAVALOS”, em Itacuruba. Incluídos aliases explícitos e validação pelo código municipal 2607406. Base: v229.

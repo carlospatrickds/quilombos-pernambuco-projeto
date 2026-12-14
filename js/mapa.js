@@ -771,7 +771,8 @@ export function addStateLayer(map, geojson, stateData) {
   legend.dataset.renderRanking = 'true';
   legend._renderRanking = renderStateRanking;
   renderStateRanking('brasil');
-  document.querySelector('.map-stage').append(legend);
+  const nationalRankingBand=document.querySelector('#national-ranking-band');
+  if(nationalRankingBand) nationalRankingBand.append(legend);
   map.on('click','estados-fill',event=>{
     const feature=event.features?.[0]; if(!feature)return;
     const p=feature.properties;
@@ -823,19 +824,11 @@ export function showStateView(map, region) {
   if(search) search.style.display=region==='pernambuco'?'':'none';
   if(reset) reset.style.display=region==='pernambuco'?'':'none';
   const legend=document.querySelector('#state-map-legend');
+  const nationalRankingBand=document.querySelector('#national-ranking-band');
+  if(nationalRankingBand) nationalRankingBand.hidden=region==='pernambuco';
   if(legend) {
-    const northeastBand=document.querySelector('#northeast-ranking-band');
-    if(region==='nordeste' && northeastBand) {
-      northeastBand.hidden=false;
-      northeastBand.append(legend);
-      legend.classList.add('northeast-ranking-legend');
-      legend.style.display='grid';
-    } else {
-      if(northeastBand) northeastBand.hidden=true;
-      document.querySelector('.map-stage')?.append(legend);
-      legend.classList.remove('northeast-ranking-legend');
-      legend.style.display=region==='pernambuco'?'none':'grid';
-    }
+    if(nationalRankingBand) nationalRankingBand.append(legend);
+    legend.style.display=region==='pernambuco'?'none':'grid';
     if(typeof legend._renderRanking==='function') legend._renderRanking(region);
   }
   document.querySelectorAll('.map-footer .legend').forEach(item=>item.style.display=region==='pernambuco'?'flex':'none');
@@ -901,7 +894,8 @@ export function addMacroRegionLayer(map,geojson) {
   legend.innerHTML='<strong>Ranking · população quilombola</strong>'+
     regionRank.map((item,index)=>'<span class="ranking-row"><b class="ranking-position">'+(index+1)+'</b><i style="background:'+regionColors[item.name]+'"></i><span class="ranking-name">'+item.name+'</span><strong class="ranking-value">'+formatPeople(item.quilombolaTotal)+'</strong></span>').join('')+
     '<small>Grandes Regiões · Pessoas · Censo 2022 · SIDRA 9578</small>';
-  document.querySelector('.map-stage').append(legend);
+  const nationalRankingBand=document.querySelector('#national-ranking-band');
+  if(nationalRankingBand) nationalRankingBand.append(legend);
   map.on('click','grandes-regioes-fill',event=>{
     const feature=event.features?.[0];if(!feature)return;
     const p=feature.properties;
@@ -925,6 +919,8 @@ export function setBrazilMapMode(map,mode) {
   if(legend) legend.style.display=regions?'none':'grid';
   const macroLegend=document.querySelector('#macroregion-map-legend');
   if(macroLegend) macroLegend.style.display=regions?'grid':'none';
+  const nationalRankingBand=document.querySelector('#national-ranking-band');
+  if(nationalRankingBand) nationalRankingBand.hidden=false;
   const hint=document.querySelector('#map-selection-hint');
   if(hint) hint.textContent=regions?'Selecione uma região para obter dados':'Selecione um estado ou distrito para obter dados';
 }

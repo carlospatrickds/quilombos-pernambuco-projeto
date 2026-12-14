@@ -1,7 +1,7 @@
 import { QUILOMBOLA_LOCALITIES_BY_MUNICIPALITY } from '../data/localidades-quilombolas-municipais-censo-2022.js';
 import { AGRESTE_COMMUNITY_COUNTS } from '../data/comunidades-agreste.js';
 import { MUNICIPAL_ARCHIVES } from './data.js?v=20261202-biblioteca-central-v12';
-import { AUDIOVISUAL_RECORDS } from '../data/biblioteca-audiovisual.js?v=20261202-onze-negras-v2';
+import { AUDIOVISUAL_RECORDS } from '../data/biblioteca-audiovisual.js?v=v230-pocos-cavalos-alias';
 
 const normalize = value => String(value || '')
   .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
@@ -56,7 +56,8 @@ function getCommunityRecords(municipalityCode, community) {
 
   AUDIOVISUAL_RECORDS.forEach(item => {
     if (String(item.municipalityCode || '') !== String(municipalityCode)) return;
-    if (!matchesCommunity([item.community, item.title], community.name)) return;
+    const audiovisualNames = [item.community, item.title, ...(item.communityAliases || [])];
+    if (!matchesCommunity(audiovisualNames, community.name)) return;
     records.push({
       kind: 'Registro audiovisual',
       title: item.title,

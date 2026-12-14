@@ -1,4 +1,4 @@
-import { AUDIOVISUAL_RECORDS } from "../data/biblioteca-audiovisual.js?v=20261202-onze-negras-v2";
+import { AUDIOVISUAL_RECORDS } from "../data/biblioteca-audiovisual.js?v=20261211-pocos-dos-cavalos-v1";
 
 const results = document.querySelector("#audiovisual-results");
 const count = document.querySelector("#audiovisual-count");

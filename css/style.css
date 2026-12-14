@@ -1318,17 +1318,17 @@ body::after{
 }
 
 
-/* v218 — faixa inferior exclusiva para o ranking dos estados do Nordeste */
-.northeast-ranking-band:not([hidden]) {
+/* v221 — ranking nacional abaixo do mapa, alternando entre regiões e estados. */
+.national-ranking-band:not([hidden]) {
   display:block;
   width:100%;
   box-sizing:border-box;
   margin:12px 0 0;
-  padding:14px 16px;
+  padding:16px 18px;
   background:#F0E7D7;
   border:1px solid rgba(61,37,0,.18);
 }
-.northeast-ranking-band .state-map-legend.northeast-ranking-legend {
+.national-ranking-band .state-map-legend.ranking-legend {
   position:static;
   inset:auto;
   display:grid;
@@ -1346,13 +1346,16 @@ body::after{
   box-shadow:none;
   backdrop-filter:none;
 }
-.northeast-ranking-band .state-map-legend.northeast-ranking-legend > strong,
-.northeast-ranking-band .state-map-legend.northeast-ranking-legend > small {
+.national-ranking-band .state-map-legend.ranking-legend > strong,
+.national-ranking-band .state-map-legend.ranking-legend > small {
   grid-column:1/-1;
 }
+.national-ranking-band .state-map-legend.ranking-legend .ranking-row {
+  min-width:0;
+}
 @media(max-width:720px) {
-  .northeast-ranking-band:not([hidden]) {padding:12px}
-  .northeast-ranking-band .state-map-legend.northeast-ranking-legend {
+  .national-ranking-band:not([hidden]) {padding:12px}
+  .national-ranking-band .state-map-legend.ranking-legend {
     grid-template-columns:repeat(2,minmax(0,1fr));
     gap:8px 12px;
   }
@@ -1390,5 +1393,16 @@ body::after{
     width: 100% !important;
     white-space: nowrap !important;
     text-align: center !important;
+  }
+}
+
+
+/* v220 — botão Ranking de comunidades 30% mais estreito somente fora do celular. */
+@media (min-width: 721px) {
+  .map-toolbar > .map-actions > .community-ranking-trigger {
+    flex: 0 0 127px;
+    width: 127px;
+    min-width: 112px;
+    max-width: 127px;
   }
 }

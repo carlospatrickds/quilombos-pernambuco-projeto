@@ -151,3 +151,7 @@ O GeoJSON da API de Malhas do IBGE fornece o atributo `codarea` (geocódigo), qu
 A documentação consolidada de escopo, fontes, metodologia, estado atual e regras de dados está em [docs/DOCUMENTACAO_ATLAS.md](docs/DOCUMENTACAO_ATLAS.md). O planejamento por fases, tarefas e critérios de aceite está em [ROADMAP.md](ROADMAP.md).
 
 Última consolidação documental: 24/11/2026.
+
+
+## v226 — Carrossel de Castainho
+As três fotografias de Castainho passam a ser exibidas em carrossel, uma por vez. Cada fotografia mantém sua legenda, ficha técnica e crédito individual no botão de consulta.
