@@ -1,4 +1,4 @@
-import { AUDIOVISUAL_RECORDS } from "../data/biblioteca-audiovisual.js?v=20261211-pocos-dos-cavalos-v1";
+import { AUDIOVISUAL_RECORDS } from "../data/biblioteca-audiovisual.js?v=20261217-guaribas-de-baixo-v1";
 
 const results = document.querySelector("#audiovisual-results");
 const count = document.querySelector("#audiovisual-count");
@@ -13,6 +13,13 @@ populateFilter(filters.community,AUDIOVISUAL_RECORDS.map(x=>x.community));
 populateFilter(filters.type,AUDIOVISUAL_RECORDS.map(x=>x.format));
 populateFilter(filters.year,AUDIOVISUAL_RECORDS.map(x=>x.year));
 populateFilter(filters.theme,AUDIOVISUAL_RECORDS.flatMap(x=>x.themes));
+const initialParams = new URLSearchParams(location.search);
+const requestedMunicipality = initialParams.get("municipio");
+const requestedCommunity = initialParams.get("comunidade");
+const requestedRecord = initialParams.get("registro");
+if (requestedMunicipality && [...filters.municipality.options].some(o=>o.value===requestedMunicipality)) filters.municipality.value=requestedMunicipality;
+if (requestedCommunity && [...filters.community.options].some(o=>o.value===requestedCommunity)) filters.community.value=requestedCommunity;
+if (requestedRecord) location.hash=encodeURIComponent(requestedRecord);
 function make(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined&&text!==null)n.textContent=text;return n;}
 function addLink(parent,href,label,cls=""){const a=document.createElement("a");a.href=href;a.textContent=label;if(cls)a.className=cls;a.target="_blank";a.rel="noopener noreferrer";parent.append(a);return a;}
 function addField(parent,label,value){if(value===null||value===undefined||value===""||(Array.isArray(value)&&!value.length))return;const row=make("div","audiovisual-detail-row");row.append(make("dt","",label),make("dd","",Array.isArray(value)?value.join(", "):String(value)));parent.append(row);}

@@ -571,8 +571,42 @@ export function openMunicipality(feature) {
   const hasResearchCommunities = Number(agresteRecord?.count || 0) > 0;
   const hasArchiveRecords = (MUNICIPAL_ARCHIVES[id] || []).length > 0;
   const normalizePlace = value => String(value || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLocaleLowerCase('pt-BR').trim();
+  // Comunidades que já possuem registros cadastrados na Biblioteca Visual.
+  // O atalho municipal abre o acervo visual já filtrado para a comunidade correspondente.
+  const visualCommunityRoutes = [
+    { municipality: 'Garanhuns', community: 'Castainho' },
+    { municipality: 'Lagoa Grande', community: 'Lambedor' },
+    { municipality: 'Olinda', community: 'Nação Xambá' },
+    { municipality: 'Sertânia', community: 'Riacho dos Porcos' },
+    { municipality: 'Goiana', community: 'Catucá' }
+  ];
+  const visualRoute = visualCommunityRoutes.find(item => normalizePlace(item.municipality) === normalizePlace(name));
+  const visualLibraryLink = archiveSection.querySelector('.archive-visual-library-link');
+  if (visualLibraryLink) {
+    if (visualRoute) {
+      const params = new URLSearchParams({ municipio: visualRoute.municipality, comunidade: visualRoute.community });
+      visualLibraryLink.href = 'biblioteca.html?' + params.toString() + '#acervos-comunidades';
+      visualLibraryLink.hidden = false;
+    } else {
+      visualLibraryLink.href = 'biblioteca.html';
+      visualLibraryLink.hidden = true;
+    }
+  }
   const audiovisualRecords = AUDIOVISUAL_RECORDS.filter(record => Boolean(record.community) && (record.municipalityCode ? String(record.municipalityCode) === id : normalizePlace(record.municipality) === normalizePlace(name)));
   const hasAudiovisualRecords = audiovisualRecords.length > 0;
+  // O atalho audiovisual abre a comunidade e o registro correspondente, sem reiniciar o carrossel.
+  const audiovisualLibraryLink = archiveSection.querySelector('.archive-audiovisual-library-link');
+  if (audiovisualLibraryLink) {
+    if (hasAudiovisualRecords) {
+      const targetRecord = audiovisualRecords[0];
+      const params = new URLSearchParams({ municipio: targetRecord.municipality, comunidade: targetRecord.community, registro: targetRecord.id });
+      audiovisualLibraryLink.href = 'biblioteca-audiovisual.html?' + params.toString() + '#' + encodeURIComponent(targetRecord.id);
+      audiovisualLibraryLink.hidden = false;
+    } else {
+      audiovisualLibraryLink.href = 'biblioteca-audiovisual.html';
+      audiovisualLibraryLink.hidden = true;
+    }
+  }
   const hasCommunityPresence = hasCensusCommunities || hasResearchCommunities || hasArchiveRecords || hasAudiovisualRecords;
   archiveSection.hidden = !hasCommunityPresence;
   $('#gallery').replaceChildren();

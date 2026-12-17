@@ -3,7 +3,7 @@
 **Identificador:** BASE-QUILOMBOLA-PE-01  
 **Versão:** 0.3 — extração nominal do CSV vetorial estadual e conciliação por códigos  
 **Data de início:** 27/11/2026  
-**Responsável pelo projeto:** Atlas Territorial Quilombos de Pernambuco  
+**Responsável pelo projeto:** Atlas Territorial Quilombolas em Pernambuco  
 **Situação:** quantitativos e registros nominais do CSV estadual conferidos por códigos; validação das geometrias SHP e revisão espacial dos pontos pendentes.
 
 ## 1. Objetivo

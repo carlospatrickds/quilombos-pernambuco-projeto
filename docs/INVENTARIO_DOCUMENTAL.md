@@ -1,4 +1,4 @@
-# Inventário documental — Biblioteca do Atlas Territorial Quilombos de Pernambuco
+# Inventário documental — Biblioteca do Atlas Territorial Quilombolas em Pernambuco
 
 **Versão:** 1.0  
 **Data da conferência:** 27/11/2026  

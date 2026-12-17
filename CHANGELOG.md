@@ -1553,3 +1553,8 @@ As três fotografias de Castainho passam a ser exibidas em carrossel, uma por ve
 - Adicionados aliases nominais explícitos ao registro audiovisual de Itacuruba; o vínculo continua condicionado ao código municipal IBGE `2607406`.
 - O ranking municipal passa a considerar os aliases do registro audiovisual ao verificar materiais catalogados, permitindo exibir o indicador verde e o link para a Biblioteca Audiovisual em Poço dos Cavalos.
 - Nenhum quantitativo, denominação original do IBGE ou dado de delimitação territorial foi alterado.
+
+
+## v240 — Registro audiovisual de Guaribas de Baixo
+- Incluído o curta-metragem “Memórias do Quilombo Guaribas de Baixo”, de AFABE Bezerros, com os créditos, data, duração, descrição e referência informados na fonte.
+- Atualizada a versão exibida no rodapé para v240.

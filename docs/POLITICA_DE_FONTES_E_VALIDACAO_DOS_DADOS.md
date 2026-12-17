@@ -3,7 +3,7 @@
 **Identificador:** GOV-DADOS-01  
 **Versão:** 1.0  
 **Aprovada para aplicação no projeto:** 27/11/2026  
-**Escopo:** Atlas Territorial Quilombos de Pernambuco, suas páginas, mapas, painéis, camadas, bibliotecas e bases auxiliares.
+**Escopo:** Atlas Territorial Quilombolas em Pernambuco, suas páginas, mapas, painéis, camadas, bibliotecas e bases auxiliares.
 
 ## 1. Finalidade e caráter obrigatório
 

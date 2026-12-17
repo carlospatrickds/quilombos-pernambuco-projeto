@@ -1,4 +1,4 @@
-# Roadmap — Atlas Territorial Quilombos de Pernambuco
+# Roadmap — Atlas Territorial Quilombolas em Pernambuco
 
 **Versão:** 1.0  
 **Atualizado em:** 25/11/2026  

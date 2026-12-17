@@ -1,4 +1,4 @@
-# Documentação de continuidade — Atlas Territorial Quilombos de Pernambuco
+# Documentação de continuidade — Atlas Territorial Quilombolas em Pernambuco
 
 **Versão:** 1.0  
 **Data de atualização:** 24/11/2026  

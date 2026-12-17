@@ -267,6 +267,11 @@
   const themes=[...new Set(records.flatMap(el=>el.dataset.visualTheme.split(";").map(v=>v.trim()).filter(Boolean)))];
   fillOptions(filterTheme,themes);
 
+  // Permite abrir a Biblioteca Visual diretamente a partir do painel municipal,
+  // com município e comunidade previamente selecionados.
+  const incomingParams = new URLSearchParams(window.location.search);
+  const requestedMunicipality = incomingParams.get("municipio") || "";
+  const requestedCommunity = incomingParams.get("comunidade") || "";
   const normalize=value=>String(value||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLocaleLowerCase("pt-BR");
   const applyFilters=()=>{
     const municipality=filterMunicipality?.value||"";
@@ -295,6 +300,13 @@
     if(other)other.hidden=!records.some(el=>el.id==="foto-censo-quilombola"&&!el.hidden);
     if(countLabel)countLabel.textContent=visible+ (visible===1?" fotografia ou referência":" fotografias e referências");
   };
+  const findOptionValue=(select,requested)=>{
+    if(!select||!requested)return "";
+    const wanted=normalize(requested);
+    return [...select.options].find(option=>normalize(option.value)===wanted)?.value||"";
+  };
+  if(filterMunicipality)filterMunicipality.value=findOptionValue(filterMunicipality,requestedMunicipality);
+  if(filterCommunity)filterCommunity.value=findOptionValue(filterCommunity,requestedCommunity);
   [filterMunicipality,filterCommunity,filterCollection,filterType,filterYear,filterTheme].forEach(el=>el?.addEventListener("change",applyFilters));
   filterSearch?.addEventListener("input",applyFilters);
   clearButton?.addEventListener("click",()=>{
@@ -303,4 +315,7 @@
     applyFilters();
   });
   applyFilters();
+  if(requestedCommunity && collection){
+    requestAnimationFrame(()=>collection.scrollIntoView({behavior:"smooth",block:"start"}));
+  }
 })();

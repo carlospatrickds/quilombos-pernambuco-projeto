@@ -22,7 +22,7 @@
 - Mantém os relatórios por município e por comunidade e preserva a seleção de comunidades.
 - Situação: candidata para teste local; não publicada no GitHub.
 
-# Versionamento — Atlas Territorial Quilombos de Pernambuco
+# Versionamento — Atlas Territorial Quilombolas em Pernambuco
 
 ## Política
 - MAJOR: mudanças estruturais incompatíveis ou reformulação ampla.
