@@ -563,14 +563,29 @@ export function openMunicipality(feature) {
       '). Esse quantitativo tem origem e metodologia próprias e não deve ser somado aos números do Censo 2022.';
     $('#communities-copy').insertAdjacentElement('afterend', academicNote);
   }
+  const normalizePlace = value => String(value || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLocaleLowerCase('pt-BR').trim();
   $('#history-copy').textContent = agresteRecord
     ? 'As informações históricas das comunidades vinculadas a este município ainda não estão disponíveis. Conteúdo em levantamento documental.'
     : (data.history || DATA_STATUS.history);
+
+  // Memória comunitária de Poço dos Cavalos (Itacuruba-PE).
+  content.querySelectorAll('.community-memory-note').forEach(node => node.remove());
+  if (normalizePlace(name) === 'itacuruba' || String(id) === '2607406') {
+    const memory = document.createElement('section');
+    memory.className = 'community-memory-note';
+    memory.innerHTML = `
+      <p class="community-memory-eyebrow">HISTÓRIA E MEMÓRIA · POÇO DOS CAVALOS</p>
+      <h3>Origem do nome</h3>
+      <p>Segundo os relatos transmitidos pelos antepassados, o nome Poço dos Cavalos surgiu da existência de uma grande lagoa que nunca secava. Durante os períodos de estiagem, moradores das áreas ribeirinhas levavam seus animais até aquele local para beber água. Essa memória revela a importância dos recursos naturais na organização da vida e na relação histórica da população com o território.</p>
+      <p class="community-memory-more"><strong>Conheça mais no e-book:</strong> <em>Quilombos remanescentes em Pernambuco — história, memória, identidade e resistência.</em> <span class="community-memory-placeholder">Link do e-book a ser disponibilizado.</span></p>
+      <p class="community-memory-video"><a href="biblioteca-audiovisual.html?municipio=Itacuruba&amp;comunidade=Quilombo+de+Po%C3%A7os+dos+Cavalos" target="_blank" rel="noopener noreferrer">Conheça também o registro audiovisual da comunidade na Biblioteca Audiovisual ↗</a></p>
+    `;
+    $('#history-copy').insertAdjacentElement('afterend', memory);
+  }
   const archiveSection = $('#municipal-archive-section');
   const hasCensusCommunities = Number(censusCommunities?.communitiesDeclared || 0) > 0;
   const hasResearchCommunities = Number(agresteRecord?.count || 0) > 0;
   const hasArchiveRecords = (MUNICIPAL_ARCHIVES[id] || []).length > 0;
-  const normalizePlace = value => String(value || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLocaleLowerCase('pt-BR').trim();
   // Comunidades que já possuem registros cadastrados na Biblioteca Visual.
   // O atalho municipal abre o acervo visual já filtrado para a comunidade correspondente.
   const visualCommunityRoutes = [

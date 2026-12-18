@@ -119,16 +119,11 @@ function createModal() {
         <label class="community-ranking-search"><span aria-hidden="true">⌕</span><input type="search" id="community-ranking-search" placeholder="Buscar município ou comunidade" autocomplete="off"></label>
         <span id="community-ranking-total" class="community-ranking-total"></span>
       </div>
-      <div class="community-ranking-legend">
-        <span><i class="community-record-dot"></i> Verde: possui registro na Biblioteca Visual ou Audiovisual do Atlas.</span>
-        <span><i class="community-tq-dot"></i> Vermelho: possui localidade associada a Território Quilombola oficialmente delimitado pelo IBGE (Censo 2022).</span>
-        <span><i class="community-no-record-dot"></i> Cinza: nenhum dos dois indicadores identificados.</span>
-      </div>
       <div id="community-ranking-list" class="community-ranking-list" aria-live="polite"></div>
       <footer class="community-ranking-footer">
         <p><strong>Fontes IBGE:</strong> Censo Demográfico 2022 — <em>Tabela de resultado 2 – Territórios Quilombolas oficialmente delimitados, Comunidades Quilombolas declaradas e associadas a localidades quilombolas e Localidades Quilombolas, segundo os Municípios – Brasil – 2022</em>; <em>Tabela de resultado 3 – Localidades quilombolas, segundo os Territórios Quilombolas – Brasil – 2022</em>; <em>Apêndice 1 – Localidades quilombolas, segundo os Municípios – Brasil – 2022</em>; e <em>Apêndice 2 – Localidades quilombolas, segundo os Territórios Quilombolas oficialmente delimitados – Brasil – 2022</em>. <a href="${IBGE_LOCALIDADES_URL}" target="_blank" rel="noopener noreferrer">Consultar a publicação e os arquivos originais no IBGE</a>.</p>
         <p>O indicador vermelho identifica vínculo entre localidades e Territórios Quilombolas oficialmente delimitados na base do IBGE de 2022. Não representa certificação pela Fundação Cultural Palmares, titulação ou conclusão da regularização fundiária.</p>
-        <p>O indicador verde representa a existência de registro catalogado na Biblioteca Visual ou Audiovisual do Atlas. A ausência de indicador significa apenas que nenhum dos dois critérios foi identificado nesta visualização.</p>
+        <p>As três bolinhas exibidas junto a cada comunidade identificam, ao passar o mouse ou receber foco, a existência de registros audiovisuais, visuais e de história e memória. A ausência de conteúdo ativo indica apenas que ainda não há registro daquele tipo catalogado para a comunidade.</p>
         <p>Para os quantitativos municipais identificados como levantamento acadêmico, mantém-se a referência ao levantamento da UFPE (2022/2023, publicado em 2024), conforme a identificação apresentada em cada município.</p>
       </footer>
     </section>`;
@@ -250,12 +245,43 @@ export function initCommunityRanking(getFeatures) {
           const item = document.createElement('article');
           item.className = 'community-ranking-community';
           const communityName = document.createElement('strong');
+          communityName.className = 'community-ranking-community-name';
           communityName.textContent = community.name || 'Denominação não informada';
+          const records = getCommunityRecords(row.code, community);
+          const normalizedCommunityName = normalize(community.name);
+          const hasAudiovisual = records.some(record => record.kind === 'Registro audiovisual');
+          const hasVisual = records.some(record => record.kind === 'Registro visual');
+          // História e memória só é sinalizada quando há conteúdo editorial específico cadastrado.
+          const hasHistory = normalizedCommunityName === normalize('Poço dos Cavalos') && row.code === '2607406';
+          const indicators = [
+            { label: 'Registro audiovisual', active: hasAudiovisual, color: '#6f9664', halo: 'rgba(111,150,100,.18)' },
+            { label: 'Registro visual', active: hasVisual, color: '#b86f4b', halo: 'rgba(184,111,75,.18)' },
+            { label: 'História e memória', active: hasHistory, color: '#783f32', halo: 'rgba(120,63,50,.16)' }
+          ];
+          indicators.forEach(indicatorInfo => {
+            const dot = document.createElement('span');
+            dot.className = 'community-ranking-content-dot' + (indicatorInfo.active ? ' is-active' : ' is-inactive');
+            const state = indicatorInfo.active ? 'Há registro' : 'Sem registro';
+            const tooltip = indicatorInfo.label + ': ' + state + ' para ' + (community.name || 'esta comunidade');
+            dot.setAttribute('role', 'img');
+            dot.setAttribute('aria-label', tooltip);
+            dot.setAttribute('data-tooltip', tooltip);
+            dot.setAttribute('tabindex', '0');
+            dot.title = tooltip;
+            Object.assign(dot.style, {
+              display: 'inline-block', width: '9px', height: '9px', minWidth: '9px',
+              marginLeft: '6px', borderRadius: '50%', verticalAlign: 'middle',
+              backgroundColor: indicatorInfo.active ? indicatorInfo.color : '#d8d0c4',
+              opacity: indicatorInfo.active ? '1' : '.42',
+              boxShadow: indicatorInfo.active ? '0 0 0 2px ' + indicatorInfo.halo : 'none',
+              cursor: 'help'
+            });
+            communityName.append(dot);
+          });
           const meta = document.createElement('small');
           meta.textContent = 'Código IBGE: ' + community.id + ' · ' +
             format(Number(community.localities || 0)) +
             (Number(community.localities || 0) === 1 ? ' localidade' : ' localidades');
-          const records = getCommunityRecords(row.code, community);
           const status = document.createElement('div');
           status.className = 'community-ranking-record-status ' + (records.length ? 'has-record' : 'no-record');
           const statusText = document.createElement('span');

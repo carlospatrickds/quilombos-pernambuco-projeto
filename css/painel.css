@@ -739,3 +739,14 @@ body.territory-visual-open{overflow:hidden}
 .municipality-report-action:hover,.municipality-report-action:focus-visible{background:#E9DDCB;border-color:#A85D43;outline:2px solid rgba(214,106,50,.28);outline-offset:2px}
 .municipality-report-action span:first-child{font-size:19px}
 .municipality-report-action span:nth-child(2){flex:1}
+
+
+/* Nota de história e memória comunitária */
+.community-memory-note{margin:1rem 0 1.25rem;padding:1rem 1.1rem;border:1px solid rgba(120,63,50,.24);background:rgba(239,230,211,.42);border-radius:3px;color:inherit}
+.community-memory-note .community-memory-eyebrow{margin:0 0 .45rem;color:#687257;font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.community-memory-note h3{margin:.1rem 0 .55rem;font-family:Fraunces,Georgia,serif;font-size:1.25rem;font-weight:500;color:#3d2500}
+.community-memory-note p{line-height:1.65}
+.community-memory-note .community-memory-more{margin:.85rem 0 .5rem}
+.community-memory-placeholder{display:block;margin-top:.25rem;color:#756d60;font-size:.88rem;font-style:italic}
+.community-memory-video{margin:.65rem 0 0}
+.community-memory-video a{color:#783f32;font-weight:600;text-decoration:underline;text-underline-offset:3px}

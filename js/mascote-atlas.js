@@ -94,7 +94,7 @@
   let municipalitySpeechStage = 0;
 
   window.addEventListener('atlas:map-item-selected', (event) => {
-    const { kind, name, view, hasCommunity, hasQuilombolaPopulation, code } = event.detail || {};
+    const { kind, name, view, hasCommunity, hasQuilombolaPopulation, code, communityName } = event.detail || {};
     if (!name) return;
 
     if (kind === 'state' && activeTerritorialScale === 'nordeste') {
@@ -106,6 +106,12 @@
     } else if (kind === 'macroregion' && activeTerritorialScale === 'brasil') {
       speakTerritory(name.toLocaleUpperCase('pt-BR'), 'Região selecionada no Brasil.', 'idle');
     } else if (kind === 'municipality' && activeTerritorialScale === 'pernambuco') {
+      if (communityName) {
+        speakTerritory(communityName, `${communityName} fica em ${name}! Veja mais dados do Censo 2022 para esse município.`, 'wave');
+        lastMunicipalityCode = String(code || name);
+        municipalitySpeechStage = 1;
+        return;
+      }
       const municipalityKey = String(code || name);
       const hasIdentifiedCommunity = hasCommunity === true;
       const hasPopulation = hasQuilombolaPopulation === true;

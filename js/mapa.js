@@ -7,6 +7,8 @@ import { MESOREGION_QUILOMBOLA_2022 } from '../data/populacao-quilombola-mesorre
 import { getAgresteMunicipalityCommunityCount } from '../data/comunidades-agreste.js';
 import { QUILOMBOLA_LOCALITIES_BY_MUNICIPALITY } from '../data/localidades-quilombolas-municipais-censo-2022.js';
 import { QUILOMBOLA_2022 } from '../data/populacao-quilombola-censo-2022.js';
+import { MUNICIPAL_ARCHIVES } from './data.js?v=20261202-biblioteca-central-v12';
+import { AUDIOVISUAL_RECORDS } from '../data/biblioteca-audiovisual.js?v=v230-pocos-cavalos-alias';
 
 const SOURCE_ID = 'municipios-pe';
 const FILL_ID = 'municipios-fill-3d';
@@ -449,6 +451,8 @@ function getFeatureByName(geojson, value) {
 export function bindMapInteractions(map, geojson, options = {}) {
   let selectedId = null;
   let selectedIds = [];
+  let selectedCommunitySearch = null;
+  let selectedCommunityMunicipalityId = null;
   let hoveredId = null;
   let hoverPopup = null;
   let lastTouchKey = null;
@@ -467,8 +471,10 @@ export function bindMapInteractions(map, geojson, options = {}) {
     return geojson.features.find(item=>String(item.properties?._app_id??item.id??'')===code)||null;
   }
 
-  function selectFeature(feature, forceMunicipality=false) {
+  function selectFeature(feature, forceMunicipality=false, searchedCommunityName=null) {
     const sourceFeature=resolveMunicipality(feature)||feature;
+    selectedCommunitySearch = searchedCommunityName || null;
+    selectedCommunityMunicipalityId = searchedCommunityName ? String(sourceFeature.properties?._app_id || sourceFeature.id || '') : null;
     const mode=forceMunicipality?'municipios':getMode();
     if(mode==='subregioes'){
       const region=sourceFeature.properties?._mesoregion;
@@ -492,6 +498,7 @@ export function bindMapInteractions(map, geojson, options = {}) {
         code: id,
         hasCommunity: Number.isFinite(communityCount) && communityCount > 0,
         hasQuilombolaPopulation: Number.isFinite(quilombolaPopulation) && quilombolaPopulation > 0,
+        communityName: searchedCommunityName || null,
         view: activeAtlasMapView
       }
     }));
@@ -501,6 +508,41 @@ export function bindMapInteractions(map, geojson, options = {}) {
     selectedId=id;
     map.setFeatureState({source:SOURCE_ID,id},{selected:true});
     openMunicipality(sourceFeature);
+  }
+
+  const normalizeCommunityLabel = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').replace(/^(comunidade quilombola|comunidade|quilombo de|quilombo)\s+/,'').replace(/[^a-z0-9]+/g,' ').trim();
+  function communityHasName(names, communityName) {
+    const target = normalizeCommunityLabel(communityName);
+    return Boolean(target) && names.filter(Boolean).some(value => {
+      const candidate = normalizeCommunityLabel(value);
+      return candidate === target || (candidate.length >= 7 && target.length >= 7 && (candidate.includes(target) || target.includes(candidate)));
+    });
+  }
+  function getCommunityIndicators(municipalityCode, communityName) {
+    const archives = MUNICIPAL_ARCHIVES[String(municipalityCode)] || [];
+    const visual = archives.some(item => item.type === 'photograph' && communityHasName([item.communityName,item.communityGroup,item.title],communityName));
+    const audiovisual = AUDIOVISUAL_RECORDS.some(item => String(item.municipalityCode || '') === String(municipalityCode) && communityHasName([item.community,item.title,...(item.communityAliases || [])],communityName));
+    const normalized = normalizeCommunityLabel(communityName);
+    const history = String(municipalityCode) === '2607406' && normalized.includes('poco dos cavalos');
+    return { audiovisual, visual, history };
+  }
+  function appendCommunityIndicatorDots(host, indicators) {
+    const dots = document.createElement('span');
+    dots.className = 'atlas-community-indicator-dots';
+    [
+      ['audiovisual','Registro audiovisual','#587447'],
+      ['visual','Registro visual','#B8793D'],
+      ['history','História e memória','#783F32']
+    ].forEach(([key,label,color]) => {
+      const dot = document.createElement('i');
+      dot.className = 'atlas-community-indicator-dot ' + (indicators[key] ? 'is-available' : 'is-unavailable');
+      dot.style.setProperty('--indicator-color',color);
+      dot.setAttribute('role','img');
+      dot.setAttribute('aria-label',label + (indicators[key] ? ': disponível' : ': ainda não catalogado'));
+      dot.title = label + (indicators[key] ? '' : ' — ainda não catalogado');
+      dots.append(dot);
+    });
+    host.append(dots);
   }
 
   function getTooltipParts(feature, forceMunicipality=false) {
@@ -519,6 +561,16 @@ export function bindMapInteractions(map, geojson, options = {}) {
     const title=document.createElement('strong');
     title.textContent=name;
     content.append(title);
+    const featureCode = String(feature?.properties?._app_id || feature?.properties?._app_code || feature?.id || '');
+    if (selectedCommunitySearch && selectedCommunityMunicipalityId === featureCode) {
+      const communityLabel = document.createElement('div');
+      communityLabel.className = 'atlas-community-tooltip-label';
+      const communityName = document.createElement('strong');
+      communityName.textContent = selectedCommunitySearch;
+      communityLabel.append(communityName);
+      appendCommunityIndicatorDots(communityLabel,getCommunityIndicators(featureCode,selectedCommunitySearch));
+      content.append(communityLabel);
+    }
     if(isMunicipality&&isCommunityLayerEnabled()&&Number.isFinite(count)){
       const quantity=document.createElement('span');
       quantity.textContent=count+' comunidades · '+source;
@@ -634,7 +686,7 @@ export function bindMapInteractions(map, geojson, options = {}) {
     if(match.kind==='community'){
       search.value=match.name;
       options.onCommunitySearchSelect?.(match.feature,match.name);
-      selectFeature(match.feature,true);
+      selectFeature(match.feature,true,match.name);
     } else {
       search.value=match.feature.properties._app_name;
       selectFeature(match.feature,true);
@@ -663,10 +715,12 @@ export function bindMapInteractions(map, geojson, options = {}) {
     if(!matches.length){const empty=document.createElement('div');empty.className='search-empty';empty.textContent='Nenhum município ou comunidade encontrado.';suggestions.append(empty);}
     matches.forEach(match=>{
       const btn=document.createElement('button');btn.type='button';btn.className='search-suggestion';btn.setAttribute('role','option');
-      const name=document.createElement('span');name.textContent=match.name;
+      const name=document.createElement('span');name.className='search-suggestion-name';name.textContent=match.name;
       const detail=document.createElement('small');
       detail.textContent=match.kind==='community'?'Comunidade quilombola · '+match.municipality:'Município · Código IBGE: '+match.feature.properties._app_code;
-      btn.append(name,detail);btn.addEventListener('click',()=>chooseSearchMatch(match));
+      btn.append(name,detail);
+      if (match.kind === 'community') appendCommunityIndicatorDots(btn,getCommunityIndicators(String(match.feature.properties._app_id || match.feature.id || ''),match.name));
+      btn.addEventListener('click',()=>chooseSearchMatch(match));
       suggestions.append(btn);
     });
     suggestions.hidden=false;

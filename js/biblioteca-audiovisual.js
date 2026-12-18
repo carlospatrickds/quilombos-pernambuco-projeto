@@ -1,4 +1,4 @@
-import { AUDIOVISUAL_RECORDS } from "../data/biblioteca-audiovisual.js?v=20261217-guaribas-de-baixo-v1";
+import { AUDIOVISUAL_RECORDS } from "../data/biblioteca-audiovisual.js?v=20261218-leitao-carapuca-v1";
 
 const results = document.querySelector("#audiovisual-results");
 const count = document.querySelector("#audiovisual-count");
