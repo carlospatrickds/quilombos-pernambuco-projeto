@@ -340,5 +340,40 @@ export const AUDIOVISUAL_RECORDS = [
     sourceUrl: "https://www.youtube.com/watch?v=MZBNtad8zYA",
     status: "Registro catalogado",
     imageCredit: "Miniatura oficial do vídeo, disponibilizada pelo YouTube."
+  },
+
+  {
+    id: "conceicao-das-crioulas-vestigios-de-quilombo-1996",
+    title: "Conceição das Crioulas - Vestígios de Quilombo - 1996",
+    community: "Diversas comunidades quilombolas de Pernambuco",
+    municipality: "Pernambuco",
+    municipalityCode: null,
+    state: "Pernambuco",
+    year: 1996,
+    publicationDate: "25 de agosto de 2020",
+    format: "Documentário",
+    duration: null,
+    durationSeconds: null,
+    platform: "YouTube",
+    videoId: "ptn5XhV2tmA",
+    url: "https://www.youtube.com/watch?v=ptn5XhV2tmA",
+    thumbnail: "https://i.ytimg.com/vi/ptn5XhV2tmA/hqdefault.jpg",
+    channel: "TV VIVA",
+    production: "TV VIVA · A Sua Imagem/CCLF",
+    direction: "Silvio Tendler",
+    executiveProduction: null,
+    coordination: null,
+    photography: "Nilton Pereira",
+    editing: "Gilson Martins",
+    individualCredits: "Direção: Silvio Tendler. Edição: Gilson Martins. Fotografia: Nilton Pereira. Produção: Liz Ramos e Myriam Brasileiro. Realização: TV VIVA · A Sua Imagem/CCLF.",
+    participants: [],
+    description: "Documentário sobre as origens e heranças, identidades e crenças, raízes e herdeiros da terra. Apresenta moradores de comunidades negras remanescentes de quilombos de Pernambuco, incluindo Conceição das Crioulas, Castainho, Livramento, Gado Bravo e Imbé, além de outras comunidades espalhadas pelo Brasil. O vídeo foi publicado no canal TV VIVA em 25 de agosto de 2020; 1996 é o ano indicado no título da obra.",
+    themes: ["História e memória quilombola", "Origens e ancestralidade", "Identidade e crenças", "Território e herança da terra", "Comunidades quilombolas de Pernambuco"],
+    reference: "TV VIVA. Conceição das Crioulas - Vestígios de Quilombo - 1996. YouTube, 25 ago. 2020. Direção: Silvio Tendler; edição: Gilson Martins; fotografia: Nilton Pereira; produção: Liz Ramos e Myriam Brasileiro; realização: TV VIVA · A Sua Imagem/CCLF. Disponível em: https://www.youtube.com/watch?v=ptn5XhV2tmA. Acesso em: 22 dez. 2026.",
+    source: "TV VIVA · YouTube",
+    sourceUrl: "https://www.youtube.com/watch?v=ptn5XhV2tmA",
+    status: "Registro catalogado",
+    imageCredit: "Miniatura oficial do vídeo, disponibilizada pelo YouTube."
   }
+
 ];
