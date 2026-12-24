@@ -202,7 +202,7 @@ async function generateRecognitionGuidePDF(){
   const content=main.innerHTML;
   const base=new URL('.',location.href).href;
   popup.document.open();
-  popup.document.write(`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Guia de reconhecimentos quilombolas — Atlas de Pernambuco</title><base href="${base}"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/reconhecimentos.css"><style>
+  popup.document.write(`<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Guia de reconhecimentos quilombolas — Atlas de Pernambuco</title><base href="${base}"><link rel="stylesheet" href="css/fontes.css?v=v260"><link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/reconhecimentos.css"><style>
 html,body{width:100%;min-width:0;margin:0!important;padding:0!important;background:#fff!important;color:#292B28;overflow:visible!important}
 *{box-sizing:border-box}
 .app-shell{width:100%!important;max-width:none!important;min-height:0!important;margin:0!important;padding:0!important;background:#fff!important;background-image:none!important}

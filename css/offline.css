@@ -1,0 +1,13 @@
+/* v260 — avisos de conexão */
+.atlas-conexao{position:fixed;z-index:1400;left:calc(clamp(42px,8.4vw,72px) + 14px);bottom:18px;width:min(430px,calc(100vw - clamp(42px,8.4vw,72px) - 122px));display:flex;gap:12px;align-items:flex-start;padding:14px 14px 14px 16px;background:#FBF8F1;color:#3D2500;border:1px solid rgba(61,37,0,.22);border-left:5px solid #783F32;border-radius:8px;box-shadow:0 10px 30px rgba(61,37,0,.2);font:14px/1.45 var(--font-interface,"DM Sans",sans-serif)}
+.atlas-conexao.conectado{border-left-color:#5F6B45}
+.atlas-conexao>div{flex:1;min-width:0}
+.atlas-conexao strong{display:block;font-size:15px}
+.atlas-conexao p{margin:4px 0 0}
+.atlas-conexao button{flex:none;width:32px;height:32px;border:0;background:transparent;color:#783F32;font-size:22px;line-height:1;cursor:pointer}
+.video-sem-internet{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:20px;text-align:center;color:#FBF8F1;font-family:var(--font-interface,"DM Sans",sans-serif)}
+.video-sem-internet strong{font-size:18px}
+.video-sem-internet p{margin:0;max-width:42ch;font-size:14px;line-height:1.5;color:#E9DDCB}
+@media print{.atlas-conexao{display:none!important}}
+/* No celular o aviso fica no alto, para não disputar espaço com o balão da Zundara. */
+@media(max-width:700px){.atlas-conexao{bottom:auto;top:76px;left:calc(clamp(42px,8.4vw,72px) + 8px);width:auto;right:8px}}

@@ -1,3 +1,12 @@
+## v260 — Atlas sem internet (24/12/2026)
+- Depois de aberto uma vez com conexão, o Atlas guarda uma cópia no aparelho: mapas, dados, busca, histórias, relatórios e Zundara funcionam sem internet.
+- Um aviso aparece quando não há conexão e explica as limitações. No lugar dos vídeos, que ficam no YouTube, há uma explicação.
+- O programa do mapa (MapLibre GL 4.7.1) e as letras (DM Sans e Fraunces) passam a ficar no próprio site.
+- Ao publicar uma versão nova, mude `VERSAO` em `sw.js` e inclua na lista `ARQUIVOS` qualquer arquivo novo.
+- Arquivos novos: `sw.js`, `js/offline.js`, `css/offline.css`, `css/fontes.css`, a pasta `assets/maplibre` e as letras em `assets/fontes`.
+- Arquivos alterados: todas as páginas `.html`, `js/biblioteca-audiovisual.js`, `js/relatorios.js`, `js/roteiro-zundara.js`.
+- Base: v259.
+
 ## v259 — Ícone no cabeçalho e atalho no celular (24/12/2026)
 - O ícone Roda de quilombo substitui a letra Q no cabeçalho de todas as páginas.
 - O Atlas pode ser adicionado à tela inicial do celular ou à área de trabalho, com nome curto "Quilombos PE" e ícone próprio.

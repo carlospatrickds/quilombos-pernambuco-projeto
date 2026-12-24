@@ -34,12 +34,23 @@ function renderTechnicalSpecification(item){
  if(item.qrCode){const qrSection=make("div","audiovisual-qr-section");qrSection.append(make("h4","","QR Code para o e-book"),make("p","","Aponte a câmera do celular para acessar a reportagem original no YouTube."));const qr=document.createElement("img");qr.className="audiovisual-qr-code";qr.src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data="+encodeURIComponent(item.url);qr.alt="QR Code que direciona à reportagem original";qr.loading="lazy";qrSection.append(qr);addLink(qrSection,item.url,"Abrir reportagem original","audiovisual-qr-link");panel.append(qrSection);}
  const ref=make("p","audiovisual-reference");ref.append(make("strong","","Referência audiovisual: "),document.createTextNode(item.reference));panel.append(ref);return panel;
 }
+// Os vídeos ficam no YouTube. Sem internet, o espaço do vídeo explica essa limitação.
+function fillPlayer(player,item){
+ player.replaceChildren();player.dataset.videoId=item.videoId;
+ if(window.atlasSemInternet?.()){
+  const notice=make("div","video-sem-internet");
+  notice.append(make("strong","","Este vídeo precisa de internet"),make("p","","Ele fica no YouTube e não é guardado no aparelho. A descrição e a ficha técnica continuam disponíveis aqui. Quando a conexão voltar, o vídeo aparece neste espaço."));
+  player.append(notice);return;
+ }
+ const iframe=document.createElement("iframe");
+ iframe.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(item.videoId)+"?rel=0";iframe.title="Player oficial do YouTube: "+item.title;iframe.loading="lazy";iframe.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";iframe.referrerPolicy="strict-origin-when-cross-origin";iframe.allowFullscreen=true;player.append(iframe);
+}
 function renderActive(){
  const item=visibleRecords[activeIndex];results.replaceChildren();
  if(!item){results.append(make("div","audiovisual-empty","Nenhuma produção corresponde aos filtros selecionados."));return;}
  const card=make("article","audiovisual-card");card.id="card-"+item.id;
- const media=make("div","audiovisual-media audiovisual-media-player"),player=make("div","audiovisual-player"),iframe=document.createElement("iframe");
- iframe.src="https://www.youtube-nocookie.com/embed/"+encodeURIComponent(item.videoId)+"?rel=0";iframe.title="Player oficial do YouTube: "+item.title;iframe.loading="lazy";iframe.allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";iframe.referrerPolicy="strict-origin-when-cross-origin";iframe.allowFullscreen=true;player.append(iframe);media.append(player);
+ const media=make("div","audiovisual-media audiovisual-media-player"),player=make("div","audiovisual-player");
+ fillPlayer(player,item);media.append(player);
  const body=make("div","audiovisual-card-body");body.append(make("span","record-status",item.status||"Registro catalogado"),make("h3","",item.title),make("p","audiovisual-community",item.community+" · "+item.municipality+" — "+item.state));
  const meta=make("div","audiovisual-meta");[item.format,"Registro: "+item.year,item.duration,item.publicationDate].filter(Boolean).forEach(v=>meta.append(make("span","",v)));body.append(meta,make("p","",item.description));
  const actions=make("div","audiovisual-actions audiovisual-card-actions"),toggle=make("button","audiovisual-button secondary",technicalOpen?"Ocultar especificação técnica":"Mostrar especificação técnica");toggle.type="button";toggle.setAttribute("aria-expanded",String(technicalOpen));toggle.setAttribute("aria-controls","technical-"+item.id);toggle.addEventListener("click",()=>{technicalOpen=!technicalOpen;toggle.textContent=technicalOpen?"Ocultar especificação técnica":"Mostrar especificação técnica";toggle.setAttribute("aria-expanded",String(technicalOpen));const existing=document.getElementById("technical-"+item.id);if(technicalOpen&&!existing){const spec=renderTechnicalSpecification(item);card.after(spec);spec.scrollIntoView({behavior:"smooth",block:"nearest"});}else if(!technicalOpen&&existing){existing.remove();}});actions.append(toggle);addLink(actions,item.url,"Abrir no YouTube ↗","audiovisual-button");body.append(actions);card.append(media,body);
@@ -52,5 +63,6 @@ function renderActive(){
 function render(){const previousId=visibleRecords[activeIndex]?.id;visibleRecords=selectedRecords();const hashId=decodeURIComponent(location.hash.slice(1));const hi=visibleRecords.findIndex(x=>x.id===hashId),pi=visibleRecords.findIndex(x=>x.id===previousId);activeIndex=hi>=0?hi:(pi>=0?pi:0);technicalOpen=false;count.textContent=visibleRecords.length+" "+(visibleRecords.length===1?"produção":"produções");renderActive();}
 Object.values(filters).forEach(s=>s.addEventListener("change",render));
 document.getElementById("clear-audiovisual-filters").addEventListener("click",()=>{Object.values(filters).forEach(s=>s.value="");render();});
+document.addEventListener("atlas:conexao",()=>{const player=results.querySelector(".audiovisual-player"),item=visibleRecords[activeIndex];if(player&&item)fillPlayer(player,item);});
 window.addEventListener("hashchange",()=>{const i=visibleRecords.findIndex(x=>x.id===decodeURIComponent(location.hash.slice(1)));if(i>=0){activeIndex=i;technicalOpen=false;renderActive();}});
 render();

@@ -271,7 +271,8 @@ export function createTour(api) {
       if (moved) scrollTo('#audiovisual-results');
       stop({
         title: 'O vídeo', progress: 'Parada 3 de 4',
-        text: `Agora veja e ouça ${item.name}${item.video.year ? `, em um registro de ${item.video.year}` : ''}. Preste atenção em quem fala e no que a pessoa escolhe contar.`,
+        text: window.atlasSemInternet?.() ? `O vídeo de ${item.name} precisa de internet. Por enquanto, leia a descrição e guarde a pergunta para quando puder assistir.`
+          : `Agora veja e ouça ${item.name}${item.video.year ? `, em um registro de ${item.video.year}` : ''}. Preste atenção em quem fala e no que a pessoa escolhe contar.`,
         question: 'O que o vídeo mostra que o mapa não consegue mostrar?',
         actions: [button('Próxima parada', () => go('direito'), true), leave]
       });
