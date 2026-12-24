@@ -2,8 +2,8 @@ import {
   createMap, loadMunicipalities, addMunicipalLayer, bindMapInteractions,
   loadStates, addStateLayer, showStateView, loadMacroRegions, addMacroRegionLayer,
   setBrazilMapMode, applyMesorregionColors, addMesorregionBoundaries,
-  setPernambucoMapMode, setCommunityLayer, addCommunityPointLayer, addPopulationOnlyPointLayer, setPopulationOnlyLayer, addPernambucoNortheastOverlay, setNortheastPeMode, clearTerritorialSelection
-} from './mapa.js?v=v251';
+  setPernambucoMapMode, setCommunityLayer, addCommunityPointLayer, addPopulationOnlyPointLayer, setPopulationOnlyLayer, addPernambucoNortheastOverlay, setNortheastPeMode, clearTerritorialSelection, isMainlandMunicipality
+} from './mapa.js?v=v252';
 import { initPanel, closePanel } from './panel.js?v=v251';
 import { initRegionalDashboard } from './dados-gerais.js?v=20261125-kpis-compactos';
 import { initCommunityRanking } from './community-ranking.js?v=v251';
@@ -190,7 +190,7 @@ async function start() {
           if (typeof coords[0] === 'number') bounds.extend(coords);
           else coords.forEach(walk);
         };
-        geo.features.forEach(feature => walk(feature.geometry.coordinates));
+        geo.features.filter(isMainlandMunicipality).forEach(feature => walk(feature.geometry.coordinates));
         if (!bounds.isEmpty()) {
           const desktop = window.matchMedia('(min-width: 701px)').matches;
           // Recalcula as dimensões reais do contêiner antes do enquadramento.

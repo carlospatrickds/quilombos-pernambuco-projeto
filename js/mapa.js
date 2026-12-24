@@ -98,8 +98,15 @@ export function createMap() {
     map.setMaxZoom(CONFIG.maxZoom);
   });
   map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'bottom-right');
-  map.addControl(new maplibregl.ScaleControl({ maxWidth: 540, unit: 'metric' }), 'bottom-right');
+  map.addControl(new maplibregl.ScaleControl({ maxWidth: 160, unit: 'metric' }), 'bottom-right');
   return map;
+}
+
+// Fernando de Noronha (2605459) fica a mais de 500 km da costa. Fora do enquadramento
+// inicial, ele não encolhe o mapa; continua visível ao arrastar ou afastar.
+export function isMainlandMunicipality(feature) {
+  const properties = feature.properties || {};
+  return String(properties._app_code || properties.codarea || '') !== '2605459';
 }
 
 export function addMunicipalLayer(map, geojson) {
@@ -160,7 +167,7 @@ export function addMunicipalLayer(map, geojson) {
     if (typeof coordinates[0] === 'number') bounds.extend(coordinates);
     else coordinates.forEach(extendCoordinates);
   };
-  geojson.features.forEach(feature => extendCoordinates(feature.geometry.coordinates));
+  geojson.features.filter(isMainlandMunicipality).forEach(feature => extendCoordinates(feature.geometry.coordinates));
   if (!bounds.isEmpty()) {
     map.fitBounds(bounds, {
       padding: { top: 65, right: 65, bottom: 65, left: 65 },
@@ -751,7 +758,7 @@ export function bindMapInteractions(map, geojson, options = {}) {
       if (typeof coords[0] === 'number') bounds.extend(coords);
       else coords.forEach(extendCoordinates);
     };
-    geojson.features.forEach(feature => extendCoordinates(feature.geometry.coordinates));
+    geojson.features.filter(isMainlandMunicipality).forEach(feature => extendCoordinates(feature.geometry.coordinates));
 
     if (!bounds.isEmpty()) {
       map.fitBounds(bounds, {
