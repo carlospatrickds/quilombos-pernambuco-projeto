@@ -102,6 +102,80 @@ export function createMap() {
   return map;
 }
 
+// ===== Rótulos: um ponto por território =====
+// O MapLibre corta os polígonos em blocos e repete o nome em cada bloco. Por isso os nomes
+// usam uma fonte própria de pontos, com uma única posição para cada território.
+function pointInRings(x, y, rings) {
+  let inside = false;
+  rings.forEach(ring => {
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [xi, yi] = ring[i], [xj, yj] = ring[j];
+      if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside;
+    }
+  });
+  return inside;
+}
+
+function squaredDistanceToRings(x, y, rings) {
+  let best = Infinity;
+  rings.forEach(ring => {
+    for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+      const [ax, ay] = ring[j], dx = ring[i][0] - ax, dy = ring[i][1] - ay;
+      const length = dx * dx + dy * dy;
+      const t = length ? Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / length)) : 0;
+      best = Math.min(best, (x - ax - t * dx) ** 2 + (y - ay - t * dy) ** 2);
+    }
+  });
+  return best;
+}
+
+// Ponto interno mais afastado das bordas, no maior polígono do território.
+export function getLabelPoint(geometry) {
+  const polygons = geometry?.type === 'Polygon' ? [geometry.coordinates]
+    : geometry?.type === 'MultiPolygon' ? geometry.coordinates : [];
+  const area = ring => Math.abs(ring.reduce((sum, [x, y], i) => {
+    const [nx, ny] = ring[(i + 1) % ring.length];
+    return sum + x * ny - nx * y;
+  }, 0));
+  const rings = [...polygons].sort((a, b) => area(b[0]) - area(a[0]))[0];
+  if (!rings) return null;
+  const xs = rings[0].map(point => point[0]), ys = rings[0].map(point => point[1]);
+  const west = Math.min(...xs), east = Math.max(...xs), south = Math.min(...ys), north = Math.max(...ys);
+  const steps = 14;
+  let best = null, bestDistance = -1;
+  for (let i = 1; i < steps; i++) for (let j = 1; j < steps; j++) {
+    const x = west + (east - west) * i / steps, y = south + (north - south) * j / steps;
+    if (!pointInRings(x, y, rings)) continue;
+    const distance = squaredDistanceToRings(x, y, rings);
+    if (distance > bestDistance) { bestDistance = distance; best = [x, y]; }
+  }
+  return best || [(west + east) / 2, (south + north) / 2];
+}
+
+// Estados estreitos do litoral: o nome fica no mar, ao lado da costa, para caberem todos.
+const COASTAL_STATE_LABELS = {
+  '24': [-34.9, -5.6], '25': [-34.6, -7.0], '26': [-34.6, -8.3], '27': [-35.0, -9.6],
+  '28': [-36.2, -11.0], '32': [-39.4, -19.8], '33': [-40.8, -22.6]
+};
+const STATE_ABBREVIATIONS = {
+  11:'RO', 12:'AC', 13:'AM', 14:'RR', 15:'PA', 16:'AP', 17:'TO', 21:'MA', 22:'PI', 23:'CE', 24:'RN', 25:'PB',
+  26:'PE', 27:'AL', 28:'SE', 29:'BA', 31:'MG', 32:'ES', 33:'RJ', 35:'SP', 41:'PR', 42:'SC', 43:'RS',
+  50:'MS', 51:'MT', 52:'GO', 53:'DF'
+};
+// Abaixo deste zoom (Brasil inteiro na tela), os estados aparecem pela sigla.
+const STATE_ABBREVIATION_MAX_ZOOM = 3.2;
+
+export function buildLabelPoints(geojson, coastal = {}) {
+  return { type: 'FeatureCollection', features: geojson.features.map(feature => {
+    const code = feature.properties._app_code;
+    const coordinates = coastal[code] || getLabelPoint(feature.geometry);
+    if (!coordinates) return null;
+    return { type: 'Feature', geometry: { type: 'Point', coordinates }, properties: {
+      ...feature.properties, _short: STATE_ABBREVIATIONS[code] || '', _anchor: coastal[code] ? 'left' : 'center'
+    } };
+  }).filter(Boolean) };
+}
+
 // Fernando de Noronha (2605459) fica a mais de 500 km da costa. Fora do enquadramento
 // inicial, ele não encolhe o mapa; continua visível ao arrastar ou afastar.
 export function isMainlandMunicipality(feature) {
@@ -141,8 +215,9 @@ export function addMunicipalLayer(map, geojson) {
       'line-blur': 0
     }
   });
+  map.addSource('municipios-rotulos', { type: 'geojson', data: buildLabelPoints(geojson) });
   map.addLayer({
-    id: 'municipios-labels', type: 'symbol', source: SOURCE_ID,
+    id: 'municipios-labels', type: 'symbol', source: 'municipios-rotulos',
     minzoom: 7.1,
     layout: {
       'text-field': ['get', '_app_name'],
@@ -807,9 +882,13 @@ export function addStateLayer(map, geojson, stateData) {
     ],'fill-opacity':0.96}
   });
   map.addLayer({id:'estados-lines',type:'line',source:'estados-br',paint:{'line-color':'#F3EBDD','line-width':1.15,'line-opacity':0.95}});
-  map.addLayer({id:'estados-labels',type:'symbol',source:'estados-br',layout:{
-    'text-field':['get','_app_name'],'text-font':['open-sans-regular'],'text-size':['interpolate',['linear'],['zoom'],2,9,4,12],
-    'text-max-width':9,'text-allow-overlap':false
+  map.addSource('estados-rotulos',{type:'geojson',data:buildLabelPoints(geojson,COASTAL_STATE_LABELS)});
+  map.addLayer({id:'estados-labels',type:'symbol',source:'estados-rotulos',layout:{
+    'text-field':['step',['zoom'],['get','_short'],STATE_ABBREVIATION_MAX_ZOOM,['get','_app_name']],'text-anchor':['get','_anchor'],
+    // No Brasil inteiro, afasta um pouco as siglas do litoral nordestino para não se sobreporem.
+    'text-offset':['step',['zoom'],['match',['get','_app_code'],'24',['literal',[0,-1]],'25',['literal',[0,-0.5]],'27',['literal',[0,0.5]],'28',['literal',[0,1]],['literal',[0,0]]],STATE_ABBREVIATION_MAX_ZOOM,['literal',[0,0]]],
+    'text-padding':1,'text-font':['open-sans-regular'],'text-size':['interpolate',['linear'],['zoom'],2,9,4,12],
+    'text-max-width':['case',['==',['get','_anchor'],'left'],30,9],'text-allow-overlap':false
   },paint:{'text-color':'#3D2500','text-halo-color':'#F3EBDD','text-halo-width':1.4}});
   const legend = document.createElement('div');
   legend.id='state-map-legend';
@@ -903,7 +982,9 @@ export function showStateView(map, region) {
   } else if(region==='nordeste') {
     const codes=['21','22','23','24','25','27','28','29'];
     const filter=['in',['get','_app_code'],['literal',codes]];
-    ['estados-fill','estados-lines','estados-labels'].forEach(id=>map.setFilter(id,filter));
+    ['estados-fill','estados-lines'].forEach(id=>map.setFilter(id,filter));
+    // Pernambuco tem camada própria neste recorte, mas o nome continua na lista de rótulos.
+    map.setFilter('estados-labels',['in',['get','_app_code'],['literal',[...codes,'26']]]);
     map.fitBounds([[-48,-18],[-33,-1]],{padding:55,duration:700});
   }
 }
@@ -945,7 +1026,8 @@ export function addMacroRegionLayer(map,geojson) {
       '1','#B98570','2','#783F32','3','#B98570','4','#E8D6C7','5','#D7B5A0','#D9CFC0'],'fill-opacity':0.98}});
   map.addLayer({id:'grandes-regioes-lines',type:'line',source:'grandes-regioes',
     paint:{'line-color':'#F3EBDD','line-width':2.2,'line-opacity':1}});
-  map.addLayer({id:'grandes-regioes-labels',type:'symbol',source:'grandes-regioes',
+  map.addSource('grandes-regioes-rotulos',{type:'geojson',data:buildLabelPoints(geojson)});
+  map.addLayer({id:'grandes-regioes-labels',type:'symbol',source:'grandes-regioes-rotulos',
     layout:{'text-field':['get','_region_name'],'text-font':['open-sans-regular'],'text-size':13,'text-allow-overlap':false},
     paint:{'text-color':'#3D2500','text-halo-color':'#F3EBDD','text-halo-width':2}});
   const legend=document.createElement('div');

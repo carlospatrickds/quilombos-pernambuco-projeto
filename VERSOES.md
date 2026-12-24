@@ -1,3 +1,10 @@
+## v253 — Nomes de estados e regiões sem repetição (23/12/2026)
+- Cada município, estado e região recebe um único nome no mapa (antes o nome se repetia em pedaços do território).
+- Pernambuco, Paraíba, Sergipe e os demais estados estreitos do litoral têm o nome ao lado da costa.
+- Com o Brasil inteiro na tela, os estados aparecem pela sigla; ao aproximar, pelo nome.
+- Arquivos alterados: `index.html`, `js/app.js`, `js/mapa.js`.
+- Base: v252.
+
 ## v252 — Escala e enquadramento do mapa (23/12/2026)
 - Barra de escala: o comprimento volta a corresponder à distância indicada.
 - Enquadramento inicial de Pernambuco calculado sem Fernando de Noronha, para o mapa abrir maior e centralizado.
