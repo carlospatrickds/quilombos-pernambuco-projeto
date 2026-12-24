@@ -374,6 +374,40 @@ export const AUDIOVISUAL_RECORDS = [
     sourceUrl: "https://www.youtube.com/watch?v=ptn5XhV2tmA",
     status: "Registro catalogado",
     imageCredit: "Miniatura oficial do vídeo, disponibilizada pelo YouTube."
-  }
+  },
+
+  {
+    id: "imagens-entrevistas-quilombo-feijao-mirandiba-2007",
+    title: "Imagens e entrevistas sobre o Quilombo de Feijão, em Mirandiba-PE (2007)",
+    community: "Quilombo de Feijão",
+    municipality: "Mirandiba",
+    municipalityCode: "2609303",
+    state: "Pernambuco",
+    year: 2007,
+    publicationDate: "18 de dezembro de 2022",
+    format: "Registro audiovisual com imagens e entrevistas",
+    duration: null,
+    durationSeconds: null,
+    platform: "YouTube",
+    videoId: "LwF9V3HFhss",
+    url: "https://www.youtube.com/watch?v=LwF9V3HFhss",
+    thumbnail: "https://i.ytimg.com/vi/LwF9V3HFhss/hqdefault.jpg",
+    channel: "Tankalé Acervo Audiovisual Quilombola Pernambucano",
+    production: "Crioulas Vídeo",
+    direction: null,
+    executiveProduction: null,
+    coordination: null,
+    photography: null,
+    responsibleForImages: "Adalmir da Silva",
+    individualCredits: "Imagens e entrevistas realizadas por Adalmir da Silva, do Crioulas Vídeo. Créditos individuais adicionais não informados.",
+    participants: ["Georgina Souza", "Porfírio do Feijão", "José Antônio", "Expedita de Feijão", "Maria Aparecida"],
+    description: "Imagens e entrevistas com quilombolas de Feijão, em Mirandiba-PE, realizadas em 2007. O registro aborda história, agricultura, mulheres, água, crianças, educação, território, saúde, luta, direitos e racismo.",
+    themes: ["História e memória", "Agricultura", "Mulheres e infância", "Água e território", "Educação e saúde", "Direitos e enfrentamento ao racismo"],
+    reference: "TANKALÉ ACERVO AUDIOVISUAL QUILOMBOLA PERNAMBUCANO. Imagens e entrevistas sobre o Quilombo de Feijão, em Mirandiba-PE (2007). YouTube, 18 dez. 2022. Imagens e entrevistas: Adalmir da Silva, Crioulas Vídeo. Disponível em: https://www.youtube.com/watch?v=LwF9V3HFhss. Acesso em: 22 dez. 2026.",
+    source: "Tankalé Acervo Audiovisual Quilombola Pernambucano · YouTube",
+    sourceUrl: "https://www.youtube.com/watch?v=LwF9V3HFhss",
+    status: "Registro catalogado",
+    imageCredit: "Miniatura oficial do vídeo, disponibilizada pelo YouTube."
+  },
 
 ];
