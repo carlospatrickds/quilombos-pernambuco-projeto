@@ -2,8 +2,9 @@ import { POPULATION_TOTAL_2022, POPULATION_SOURCE_2022 } from '../data/populacao
 import { QUILOMBOLA_2022, QUILOMBOLA_SOURCE_2022 } from '../data/populacao-quilombola-censo-2022.js';
 import { QUILOMBOLA_LOCALITIES_BY_MUNICIPALITY, QUILOMBOLA_LOCALITIES_SOURCE } from '../data/localidades-quilombolas-municipais-censo-2022.js';
 import { FCP_MATCHES_BY_IBGE_COMMUNITY, FCP_MATCHES_SOURCE } from '../data/certificacoes-fcp-cruzamento-pernambuco-2025.js';
-import { MUNICIPAL_ARCHIVES } from './data.js';
-import { AUDIOVISUAL_RECORDS } from '../data/biblioteca-audiovisual.js';
+import { MUNICIPAL_ARCHIVES } from './data.js?v=v251';
+import { AUDIOVISUAL_RECORDS } from '../data/biblioteca-audiovisual.js?v=v251';
+import { COMMUNITY_HISTORIES } from '../data/historias-comunidades.js?v=v251';
 
 const $ = selector => document.querySelector(selector);
 const fmt = value => value === null || value === undefined ? 'Não disponível na base consultada' : Number(value).toLocaleString('pt-BR');
@@ -70,16 +71,18 @@ const VISUAL_COMMUNITY_CATALOG = [
  {name:"Nação Xambá",municipality:"Olinda",photos:6,href:"biblioteca.html#foto-fachada-museu-mae-biu"},
  {name:"Riacho dos Porcos",municipality:"Sertânia",photos:1,href:"biblioteca.html#foto-riacho-dos-porcos"}
 ];
-const visualByCommunity=new Map(VISUAL_COMMUNITY_CATALOG.map(x=>[norm(x.name),x]));
+// Há comunidades com o mesmo nome em municípios diferentes: a chave usa os dois.
+const placeKey=(name,municipality)=>norm(name)+'|'+norm(municipality);
+const visualByCommunity=new Map(VISUAL_COMMUNITY_CATALOG.map(x=>[placeKey(x.name,x.municipality),x]));
 const audiovisualByCommunity=new Map();
-AUDIOVISUAL_RECORDS.forEach(record=>{const key=norm(record.community);if(!audiovisualByCommunity.has(key))audiovisualByCommunity.set(key,[]);audiovisualByCommunity.get(key).push(record);});
+AUDIOVISUAL_RECORDS.forEach(record=>{const key=placeKey(record.community,record.municipality);if(!audiovisualByCommunity.has(key))audiovisualByCommunity.set(key,[]);audiovisualByCommunity.get(key).push(record);});
 const availabilitySearch=$('#availability-search');
 const availabilityContainer=$('#community-availability');
 function availabilityCatalog(){
  const names=new Map();
- communityCatalog.forEach(item=>{const key=norm(item.name);if(!names.has(key))names.set(key,{name:item.name,municipality:item.municipality,code:item.code,id:item.id});});
- VISUAL_COMMUNITY_CATALOG.forEach(item=>{const key=norm(item.name);if(!names.has(key))names.set(key,{name:item.name,municipality:item.municipality});});
- AUDIOVISUAL_RECORDS.forEach(item=>{const key=norm(item.community);if(!names.has(key))names.set(key,{name:item.community,municipality:item.municipality});});
+ communityCatalog.forEach(item=>{const key=placeKey(item.name,item.municipality);if(!names.has(key))names.set(key,{name:item.name,municipality:item.municipality,code:item.code,id:item.id});});
+ VISUAL_COMMUNITY_CATALOG.forEach(item=>{const key=placeKey(item.name,item.municipality);if(!names.has(key))names.set(key,{name:item.name,municipality:item.municipality});});
+ AUDIOVISUAL_RECORDS.forEach(item=>{const key=placeKey(item.community,item.municipality);if(!names.has(key))names.set(key,{name:item.community,municipality:item.municipality});});
  return [...names.values()].sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'));
 }
 const availabilityRows=availabilityCatalog();
@@ -88,10 +91,11 @@ function renderAvailability(){
  const rows=availabilityRows.filter(item=>!query||norm(item.name+' '+item.municipality).includes(query));
  $('#availability-total').textContent=availabilityRows.length+' denominações catalogadas';
  availabilityContainer.innerHTML=rows.map(item=>{
-  const key=norm(item.name),visual=visualByCommunity.get(key),videos=audiovisualByCommunity.get(key)||[];
+  const key=norm(item.name),place=placeKey(item.name,item.municipality),visual=visualByCommunity.get(place),videos=audiovisualByCommunity.get(place)||[];
   const municipal=(item.code&&MUNICIPAL_ARCHIVES[item.code])||[];
   const docs=municipal.filter(x=>x.type!=='photograph'&&(x.communityName||x.communityGroup)).filter(x=>{const label=norm(x.communityName||x.communityGroup);return label===key||label.includes(key)||key.includes(label);});
-  const historical=videos.length>0||docs.some(x=>x.description||x.panelReference);
+  const ebookHistory=COMMUNITY_HISTORIES[item.code];
+  const historical=Boolean(ebookHistory&&norm(ebookHistory.community).includes(key))||videos.length>0||docs.some(x=>x.description||x.panelReference);
   const visualLabel=visual?'Fotografias: '+visual.photos:'Fotografias: sem registro cadastrado';
   const videoLabel='Audiovisual: '+(videos.length?videos.length+' registro(s)':'sem registro cadastrado');
   const docLabel='Documentos: '+(docs.length?docs.length+' registro(s)':'sem registro específico cadastrado');

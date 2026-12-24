@@ -750,3 +750,13 @@ body.territory-visual-open{overflow:hidden}
 .community-memory-placeholder{display:block;margin-top:.25rem;color:#756d60;font-size:.88rem;font-style:italic}
 .community-memory-video{margin:.65rem 0 0}
 .community-memory-video a{color:#783f32;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+
+/* v251: fichas históricas do e-book */
+.community-ebook-history .community-history-theme{margin:0 0 .8rem;color:#5C4A38;font-style:italic}
+.community-ebook-history>p{margin:0 0 .75rem}
+.community-history-sources summary{cursor:pointer;color:#783f32;font-weight:600}
+.community-history-sources ul{margin:.6rem 0;padding-left:1.1rem}
+.community-history-sources li{margin:0 0 .5rem;font-size:.88rem;line-height:1.5}
+.community-history-sources a{color:#783f32;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.community-ebook-history .community-history-credit{margin:.8rem 0 0;color:#5C4A38;font-size:.82rem}

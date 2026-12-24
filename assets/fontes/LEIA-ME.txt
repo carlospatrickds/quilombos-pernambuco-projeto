@@ -1,0 +1,4 @@
+Fonte Open Sans Regular, usada nos nomes exibidos no mapa.
+Origem: projeto openmaptiles/fonts, versão 2.0 (https://github.com/openmaptiles/fonts).
+Licença da Open Sans nessa distribuição: Apache License 2.0.
+Não apague esta pasta: sem ela os nomes dos municípios deixam de aparecer.

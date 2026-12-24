@@ -1,14 +1,14 @@
-import { CONFIG } from './config.js?v=20261127-enquadramento-pe-centralizado-v146';
-import { normalizeCollection } from './data.js?v=20261204-sintaxe-registros-v153';
-import { openMunicipality, openMesoregion } from './panel.js?v=20261203-riacho-dos-porcos-v1';
+import { CONFIG } from './config.js?v=v251';
+import { normalizeCollection } from './data.js?v=v251';
+import { openMunicipality, openMesoregion } from './panel.js?v=v251';
 import { MACROREGIONS_CENSUS_2022 } from '../data/populacao-quilombola-regioes-censo-2022.js';
 import { MESOREGION_BY_MUNICIPALITY } from '../data/mesorregioes-municipios.js';
 import { MESOREGION_QUILOMBOLA_2022 } from '../data/populacao-quilombola-mesorregioes-censo-2022.js';
 import { getAgresteMunicipalityCommunityCount } from '../data/comunidades-agreste.js';
 import { QUILOMBOLA_LOCALITIES_BY_MUNICIPALITY } from '../data/localidades-quilombolas-municipais-censo-2022.js';
 import { QUILOMBOLA_2022 } from '../data/populacao-quilombola-censo-2022.js';
-import { MUNICIPAL_ARCHIVES } from './data.js?v=20261202-biblioteca-central-v12';
-import { AUDIOVISUAL_RECORDS } from '../data/biblioteca-audiovisual.js?v=v230-pocos-cavalos-alias';
+import { MUNICIPAL_ARCHIVES } from './data.js?v=v251';
+import { AUDIOVISUAL_RECORDS } from '../data/biblioteca-audiovisual.js?v=v251';
 
 const SOURCE_ID = 'municipios-pe';
 const FILL_ID = 'municipios-fill-3d';
@@ -76,6 +76,8 @@ export function createMap() {
     container: 'map',
     style: {
       version: 8,
+      // Fonte dos nomes no mapa, servida pelo próprio projeto.
+      glyphs: new URL('assets/fontes/', document.baseURI).href + '{fontstack}/{range}.pbf',
       sources: {},
       layers: [{ id: 'background', type: 'background', paint: { 'background-color': CONFIG.colors.background } }]
     },
@@ -137,7 +139,7 @@ export function addMunicipalLayer(map, geojson) {
     minzoom: 7.1,
     layout: {
       'text-field': ['get', '_app_name'],
-      'text-font': ['Open Sans Regular'],
+      'text-font': ['open-sans-regular'],
       'text-size': ['interpolate', ['linear'], ['zoom'], 7, 8, 9, 11],
       'text-max-width': 8,
       'text-allow-overlap': false,
@@ -799,7 +801,7 @@ export function addStateLayer(map, geojson, stateData) {
   });
   map.addLayer({id:'estados-lines',type:'line',source:'estados-br',paint:{'line-color':'#F3EBDD','line-width':1.15,'line-opacity':0.95}});
   map.addLayer({id:'estados-labels',type:'symbol',source:'estados-br',layout:{
-    'text-field':['get','_app_name'],'text-font':['Open Sans Regular'],'text-size':['interpolate',['linear'],['zoom'],2,9,4,12],
+    'text-field':['get','_app_name'],'text-font':['open-sans-regular'],'text-size':['interpolate',['linear'],['zoom'],2,9,4,12],
     'text-max-width':9,'text-allow-overlap':false
   },paint:{'text-color':'#3D2500','text-halo-color':'#F3EBDD','text-halo-width':1.4}});
   const legend = document.createElement('div');
@@ -937,7 +939,7 @@ export function addMacroRegionLayer(map,geojson) {
   map.addLayer({id:'grandes-regioes-lines',type:'line',source:'grandes-regioes',
     paint:{'line-color':'#F3EBDD','line-width':2.2,'line-opacity':1}});
   map.addLayer({id:'grandes-regioes-labels',type:'symbol',source:'grandes-regioes',
-    layout:{'text-field':['get','_region_name'],'text-font':['Open Sans Regular'],'text-size':13,'text-allow-overlap':false},
+    layout:{'text-field':['get','_region_name'],'text-font':['open-sans-regular'],'text-size':13,'text-allow-overlap':false},
     paint:{'text-color':'#3D2500','text-halo-color':'#F3EBDD','text-halo-width':2}});
   const legend=document.createElement('div');
   legend.id='macroregion-map-legend';

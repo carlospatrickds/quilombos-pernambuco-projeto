@@ -1,6 +1,7 @@
-import { MUNICIPAL_DATA, MUNICIPAL_ARCHIVES } from './data.js?v=20261203-riacho-dos-porcos-v1';
-import { AUDIOVISUAL_RECORDS } from '../data/biblioteca-audiovisual.js?v=20261211-pocos-dos-cavalos-v1';
-import { DATA_STATUS } from './config.js';
+import { MUNICIPAL_DATA, MUNICIPAL_ARCHIVES } from './data.js?v=v251';
+import { AUDIOVISUAL_RECORDS } from '../data/biblioteca-audiovisual.js?v=v251';
+import { DATA_STATUS } from './config.js?v=v251';
+import { COMMUNITY_HISTORIES, EBOOK_REFERENCE } from '../data/historias-comunidades.js?v=v251';
 import { FCP_BY_IBGE_COMMUNITY } from '../data/certificacoes-fcp-piloto-itacuruba.js';
 import { FCP_MATCHES_BY_IBGE_COMMUNITY, FCP_MATCHES_SOURCE } from '../data/certificacoes-fcp-cruzamento-pernambuco-2025.js?v=20261128-fcp-base-v1';
 import { MESOREGION_QUILOMBOLA_2022 } from '../data/populacao-quilombola-mesorregioes-censo-2022.js';
@@ -335,6 +336,38 @@ export function openMesoregion(name, municipalityCount = null, municipalityFeatu
   backdrop.hidden=false;requestAnimationFrame(()=>panel.classList.add('open'));panel.setAttribute('aria-hidden','false');
 }
 
+// Ficha histórica da comunidade apresentada no e-book, sempre com as fontes.
+function createCommunityHistory(history) {
+  const section = document.createElement('section');
+  section.className = 'community-memory-note community-ebook-history';
+  const add = (parent, tag, className, text) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    parent.append(node);
+    return node;
+  };
+  add(section, 'p', 'community-memory-eyebrow', 'História e memória');
+  add(section, 'h3', '', history.community);
+  add(section, 'p', 'community-history-theme', history.theme);
+  history.sections.forEach(([label, text]) => {
+    const paragraph = add(section, 'p');
+    add(paragraph, 'strong', '', label + '. ');
+    paragraph.append(text);
+  });
+  const sources = add(section, 'details', 'community-history-sources');
+  add(sources, 'summary', '', 'Fontes deste texto');
+  const list = add(sources, 'ul');
+  history.sources.forEach(source => {
+    const link = add(add(list, 'li'), 'a', '', source.label + ' ↗');
+    link.href = source.url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+  });
+  add(section, 'p', 'community-history-credit', 'Texto do e-book: ' + EBOOK_REFERENCE);
+  return section;
+}
+
 export function openMunicipality(feature) {
   const content=$('.panel-content');
   content.querySelectorAll('.data-grid,.panel-section,.source-note').forEach(el=>el.style.display='');
@@ -564,12 +597,14 @@ export function openMunicipality(feature) {
     $('#communities-copy').insertAdjacentElement('afterend', academicNote);
   }
   const normalizePlace = value => String(value || '').normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').toLocaleLowerCase('pt-BR').trim();
-  $('#history-copy').textContent = agresteRecord
-    ? 'As informações históricas das comunidades vinculadas a este município ainda não estão disponíveis. Conteúdo em levantamento documental.'
+  const communityHistory = COMMUNITY_HISTORIES[id];
+  $('#history-copy').textContent = communityHistory
+    ? 'Conheça uma das comunidades quilombolas deste município.'
     : (data.history || DATA_STATUS.history);
 
   // Memória comunitária de Poço dos Cavalos (Itacuruba-PE).
   content.querySelectorAll('.community-memory-note').forEach(node => node.remove());
+  if (communityHistory) $('#history-copy').insertAdjacentElement('afterend', createCommunityHistory(communityHistory));
   if (normalizePlace(name) === 'itacuruba' || String(id) === '2607406') {
     const memory = document.createElement('section');
     memory.className = 'community-memory-note';

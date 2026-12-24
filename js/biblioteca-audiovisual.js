@@ -1,4 +1,4 @@
-import { AUDIOVISUAL_RECORDS } from "../data/biblioteca-audiovisual.js?v=20261218-leitao-carapuca-v1";
+import { AUDIOVISUAL_RECORDS } from "../data/biblioteca-audiovisual.js?v=v251";
 
 const results = document.querySelector("#audiovisual-results");
 const count = document.querySelector("#audiovisual-count");

@@ -251,7 +251,9 @@ export const AUDIOVISUAL_RECORDS = [
     sourceUrl: "https://www.youtube.com/watch?v=-YeoJ7ZnTMQ",
     status: "Registro catalogado",
     imageCredit: "Miniatura oficial do vídeo, disponibilizada pelo YouTube."
-  },  ,{
+  },
+
+  {
     id: "memorias-quilombo-guaribas-de-baixo-2024",
     title: "Curta Metragem Documentário Memórias do Quilombo Guaribas de Baixo",
     community: "Quilombo Guaribas de Baixo",
@@ -345,9 +347,9 @@ export const AUDIOVISUAL_RECORDS = [
   {
     id: "conceicao-das-crioulas-vestigios-de-quilombo-1996",
     title: "Conceição das Crioulas - Vestígios de Quilombo - 1996",
-    community: "Diversas comunidades quilombolas de Pernambuco",
-    municipality: "Pernambuco",
-    municipalityCode: null,
+    community: "Conceição das Crioulas",
+    municipality: "Salgueiro",
+    municipalityCode: "2612208",
     state: "Pernambuco",
     year: 1996,
     publicationDate: "25 de agosto de 2020",

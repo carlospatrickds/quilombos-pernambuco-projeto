@@ -17,7 +17,7 @@
   collection.innerHTML = '<div class="library-section-heading"><div><span class="section-kicker">ACERVO FOTOGRÁFICO · PERNAMBUCO</span><h2>Fotografias por comunidade</h2></div></div>';
 
   const albumData = [
-    {ids:["foto-casa-farinha-castainho","foto-sitio-cruz-das-almas-castainho","foto-interior-monumento-religioso-cruz-das-almas-castainho"],name:"Castainho",municipality:"Garanhuns",count:"03 fotografias"},
+    {ids:["foto-casa-farinha-castainho"],name:"Castainho",municipality:"Garanhuns",count:"01 fotografia"},
     {id:"fotos-comunidade-lambedor",name:"Lambedor",municipality:"Lagoa Grande",count:"03 fotografias"},
     {id:"foto-fachada-museu-mae-biu",name:"Nação Xambá",municipality:"Olinda · Portão do Gelo",count:"06 fotografias"},
     {id:"foto-riacho-dos-porcos",name:"Riacho dos Porcos",municipality:"Sertânia",count:"01 fotografia"}

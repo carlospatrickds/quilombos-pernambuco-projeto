@@ -116,7 +116,7 @@
   ];
   slides.forEach(item => { const preload = new Image(); preload.src = item.src; });
   let active = 0;
-  const $ = selector => root.querySelector(selector);
+  const $ = selector => (root.closest('article') || root).querySelector(selector);
   const show = index => {
     const item = slides[index];
     const image = $('[data-lambedor-image]');
@@ -153,39 +153,6 @@
 <div><dt>Crédito recomendado</dt><dd>Alex Santos, Casa da Farinha do Quilombo Castainho, 2008. Wikimedia Commons. CC BY 4.0.</dd></div>
 </dl>
 <a class="source-link" href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" target="_blank">Consultar licença CC BY 4.0 ↗</a>
-</div></article>
-<article class="library-card photo-library-card" id="foto-sitio-cruz-das-almas-castainho">
-<a class="photo-library-image photo-library-image-preserve" href="assets/sitio-historico-cruz-das-almas-castainho.jpg" rel="noopener noreferrer" target="_blank"><img alt="Edificação do Sítio Histórico de Cruz das Almas, no território quilombola Castainho, em Garanhuns, Pernambuco." decoding="async" loading="lazy" src="assets/sitio-historico-cruz-das-almas-castainho.jpg"/></a>
-<div class="library-card-body">
-<span class="record-status">Registro fotográfico · crédito institucional informado</span>
-<h3>Castainho: Sítio Histórico de Cruz das Almas</h3>
-<p class="record-meaning">Castainho · Garanhuns, Pernambuco</p>
-<p>Sítio Histórico de Cruz das Almas, no quilombo Castainho, preserva suas características arquitetônicas e rituais, mesmo diante de transformações externas.</p>
-<dl>
-<div><dt>Autoria fotográfica</dt><dd>Eduardo Cunha.</dd></div>
-<div><dt>Instituição / crédito</dt><dd>Fundarpe / Secult-PE.</dd></div>
-<div><dt>Data do registro</dt><dd>Não informada na legenda fornecida.</dd></div>
-<div><dt>Origem</dt><dd>Fotografia publicada na reportagem do G1 sobre o tombamento do Sítio Histórico de Cruz das Almas.</dd></div>
-<div><dt>Crédito recomendado</dt><dd>Foto: Eduardo Cunha/Fundarpe/Secult-PE.</dd></div>
-</dl>
-<a class="source-link" href="https://g1.globo.com/pe/caruaru-regiao/noticia/2025/09/18/sitio-historico-de-cruz-das-almas-em-comunidade-quilombola-de-garanhuns-e-tombado-pelo-governo-de-pernambuco.ghtml" rel="noopener noreferrer" target="_blank">Reportagem de origem: G1 — Sítio Histórico de Cruz das Almas ↗</a>
-<span class="record-note">A legenda original foi preservada. A licença e as condições de reutilização da fotografia não foram informadas; confirmar com a Fundarpe/Secult-PE antes de republicação ou uso editorial externo.</span>
-</div></article>
-<article class="library-card photo-library-card" id="foto-interior-monumento-religioso-cruz-das-almas-castainho">
-<a class="photo-library-image photo-library-image-preserve" href="assets/interior-monumento-religioso-cruz-das-almas-castainho.jpg" rel="noopener noreferrer" target="_blank"><img alt="Interior do monumento religioso de Cruz das Almas, no território quilombola Castainho, com altar e imagens religiosas." decoding="async" loading="lazy" src="assets/interior-monumento-religioso-cruz-das-almas-castainho.jpg"/></a>
-<div class="library-card-body">
-<span class="record-status">Registro fotográfico · crédito institucional informado</span>
-<h3>Castainho: interior do monumento religioso de Cruz das Almas</h3>
-<p class="record-meaning">Castainho · Garanhuns, Pernambuco</p>
-<p>O monumento religioso é uma construção do século XVIII.</p>
-<dl>
-<div><dt>Autoria fotográfica</dt><dd>Eduardo Cunha.</dd></div>
-<div><dt>Instituição / crédito</dt><dd>Fundarpe / Secult-PE.</dd></div>
-<div><dt>Data do registro</dt><dd>Não informada na legenda fornecida.</dd></div>
-<div><dt>Origem</dt><dd>Fotografia publicada na reportagem do G1 sobre o tombamento do Sítio Histórico de Cruz das Almas.</dd></div>
-<div><dt>Crédito recomendado</dt><dd>Foto: Eduardo Cunha/Fundarpe/Secult-PE.</dd></div>
-</dl>
-<span class="record-note">A informação sobre a construção no século XVIII foi mantida conforme a legenda fornecida. A licença e as condições de reutilização da fotografia não foram informadas; confirmar com a Fundarpe/Secult-PE antes de republicação ou uso editorial externo.</span>
 </div></article>
 <article class="library-card photo-library-card photo-library-card-featured museum-carousel-card" id="foto-fachada-museu-mae-biu">
 <div aria-label="Fotografias da Nação Xambá, do Terreiro e do Museu Mãe Biu" class="museum-carousel" data-museum-carousel="">
@@ -342,5 +309,5 @@
 </div>
 <div class="bibliographic-record"><span class="section-kicker">REFERÊNCIA BIBLIOGRÁFICA DA COLEÇÃO</span><h3>Obra de referência</h3><p><strong>NASCIMENTO, Elisa Larkin; GÁ, Luiz Carlos (org.).</strong> <em>Adinkra: sabedoria em símbolos africanos</em>. 2. ed. Rio de Janeiro: Cobogó; Ipeafro, 2022.</p><dl><div><dt>ISBN</dt><dd>978-65-5691-076-5</dd></div><div><dt>Classificação catalográfica</dt><dd>A183 · CIP-Brasil</dd></div><div><dt>Créditos editoriais identificados na página fotografada</dt><dd>Revisão final: Eduardo Carneiro. Projeto gráfico: Thiago Lacaz.</dd></div></dl><p class="record-note">Referência transcrita a partir da ficha catalográfica fotografada e enviada pelo responsável pelo projeto. Os registros de Sankofa, Nsaa e Nkyinkyim indicam as páginas específicas consultadas (28, 82 e 108).</p></div>
 </section>
-<section class="library-next"><span class="section-kicker">PRÓXIMA ETAPA DO ACERVO</span><h2>Imagens das comunidades</h2><p>Fotografias, mapas, documentos, registros históricos e ilustrações poderão ser cadastrados aqui e posteriormente vinculados aos painéis municipais e comunitários, sempre com legenda, autoria, fonte, data e condições de uso.</p><a href="index.html">Voltar ao Atlas territorial →</a></section><section class="library-next"><span class="section-kicker">OUTRO ACERVO</span><h2>Biblioteca documental</h2><p>Consulte livros, dissertações, artigos, bases estatísticas, documentos institucionais e legislação utilizados na fundamentação do Atlas.</p><a href="biblioteca-documental.html">Acessar biblioteca documental →</a></section><footer class="site-footer"><span>QUILOMBOLAS EM PERNAMBUCO</span><span>Biblioteca visual · Acervo em construção</span></footer></main></div><script src="js/biblioteca-visual.js?v=v232-filtros-separados-catuca-goiana" type="module"></script><script src="js/biblioteca-audio.js?v=20261130-tres-adinkra-v2" type="module"></script> <script defer="" src="js/mascote-atlas.js?v=20261209-v196"></script>
+<section class="library-next"><span class="section-kicker">PRÓXIMA ETAPA DO ACERVO</span><h2>Imagens das comunidades</h2><p>Fotografias, mapas, documentos, registros históricos e ilustrações poderão ser cadastrados aqui e posteriormente vinculados aos painéis municipais e comunitários, sempre com legenda, autoria, fonte, data e condições de uso.</p><a href="index.html">Voltar ao Atlas territorial →</a></section><section class="library-next"><span class="section-kicker">OUTRO ACERVO</span><h2>Biblioteca documental</h2><p>Consulte livros, dissertações, artigos, bases estatísticas, documentos institucionais e legislação utilizados na fundamentação do Atlas.</p><a href="biblioteca-documental.html">Acessar biblioteca documental →</a></section><footer class="site-footer"><span>QUILOMBOLAS EM PERNAMBUCO</span><span>Autoria: Joana D’Arc Alves Cardoso</span><span>Biblioteca visual · Acervo em construção</span></footer></main></div><script src="js/biblioteca-visual.js?v=v251" type="module"></script><script src="js/biblioteca-audio.js?v=20261130-tres-adinkra-v2" type="module"></script> <script defer="" src="js/mascote-atlas.js?v=20261209-v196"></script>
 </body></html>

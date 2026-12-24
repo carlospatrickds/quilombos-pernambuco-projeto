@@ -3,10 +3,10 @@ import {
   loadStates, addStateLayer, showStateView, loadMacroRegions, addMacroRegionLayer,
   setBrazilMapMode, applyMesorregionColors, addMesorregionBoundaries,
   setPernambucoMapMode, setCommunityLayer, addCommunityPointLayer, addPopulationOnlyPointLayer, setPopulationOnlyLayer, addPernambucoNortheastOverlay, setNortheastPeMode, clearTerritorialSelection
-} from './mapa.js?v=20261218-v246-indicadores-etiquetas';
-import { initPanel, closePanel } from './panel.js?v=20261205-relatorios-contextuais-v155';
+} from './mapa.js?v=v251';
+import { initPanel, closePanel } from './panel.js?v=v251';
 import { initRegionalDashboard } from './dados-gerais.js?v=20261125-kpis-compactos';
-import { initCommunityRanking } from './community-ranking.js?v=v230-pocos-cavalos-alias';
+import { initCommunityRanking } from './community-ranking.js?v=v251';
 import { STATE_CENSUS_2022 } from '../data/populacao-quilombola-estados-censo-2022.js';
 
 const loading = document.querySelector('#map-loading');

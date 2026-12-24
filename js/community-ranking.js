@@ -1,7 +1,7 @@
 import { QUILOMBOLA_LOCALITIES_BY_MUNICIPALITY } from '../data/localidades-quilombolas-municipais-censo-2022.js';
 import { AGRESTE_COMMUNITY_COUNTS } from '../data/comunidades-agreste.js';
-import { MUNICIPAL_ARCHIVES } from './data.js?v=20261202-biblioteca-central-v12';
-import { AUDIOVISUAL_RECORDS } from '../data/biblioteca-audiovisual.js?v=v230-pocos-cavalos-alias';
+import { MUNICIPAL_ARCHIVES } from './data.js?v=v251';
+import { AUDIOVISUAL_RECORDS } from '../data/biblioteca-audiovisual.js?v=v251';
 
 const normalize = value => String(value || '')
   .normalize('NFD').replace(/[\u0300-\u036f]/g, '')

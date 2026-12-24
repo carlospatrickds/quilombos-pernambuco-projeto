@@ -27,5 +27,5 @@ export const DATA_STATUS = {
   population: 'Pendente de integração com tabela oficial do Censo 2022.',
   quilombola: 'Pendente de integração com a divulgação municipal do Censo 2022.',
   communities: 'Pendente de validação por município e fonte.',
-  history: 'Conteúdo editorial a ser preenchido e revisado.'
+  history: 'O Atlas ainda não traz um texto histórico sobre este município. Isso não significa ausência de comunidades ou de história quilombola.'
 };

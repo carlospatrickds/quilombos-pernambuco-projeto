@@ -1,3 +1,13 @@
+## v251 — Autoria, histórias das comunidades e nomes no mapa (23/12/2026)
+- Autoria de Joana D’Arc Alves Cardoso, orientação e programa visíveis na página inicial, também no celular, e autoria no rodapé de todas as páginas.
+- Fichas históricas do e-book, com fontes, nos painéis de Olinda, Goiana, Garanhuns, Salgueiro e Lagoa Grande (`data/historias-comunidades.js`). Nos demais municípios, aviso público no lugar do texto provisório.
+- Documentário “Conceição das Crioulas - Vestígios de Quilombo - 1996” vinculado a Salgueiro. Corrigida uma vírgula duplicada na lista de vídeos.
+- Nomes dos municípios, estados e regiões no mapa: fonte Open Sans incluída em `assets/fontes/`.
+- Retiradas duas fotografias de Cruz das Almas (Castainho), de Eduardo Cunha/Fundarpe/Secult-PE, por falta de licença confirmada. Fonte: reportagem do G1 de 18/09/2025.
+- Relatórios: comunidades de mesmo nome em municípios diferentes passam a ser tratadas separadamente.
+- Biblioteca visual: autoria, data, crédito e contador do carrossel do Lambedor acompanham a foto exibida.
+- Base: v250. Situação: candidata para teste; não publicada no GitHub.
+
 ## v232 — Refinamento dos filtros e cartografia específica do Catucá
 - Filtro renomeado para “Comunidade quilombola”, contendo apenas comunidades efetivas.
 - Criado filtro separado “Coleção / referência cultural” para Adinkra e referências institucionais.

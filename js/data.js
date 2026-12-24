@@ -141,38 +141,6 @@ export const MUNICIPAL_ARCHIVES = {
       url: "https://commons.wikimedia.org/wiki/Special:Redirect/file/Casa_da_Farinha.jpg",
       thumbnail: "https://commons.wikimedia.org/wiki/Special:FilePath/Casa_da_Farinha.jpg?width=1200",
       libraryUrl: "biblioteca.html#foto-casa-farinha-castainho"
-    },
-    {
-      type: "photograph",
-      title: "Sítio Histórico de Cruz das Almas",
-      communityName: "Castainho",
-      communityGroup: "Castainho",
-      description: "Sítio Histórico de Cruz das Almas, no quilombo Castainho, preserva suas características arquitetônicas e rituais, mesmo diante de transformações externas.",
-      author: "Eduardo Cunha",
-      date: "Não informada",
-      source: "G1 — reportagem sobre o tombamento do Sítio Histórico de Cruz das Almas; crédito fotográfico: Eduardo Cunha/Fundarpe/Secult-PE.",
-      sourceUrl: "https://g1.globo.com/pe/caruaru-regiao/noticia/2025/09/18/sitio-historico-de-cruz-das-almas-em-comunidade-quilombola-de-garanhuns-e-tombado-pelo-governo-de-pernambuco.ghtml",
-      license: "Condições de uso não informadas; confirmar com a Fundarpe/Secult-PE antes de reutilização externa.",
-      licenseUrl: "",
-      url: "assets/sitio-historico-cruz-das-almas-castainho.jpg",
-      thumbnail: "assets/sitio-historico-cruz-das-almas-castainho.jpg",
-      libraryUrl: "biblioteca.html#foto-sitio-cruz-das-almas-castainho"
-    },
-    {
-      type: "photograph",
-      title: "Interior do monumento religioso de Cruz das Almas",
-      communityName: "Castainho",
-      communityGroup: "Castainho",
-      description: "O monumento religioso é uma construção do século XVIII.",
-      author: "Eduardo Cunha",
-      date: "Não informada",
-      source: "G1 — reportagem sobre o tombamento do Sítio Histórico de Cruz das Almas; crédito fotográfico: Eduardo Cunha/Fundarpe/Secult-PE.",
-      sourceUrl: "https://g1.globo.com/pe/caruaru-regiao/noticia/2025/09/18/sitio-historico-de-cruz-das-almas-em-comunidade-quilombola-de-garanhuns-e-tombado-pelo-governo-de-pernambuco.ghtml",
-      license: "Condições de uso não informadas; confirmar com a Fundarpe/Secult-PE antes de reutilização externa.",
-      licenseUrl: "",
-      url: "assets/interior-monumento-religioso-cruz-das-almas-castainho.jpg",
-      thumbnail: "assets/interior-monumento-religioso-cruz-das-almas-castainho.jpg",
-      libraryUrl: "biblioteca.html#foto-interior-monumento-religioso-cruz-das-almas-castainho"
     }
   ],
   // Sertânia — fotografia documental do Quilombo Riacho dos Porcos.
