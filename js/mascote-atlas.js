@@ -309,7 +309,16 @@
     if (!root.isConnected) return;
     const launcherRect = launcher.getBoundingClientRect();
     const centerX = launcherRect.left + launcherRect.width / 2;
-    root.classList.toggle('is-panel-left', centerX < window.innerWidth / 2);
+    const opensRight = centerX < window.innerWidth / 2;
+    if (opensRight === root.classList.contains('is-panel-left')) return;
+    const previousOffset = launcher.offsetLeft;
+    root.classList.toggle('is-panel-left', opensRight);
+    // Depois de arrastada, a mascote fica onde foi solta: só o balão muda de lado.
+    if (root.style.left) {
+      const maxLeft = Math.max(24, window.innerWidth - root.offsetWidth - 24);
+      const left = parseFloat(root.style.left) - (launcher.offsetLeft - previousOffset);
+      root.style.left = `${Math.min(Math.max(left, 24), maxLeft)}px`;
+    }
   };
   positionSpeechPanel();
   window.addEventListener('resize', positionSpeechPanel, { passive: true });

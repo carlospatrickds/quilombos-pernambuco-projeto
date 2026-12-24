@@ -339,6 +339,8 @@
 }
 /* Quando a mascote é arrastada para o lado esquerdo, o balão abre para a direita. */
 .atlas-guide.is-panel-left{align-items:flex-start}
+/* Na metade esquerda da tela, os botões acompanham a mascote. */
+.atlas-guide.is-panel-left .atlas-guide__controlbar{align-self:flex-start;justify-content:flex-start}
 .atlas-guide.is-panel-left .atlas-guide__panel:after{
   right:auto;
   left:29px;

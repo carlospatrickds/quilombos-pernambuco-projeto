@@ -1,3 +1,9 @@
+## v254 — Zundara e seus botões juntos (24/12/2026)
+- Ao arrastar a mascote para a metade esquerda, os botões ×, M e E ficam embaixo dela.
+- A mascote permanece onde é solta; antes, saltava para o lado ao soltar.
+- Arquivos alterados: `index.html`, `css/mascote-atlas.css`, `js/mascote-atlas.js`, `js/zundara-drag.js`.
+- Base: v253.
+
 ## v253 — Nomes de estados e regiões sem repetição (23/12/2026)
 - Cada município, estado e região recebe um único nome no mapa (antes o nome se repetia em pedaços do território).
 - Pernambuco, Paraíba, Sergipe e os demais estados estreitos do litoral têm o nome ao lado da costa.

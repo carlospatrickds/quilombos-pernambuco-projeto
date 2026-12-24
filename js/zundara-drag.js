@@ -68,6 +68,10 @@
       }
 
       event.preventDefault();
+      // O balão troca de lado no meio da tela, sem tirar a mascote de baixo do cursor.
+      const previousOffset = launcher.offsetLeft;
+      root.classList.toggle('is-panel-left', event.clientX < window.innerWidth / 2);
+      offsetX += launcher.offsetLeft - previousOffset;
       setPosition(event.clientX - offsetX, event.clientY - offsetY);
     };
 
