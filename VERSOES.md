@@ -1,3 +1,9 @@
+## v252 — Escala e enquadramento do mapa (23/12/2026)
+- Barra de escala: o comprimento volta a corresponder à distância indicada.
+- Enquadramento inicial de Pernambuco calculado sem Fernando de Noronha, para o mapa abrir maior e centralizado.
+- Arquivos alterados: `index.html`, `css/style.css`, `js/app.js`, `js/mapa.js`.
+- Base: v251.
+
 ## v251 — Autoria, histórias das comunidades e nomes no mapa (23/12/2026)
 - Autoria de Joana D’Arc Alves Cardoso, orientação e programa visíveis na página inicial, também no celular, e autoria no rodapé de todas as páginas.
 - Fichas históricas do e-book, com fontes, nos painéis de Olinda, Goiana, Garanhuns, Salgueiro e Lagoa Grande (`data/historias-comunidades.js`). Nos demais municípios, aviso público no lugar do texto provisório.
