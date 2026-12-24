@@ -16,20 +16,15 @@
 @media(max-width:700px){.atlas-guide{right:8px;bottom:12px;gap:5px}.atlas-guide__launcher{width:72px;height:72px}.atlas-guide__panel{width:min(270px,calc(100vw - 92px));font-size:12px;padding:12px 13px}.atlas-guide__panel strong{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.atlas-guide__launcher,.atlas-guide__panel{transition:none}.atlas-guide.is-talking .atlas-guide__launcher,.atlas-guide.is-moving .atlas-guide__launcher{animation:none}}
 
-
 /* Controle de acessibilidade e animação sem membros artificiais */
-.atlas-guide__preference{pointer-events:auto;align-self:flex-end;margin-right:2px;padding:6px 10px;border:1px solid #cdb99f;border-radius:999px;background:#fbf7ef;color:#6d4938;font:600 11px "DM Sans",sans-serif;box-shadow:0 3px 10px #38271918;cursor:pointer}
-.atlas-guide__preference[aria-pressed="false"]{background:#eee5d8;color:#6c6257}
-.atlas-guide__preference:focus-visible{outline:3px solid #b86a4b;outline-offset:3px}
 .atlas-guide.is-winking .zundara-blink{animation:zundara-blink .48s steps(2,end) 1}
 .atlas-guide.is-winking .atlas-guide__launcher{animation:zundara-wink-body .7s ease-in-out}
 @keyframes zundara-wink-body{0%,100%{transform:translateY(0) rotate(0)}28%{transform:translateY(-8px) rotate(-5deg)}58%{transform:translateY(-3px) rotate(4deg)}}
 @keyframes zundara-blink{0%,35%,100%{opacity:0;transform:scaleY(.25)}45%,80%{opacity:1;transform:scaleY(1)}}
-@media(max-width:700px){.atlas-guide__preference{font-size:10px;padding:5px 8px}}
+
 @media(prefers-reduced-motion:reduce){.atlas-guide.is-winking .zundara-blink,.atlas-guide.is-winking .atlas-guide__launcher{animation:none}}
 
 .atlas-guide.is-disabled{gap:0}
-.atlas-guide.is-disabled .atlas-guide__preference{display:inline-flex}
 .atlas-guide__launcher[hidden]{display:none}
 
 /* Zundara descansa quando o visitante desliga o guia */
@@ -37,12 +32,9 @@
 .atlas-guide.is-sleeping .atlas-guide__launcher{transform:rotate(-7deg) translateY(5px);filter:grayscale(.28) brightness(.88) drop-shadow(0 3px 6px #2e201d25);animation:zundara-sleep 2.8s ease-in-out infinite}
 .atlas-guide.is-sleeping .atlas-guide__launcher:after{content:"Zzz";position:absolute;right:-5px;top:-9px;color:#8b765d;font:700 19px "DM Serif",serif;letter-spacing:1px;text-shadow:0 1px #fbf7ef;animation:zundara-dream 2.8s ease-in-out infinite}
 .atlas-guide.is-sleeping .zundara-blink{opacity:0;}
-.atlas-guide.is-sleeping .atlas-guide__preference{background:#eee5d8;color:#6c6257}
 @keyframes zundara-sleep{0%,100%{transform:rotate(-7deg) translateY(5px)}50%{transform:rotate(-5deg) translateY(8px)}}
 @keyframes zundara-dream{0%,100%{transform:translate(0,4px) scale(.9);opacity:.55}50%{transform:translate(5px,-5px) scale(1.12);opacity:1}}
 @media(prefers-reduced-motion:reduce){.atlas-guide.is-sleeping .atlas-guide__launcher,.atlas-guide.is-sleeping .atlas-guide__launcher:after{animation:none}}
-
-
 
 /* Poses PNG oficiais do Zundara */
 .atlas-guide__launcher img{
@@ -63,59 +55,8 @@
   .atlas-guide:not(.is-disabled):not(.is-talking):not(.is-moving) .atlas-guide__launcher{animation:none}
 }
 
-
 /* Controle horizontal: ação principal + seletor M/E */
 .atlas-guide__controlbar{pointer-events:none;display:flex;align-items:center;justify-content:flex-end;gap:0;align-self:flex-end;max-width:calc(100vw - 20px)}
-.atlas-guide__preference{
-  order:0;
-  align-self:stretch;
-  margin:0;
-  min-height:48px;
-  padding:0 16px;
-  border:1px solid #d8c8b1;
-  border-radius:999px 0 0 999px;
-  background:#eee5d8;
-  color:#6d6257;
-  font:600 15px "DM Sans",sans-serif;
-  box-shadow:none;
-  white-space:nowrap;
-}
-.atlas-guide__mode{
-  pointer-events:auto;
-  display:flex;
-  align-items:center;
-  align-self:stretch;
-  gap:0;
-  min-height:48px;
-  padding:4px;
-  margin-left:-9px;
-  border:1px solid #d8c8b1;
-  border-left:0;
-  border-radius:0 999px 999px 0;
-  background:#eee5d8;
-}
-.atlas-guide__mode-option{
-  width:42px;
-  height:38px;
-  border:0;
-  border-radius:999px;
-  background:transparent;
-  color:#6d6257;
-  font:700 17px "DM Sans",sans-serif;
-  cursor:pointer;
-}
-.atlas-guide__mode-option.is-selected{
-  background:#c9c9c9;
-  color:#292b28;
-  box-shadow:inset 0 0 0 1px #b9b9b9;
-}
-.atlas-guide__mode-option:focus-visible,
-.atlas-guide__preference:focus-visible{
-  outline:3px solid #b86a4b;
-  outline-offset:2px;
-  z-index:2;
-}
-.atlas-guide.is-disabled .atlas-guide__preference{background:#eee5d8;color:#6d6257}
 .atlas-guide__launcher[hidden]{display:none}
 .atlas-guide.is-sleep-hidden .atlas-guide__launcher{
   opacity:0;
@@ -125,79 +66,16 @@
   transition:opacity .35s ease,transform .35s ease,visibility .35s;
 }
 .atlas-guide.is-sleep-hidden .atlas-guide__launcher:after{opacity:0}
-@media(max-width:700px){
-  .atlas-guide__preference{min-height:42px;padding:0 12px;font-size:13px}
-  .atlas-guide__mode{min-height:42px;padding:3px}
-  .atlas-guide__mode-option{width:34px;height:34px;font-size:15px}
-}
-@media(prefers-reduced-motion:reduce){.atlas-guide.is-sleep-hidden .atlas-guide__launcher{transition:none}}
 
+@media(prefers-reduced-motion:reduce){.atlas-guide.is-sleep-hidden .atlas-guide__launcher{transition:none}}
 
 /* v180 — controle compacto com ação principal centralizada */
 .atlas-guide__controlbar{
   width:max-content;
   max-width:calc(100vw - 24px);
 }
-.atlas-guide__preference{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  box-sizing:border-box;
-  width:188px;
-  min-width:188px;
-  min-height:40px;
-  padding:0 10px;
-  text-align:center;
-  font-size:14px;
-  line-height:1.15;
-  border-radius:999px 0 0 999px;
-}
-.atlas-guide__mode{
-  box-sizing:border-box;
-  min-height:40px;
-  padding:3px;
-  margin-left:-1px;
-}
-.atlas-guide__mode-option{
-  box-sizing:border-box;
-  width:32px;
-  height:32px;
-  font-size:15px;
-}
-@media(max-width:700px){
-  .atlas-guide__preference{
-    width:174px;
-    min-width:174px;
-    min-height:38px;
-    padding:0 8px;
-    font-size:13px;
-  }
-  .atlas-guide__mode{min-height:38px;padding:3px}
-  .atlas-guide__mode-option{width:29px;height:30px;font-size:14px}
-}
-
-
 
 /* v182 — reduzir em 20% a área esquerda e aproximar o texto do seletor M/E */
-.atlas-guide__preference{
-  width:174px !important;
-  min-width:174px !important;
-  flex:0 0 174px;
-  justify-content:flex-end !important;
-  text-align:right !important;
-  padding-left:8px !important;
-  padding-right:12px !important;
-}
-@media(max-width:700px){
-  .atlas-guide__preference{
-    width:157px !important;
-    min-width:157px !important;
-    flex-basis:157px;
-    padding-left:7px !important;
-    padding-right:10px !important;
-  }
-}
-
 
 /* v183 — centralizar o rótulo entre a borda esquerda e o botão E */
 .atlas-guide__controlbar{
@@ -207,45 +85,14 @@
   height:40px;
   max-width:calc(100vw - 24px);
 }
-.atlas-guide__preference{
-  position:absolute;
-  left:0;
-  top:0;
-  bottom:0;
-  z-index:1;
-  display:flex;
-  align-items:center;
-  justify-content:center !important;
-  box-sizing:border-box;
-  width:calc(100% - 35px) !important;
-  min-width:0 !important;
-  height:40px;
-  padding:0 8px !important;
-  text-align:center !important;
-}
-.atlas-guide__mode{
-  position:absolute;
-  right:0;
-  top:0;
-  bottom:0;
-  z-index:2;
-  height:40px;
-}
 @media(max-width:700px){
   .atlas-guide__controlbar{width:224px;height:38px}
-  .atlas-guide__preference{
-    width:calc(100% - 32px) !important;
-    height:38px;
-    min-height:38px;
-  }
-  .atlas-guide__mode{height:38px;min-height:38px}
 }
 
 /* Destaque da saudação regional de Pernambuco */
 .atlas-guide.is-pernambuco-greeting .atlas-guide__panel{border:2px solid #783f32;box-shadow:0 10px 30px #38271945;background:#fff8e9}
 .atlas-guide.is-pernambuco-greeting .atlas-guide__panel strong{font-family:'Fraunces','DM Serif',serif;font-size:23px;line-height:1.2;color:#783f32;margin:0 24px 0 0}
 @media(max-width:700px){.atlas-guide.is-pernambuco-greeting .atlas-guide__panel strong{font-size:19px}}
-
 
 /* v209 — controles compactos da Zundara */
 .atlas-guide__controlbar{
@@ -258,69 +105,6 @@
   height:auto;
   max-width:calc(100vw - 16px);
 }
-.atlas-guide__preference{
-  position:static;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center !important;
-  flex:0 0 32px;
-  width:32px !important;
-  min-width:32px !important;
-  height:32px;
-  min-height:32px;
-  margin:0;
-  padding:0 !important;
-  border:1px solid #cdb99f;
-  border-radius:50%;
-  background:#fbf7ef;
-  color:#783f32;
-  font:600 23px/1 "DM Sans",sans-serif;
-  text-align:center !important;
-  box-shadow:0 2px 7px #38271920;
-  cursor:pointer;
-}
-.atlas-guide__preference[aria-pressed="false"]{
-  background:#e8eee2;
-  border-color:#aab99a;
-  color:#49633d;
-}
-.atlas-guide__mode{
-  position:static;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:3px;
-  height:32px;
-  min-height:32px;
-  padding:0;
-  margin:0;
-  border:0;
-  border-radius:0;
-  background:transparent;
-}
-.atlas-guide__mode-option{
-  width:28px;
-  height:28px;
-  padding:0;
-  border:1px solid #d8c8b1;
-  border-radius:50%;
-  background:#eee5d8;
-  color:#6d6257;
-  font:700 12px "DM Sans",sans-serif;
-}
-.atlas-guide__mode-option.is-selected{
-  background:#c9c9c9;
-  border-color:#b9b9b9;
-  color:#292b28;
-  box-shadow:inset 0 0 0 1px #b9b9b9;
-}
-.atlas-guide.is-disabled .atlas-guide__preference{display:inline-flex}
-@media(max-width:700px){
-  .atlas-guide__preference{flex-basis:30px;width:30px !important;min-width:30px !important;height:30px;min-height:30px;font-size:22px}
-  .atlas-guide__mode{height:30px;min-height:30px}
-  .atlas-guide__mode-option{width:26px;height:26px;font-size:11px}
-}
-
 
 /* v210 — margem responsiva e balão protegido das bordas */
 .atlas-guide{
@@ -354,3 +138,38 @@
   .atlas-guide__launcher,
   .atlas-guide__controlbar{max-width:calc(100vw - 48px)}
 }
+
+/* v255 — um único botão de opções */
+.atlas-guide__controlbar{flex-direction:row-reverse;justify-content:flex-start}
+.atlas-guide.is-panel-left .atlas-guide__controlbar{flex-direction:row}
+.atlas-guide__options{display:flex;gap:5px}
+.atlas-guide__options[hidden],.atlas-guide__option[hidden]{display:none}
+.atlas-guide__menu,.atlas-guide__option{
+  pointer-events:auto;box-sizing:border-box;height:34px;padding:0 13px;border:1px solid #cdb99f;border-radius:999px;
+  background:#fbf7ef;color:#783f32;font:600 13px/1 "DM Sans",sans-serif;white-space:nowrap;
+  box-shadow:0 2px 7px #38271920;cursor:pointer
+}
+.atlas-guide__menu:not(.is-call){width:34px;padding:0;font-size:20px}
+.atlas-guide__menu:hover,.atlas-guide__option:hover{background:#eee5d8}
+.atlas-guide__menu:focus-visible,.atlas-guide__option:focus-visible{outline:3px solid #b86a4b;outline-offset:2px}
+
+/* v256 — roteiro da Zundara */
+.atlas-guide.is-tour .atlas-guide__panel{width:min(350px,calc(100vw - 60px));max-height:calc(100dvh - 210px);overflow-y:auto}
+.atlas-guide.is-tour .atlas-guide__panel:after{display:none}
+.atlas-guide__extra{display:grid;gap:9px;margin-top:9px}
+.atlas-guide__extra[hidden]{display:none}
+.atlas-guide__panel .zundara-tour__question{padding:8px 11px;border-left:3px solid #b86a4b;background:#f3ebdd;font-weight:600}
+.zundara-tour__actions{display:flex;flex-wrap:wrap;gap:7px}
+.zundara-tour__button{min-height:36px;padding:0 13px;border:1px solid #cdb99f;border-radius:999px;background:#fbf7ef;color:#783f32;font:600 13px/1.1 "DM Sans",sans-serif;cursor:pointer}
+.zundara-tour__button:hover{background:#eee5d8}
+.zundara-tour__button.is-primary{background:#783f32;border-color:#783f32;color:#fbf7ef}
+.zundara-tour__button.is-primary:hover{background:#623126}
+.zundara-tour__progress,.zundara-tour__caption{color:#6d5a46;font-size:12px}
+.zundara-tour__search{display:grid;gap:5px;font-weight:600}
+.zundara-tour__search input{box-sizing:border-box;width:100%;height:38px;padding:0 11px;border:1px solid #a98668;border-radius:8px;background:#fff;color:#3d2500;font:400 16px "DM Sans",sans-serif}
+.zundara-tour__list{display:grid;gap:4px;max-height:min(190px,28dvh);overflow-y:auto}
+.zundara-tour__option{display:grid;gap:2px;padding:7px 10px;border:1px solid #e3d5c1;border-radius:8px;background:#fff;color:#3d2500;font:400 13px/1.3 "DM Sans",sans-serif;text-align:left;cursor:pointer}
+.zundara-tour__option:hover{background:#f3ebdd}
+.zundara-tour__option small{color:#6d5a46;font-size:12px}
+.zundara-tour__button:focus-visible,.zundara-tour__option:focus-visible,.zundara-tour__search input:focus-visible{outline:3px solid #b86a4b;outline-offset:1px}
+@media(min-width:701px){.atlas-guide.is-docked-left{left:92px;right:auto}}

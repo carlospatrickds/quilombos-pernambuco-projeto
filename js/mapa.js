@@ -580,6 +580,9 @@ export function bindMapInteractions(map, geojson, options = {}) {
         kind: 'municipality',
         name: municipalityName,
         code: id,
+        population: quilombolaPopulation,
+        communityCount,
+        communitySource: sourceFeature.properties._community_source || '',
         hasCommunity: Number.isFinite(communityCount) && communityCount > 0,
         hasQuilombolaPopulation: Number.isFinite(quilombolaPopulation) && quilombolaPopulation > 0,
         communityName: searchedCommunityName || null,
@@ -759,6 +762,21 @@ export function bindMapInteractions(map, geojson, options = {}) {
     if(feature)handleFeatureClick(feature,event.lngLat,Boolean(bubble));
   });
 
+  // Abre a comunidade pedida pelo roteiro da Zundara, mesmo que o pedido chegue antes do mapa.
+  function openRequestedCommunity() {
+    const request = window.atlasPendingCommunity;
+    const feature = request && geojson.features.find(item => String(item.properties._app_code || item.properties._app_id).padStart(7,'0') === request.code);
+    if (!feature) return;
+    window.atlasPendingCommunity = null;
+    options.onCommunitySearchSelect?.(feature, request.name);
+    selectFeature(feature, true, request.name);
+    const content = document.querySelector('#municipio-panel');
+    const history = request.history && content?.querySelector('.community-ebook-history');
+    if (content) content.scrollTop = history ? history.getBoundingClientRect().top - content.getBoundingClientRect().top - 20 : 0;
+  }
+  window.addEventListener('atlas:open-community', openRequestedCommunity);
+  window.setTimeout(openRequestedCommunity, 700);
+
   const search = document.querySelector('#municipio-search');
   const suggestions = document.querySelector('#search-suggestions');
   let matches = [];
@@ -920,7 +938,7 @@ export function addStateLayer(map, geojson, stateData) {
     const p=feature.properties;
     const stateName = p._app_name || p.name || 'Estado';
     window.dispatchEvent(new CustomEvent('atlas:map-item-selected', {
-      detail: { kind: 'state', name: stateName, code: String(p._app_code || '').padStart(2,'0'), view: activeAtlasMapView }
+      detail: { kind: 'state', name: stateName, population: byCode.get(String(p._app_code || '').padStart(2,'0'))?.quilombolaTotal ?? null, code: String(p._app_code || '').padStart(2,'0'), view: activeAtlasMapView }
     }));
     const item=byCode.get(String(p._app_code).padStart(2,'0'));
     const fmt=value=>value===null||value===undefined||Number(value)<0?'Não divulgado':new Intl.NumberFormat('pt-BR').format(Number(value));
@@ -1045,7 +1063,7 @@ export function addMacroRegionLayer(map,geojson) {
     const feature=event.features?.[0];if(!feature)return;
     const p=feature.properties;
     window.dispatchEvent(new CustomEvent('atlas:map-item-selected', {
-      detail: { kind: 'macroregion', name: p._region_name || 'Região', view: activeAtlasMapView }
+      detail: { kind: 'macroregion', name: p._region_name || 'Região', population: Number(p._quilombola), view: activeAtlasMapView }
     }));
     const fmt=value=>value<0?'Não disponível':new Intl.NumberFormat('pt-BR').format(value);
     const pct=value=>value<0?'Não disponível':value.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2})+'%';

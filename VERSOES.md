@@ -1,3 +1,19 @@
+## v256 — Roteiro da Zundara (24/12/2026)
+- Roteiro de quatro paradas: o mapa, uma comunidade, um registro e um direito, com uma pergunta em cada parada.
+- O estudante escolhe entre todas as comunidades da lista do Censo 2022 usada pelo Atlas e as que têm vídeo no acervo, ou sorteia uma.
+- As cinco comunidades do e-book têm falas próprias; as demais têm falas montadas com os dados do Atlas, sem histórias inventadas.
+- Arquivo novo: `js/roteiro-zundara.js`.
+- Arquivos alterados: todas as páginas `.html`, `css/mascote-atlas.css`, `js/mascote-atlas.js`, `js/mapa.js`, `js/app.js`.
+- Base: v255.
+
+## v255 — Zundara mais discreta e com dados (24/12/2026)
+- O balão se fecha sozinho depois do tempo de leitura e só se apresenta na primeira página da visita. Nas outras, a explicação aparece no primeiro clique.
+- Os botões ×, M e E deram lugar a um botão de opções, com "Dormir" e "Esconder".
+- No mapa, a Zundara informa a população quilombola e o número de comunidades do lugar escolhido, com a fonte.
+- Página "Como ler o Atlas" atualizada com os novos botões.
+- Arquivos alterados: todas as páginas `.html`, `css/mascote-atlas.css`, `js/mascote-atlas.js`, `js/mapa.js`, `js/app.js`.
+- Base: v254.
+
 ## v254 — Zundara e seus botões juntos (24/12/2026)
 - Ao arrastar a mascote para a metade esquerda, os botões ×, M e E ficam embaixo dela.
 - A mascote permanece onde é solta; antes, saltava para o lado ao soltar.
