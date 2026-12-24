@@ -149,6 +149,9 @@ async function start() {
         setNortheastPeMode(map, document.querySelector('#northeast-map-mode .map-mode-button.active')?.dataset.mapMode || 'subregioes');
       }
 
+      // Fora do Nordeste, a camada de Pernambuco sobreposta não pode cobrir o mapa.
+      if (region !== 'nordeste' && northeastPeOverlayLoaded) setNortheastPeMode(map, 'off');
+
       const mesoLegend = document.querySelector('#mesoregion-legend');
       if (mesoLegend) mesoLegend.style.display = region === 'pernambuco' ? 'flex' : 'none';
       const meshLabel = document.querySelector('#map-mesh-label');

@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#F3EBDD">
-  <title>Quilombolas em Pernambuco | Atlas territorial</title>
+  <meta name="theme-color" content="#5F6B45">
+  <title>Quilombolas em Pernambuco | Atlas territorial</title><link rel="icon" href="favicon.ico?v=v258" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="assets/icones/favicon-32.png?v=v258"><link rel="icon" type="image/svg+xml" href="assets/icones/favicon.svg?v=v258"><link rel="apple-touch-icon" href="assets/icones/apple-touch-icon.png?v=v259"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Quilombos PE">
   <link rel="preconnect" href="https://unpkg.com"> 
   <link rel="preconnect" href="https://fonts.googleapis.com"> 
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin> 
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
   <link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
-  <link href="css/style.css?v=v253" rel="stylesheet">
+  <link href="css/style.css?v=v259" rel="stylesheet">
   <link href="css/mapa.css?v=20261205-tooltip-v166" rel="stylesheet">
   <link href="css/painel.css?v=v251" rel="stylesheet">
   <link href="css/biblioteca.css?v=20261127-biblioteca-v120" rel="stylesheet">
@@ -21,7 +21,7 @@
   <div class="app-shell">
     <header class="topbar">
       <a class="brand" href="#" aria-label="Quilombolas em Pernambuco, início">
-        <span class="brand-mark">Q</span>
+        <span class="brand-mark"><img src="assets/icones/favicon.svg?v=v258" alt="" width="38" height="38"></span>
         <span><small>ATLAS TERRITORIAL</small><strong>Quilombolas em Pernambuco</strong></span>
       </a>
       <div class="topbar-meta" title="Trabalho desenvolvido por Joana D’Arc Alves Cardoso, no âmbito de pesquisa de mestrado. Material acadêmico em elaboração; não constitui publicação ou base oficial de dados." aria-label="Produto educacional acadêmico, não oficial. Trabalho de Joana D’Arc Alves Cardoso, desenvolvido no âmbito de pesquisa de mestrado."><span class="status-dot"></span> Produto educacional acadêmico · Não oficial</div>
@@ -198,7 +198,7 @@
           <div class="map-actions">
             <div class="map-mode-toggle community-layer-control" id="community-layer-control" role="group" aria-label="Comunidades quilombolas" hidden><span class="community-layer-label">Comunidades quilombolas</span><div class="map-toggle-segment community-toggle-segment"><button type="button" class="map-mode-button community-show-button active" id="community-layer-show" aria-pressed="true">Mostrar</button><button type="button" class="map-mode-button community-hide-button" id="community-layer-hide" aria-pressed="false">Ocultar</button></div></div>
             <div class="map-mode-toggle community-layer-control" id="population-layer-control" role="group" aria-label="População quilombola sem comunidade identificada" hidden><span class="community-layer-label">População quilombola sem comunidade identificada</span><div class="map-toggle-segment community-toggle-segment"><button type="button" class="map-mode-button active" id="population-layer-show" aria-pressed="true">Mostrar</button><button type="button" class="map-mode-button" id="population-layer-hide" aria-pressed="false">Ocultar</button></div></div>
-            <div class="map-mode-toggle" id="pernambuco-map-mode" role="group" aria-label="Visualização do mapa de Pernambuco" hidden><button type="button" class="map-mode-button active" data-map-mode="municipios" aria-pressed="true">Municípios</button><button type="button" class="map-mode-button" data-map-mode="subregioes" aria-pressed="false" aria-label="Recortes territoriais de Pernambuco"><span>Recortes</span><span class="map-mode-second-line">territoriais</span></button></div>
+            <div class="map-mode-toggle" id="pernambuco-map-mode" role="group" aria-label="Visualização do mapa de Pernambuco" hidden><button type="button" class="map-mode-button active" data-map-mode="municipios" aria-pressed="true">Municípios</button><button type="button" class="map-mode-button" data-map-mode="subregioes" aria-pressed="false" aria-label="Recortes territoriais de Pernambuco" style="column-gap:.3em"><span>Recortes</span><span class="map-mode-second-line">territoriais</span></button></div>
             <div class="map-mode-toggle tooltip-layer-control" id="tooltip-layer-control" role="group" aria-label="Etiquetas informativas" hidden><span class="community-layer-label">Etiquetas informativas</span><div class="map-toggle-segment"><button type="button" class="map-mode-button active" id="map-tooltip-on" aria-pressed="true">Ligadas</button><button type="button" class="map-mode-button" id="map-tooltip-off" aria-pressed="false">Desligadas</button></div></div>
             <div class="map-mode-toggle" id="brazil-map-mode" role="group" aria-label="Modo de visualização do mapa do Brasil" hidden><button type="button" class="map-mode-button active" data-map-mode="regioes" aria-pressed="true">Regiões</button><button type="button" class="map-mode-button" data-map-mode="estados" aria-pressed="false">Estados</button></div>
             <button id="community-ranking-trigger" class="community-ranking-trigger" type="button" hidden>Ranking de comunidades <span aria-hidden="true">↗</span></button>
@@ -261,7 +261,7 @@
     </section>
     <footer class="site-footer">
       <span>QUILOMBOLAS EM PERNAMBUCO</span>
-      <div class="footer-credit"><span class="footer-status">Protótipo educacional · v256</span><span class="footer-author">Autoria: Joana D’Arc Alves Cardoso</span><span class="footer-author">Site: Patrick da Silva</span><nav class="footer-social" aria-label="Contato do responsável"><a href="https://wa.me/5581999200504" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.3-4.7A8.5 8.5 0 1 1 20.5 11.7Z"/><path d="M8.4 8.2c.3-.6.6-.6.9-.6h.5c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4-.1.6l-.6.7c-.2.2-.2.4 0 .7.5.9 1.2 1.6 2.1 2.1.3.2.5.2.7 0l.8-.9c.2-.2.4-.2.6-.1l1.6.8c.3.1.4.3.4.5 0 .3-.2 1.1-.7 1.5-.5.5-1.2.7-1.9.6-1.1-.2-2.5-.9-3.8-2.1-1.1-1-2-2.4-2.2-3.5-.2-.9.2-1.8.5-2.4Z"/></svg></a><a href="https://www.instagram.com/carlospatricks/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a><a href="mailto:carlos.patrick@hotmail.com" aria-label="E-mail" title="E-mail"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></a><a href="https://www.linkedin.com/in/carlospatrick-calculosjudiciais/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Patrick da Silva" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9v10M5 5.5v.1M10 19v-6a4 4 0 0 1 8 0v6M10 10v9"/></svg></a></nav></div>
+      <div class="footer-credit"><span class="footer-status">Protótipo educacional · v259</span><span class="footer-author">Autoria: Joana D’Arc Alves Cardoso</span><span class="footer-author">Site: Patrick da Silva</span><nav class="footer-social" aria-label="Contato do responsável"><a href="https://wa.me/5581999200504" target="_blank" rel="noopener" aria-label="WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.3-4.7A8.5 8.5 0 1 1 20.5 11.7Z"/><path d="M8.4 8.2c.3-.6.6-.6.9-.6h.5c.2 0 .4.1.5.4l.7 1.7c.1.2.1.4-.1.6l-.6.7c-.2.2-.2.4 0 .7.5.9 1.2 1.6 2.1 2.1.3.2.5.2.7 0l.8-.9c.2-.2.4-.2.6-.1l1.6.8c.3.1.4.3.4.5 0 .3-.2 1.1-.7 1.5-.5.5-1.2.7-1.9.6-1.1-.2-2.5-.9-3.8-2.1-1.1-1-2-2.4-2.2-3.5-.2-.9.2-1.8.5-2.4Z"/></svg></a><a href="https://www.instagram.com/carlospatricks/" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a><a href="mailto:carlos.patrick@hotmail.com" aria-label="E-mail" title="E-mail"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg></a><a href="https://www.linkedin.com/in/carlospatrick-calculosjudiciais/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn de Patrick da Silva" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9v10M5 5.5v.1M10 19v-6a4 4 0 0 1 8 0v6M10 10v9"/></svg></a></nav></div>
     </footer>
   </div>
 
@@ -384,7 +384,7 @@
       console.error('Erro assíncrono não tratado no Atlas:', event.reason);
     });
   </script>
-  <script type="module" src="js/app.js?v=v256"></script>
+  <script type="module" src="js/app.js?v=v257"></script>
 <script>
   document.getElementById('refresh-atlas')?.addEventListener('click', () => window.location.reload());
 </script>

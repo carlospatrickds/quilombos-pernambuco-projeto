@@ -1426,3 +1426,7 @@ body::after{
 /* v251: autoria visível na página inicial, também no celular */
 .atlas-authorship{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin:0 0 28px;padding:14px 18px;border-left:3px solid var(--terra);background:rgba(251,248,241,.7);color:#5C4A38;font-size:13px;line-height:1.55}
 .atlas-authorship strong{flex-basis:100%;color:#3D2500;font-family:Fraunces,Georgia,serif;font-size:18px;font-weight:500}
+
+/* v259 — ícone do Atlas (Roda de quilombo) no cabeçalho */
+.brand-mark{border:0}
+.brand-mark img{display:block;width:100%;height:100%}

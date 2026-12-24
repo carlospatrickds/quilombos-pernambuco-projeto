@@ -1,3 +1,23 @@
+## v259 — Ícone no cabeçalho e atalho no celular (24/12/2026)
+- O ícone Roda de quilombo substitui a letra Q no cabeçalho de todas as páginas.
+- O Atlas pode ser adicionado à tela inicial do celular ou à área de trabalho, com nome curto "Quilombos PE" e ícone próprio.
+- Títulos das páginas padronizados.
+- Arquivos novos: `manifest.webmanifest`, `assets/icones/icone-192.png`, `assets/icones/icone-maskable-512.png`.
+- Arquivos alterados: todas as páginas `.html`, `css/style.css`, ícones em `assets/icones`.
+- Base: v258.
+
+## v258 — Ícone do Atlas (24/12/2026)
+- A Roda de quilombo (pessoas em roda formando a letra Q) passa a ser o ícone do site na aba do navegador, nos favoritos e na tela inicial do celular.
+- Arquivos novos: `favicon.ico` e a pasta `assets/icones`.
+- Arquivos alterados: todas as páginas `.html`.
+- Base: v257.
+
+## v257 — Volta do Nordeste para Pernambuco (24/12/2026)
+- Ao voltar da escala Nordeste para Pernambuco ou Brasil, a camada do Nordeste deixa de cobrir o mapa.
+- O botão "Recortes territoriais" aparece com espaço entre as palavras no computador.
+- Arquivos alterados: `index.html`, `js/app.js`.
+- Base: v256.
+
 ## v256 — Roteiro da Zundara (24/12/2026)
 - Roteiro de quatro paradas: o mapa, uma comunidade, um registro e um direito, com uma pergunta em cada parada.
 - O estudante escolhe entre todas as comunidades da lista do Censo 2022 usada pelo Atlas e as que têm vídeo no acervo, ou sorteia uma.
