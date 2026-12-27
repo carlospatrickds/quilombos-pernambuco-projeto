@@ -1,3 +1,8 @@
+## v267 — Vídeo na página Tutorial (27/12/2026)
+- Entra o tutorial em vídeo, com um botão em cada passo para assistir só àquela parte.
+- Arquivos alterados: `tutorial.html`, `index.html`, `sw.js`.
+- Base: v266.
+
 ## v266 — Página Tutorial (27/12/2026)
 - Página nova, com o passo a passo de cada parte do Atlas, em imagens. Ela entra no menu de todas as páginas e funciona sem internet.
 - O lugar do vídeo está pronto. Basta colar o link do YouTube em `data-youtube`, em `tutorial.html`. Sem link, essa parte não aparece.
