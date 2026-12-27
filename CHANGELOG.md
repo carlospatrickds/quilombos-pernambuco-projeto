@@ -1,3 +1,9 @@
+## v262 — Preparação para o domínio próprio (27/12/2026)
+- O botão da tela inicial e o da Biblioteca audiovisual deixam de depender da pasta `/quilombos-pernambuco-projeto`. O site funciona no endereço antigo e em quilombosdepernambuco.com.br.
+- As fichas e os gabaritos em PDF trazem o endereço novo.
+- Arquivos alterados: `index.html`, `biblioteca-audiovisual.html`, `sw.js`, `assets/jogos/fichas`, `README.md`, `docs/DOCUMENTACAO_ATLAS.md`.
+- Base: v261.
+
 ## v261 — Jogos do Atlas (27/12/2026)
 - Página nova de jogos: "Monte e descubra", com três fotografias, quatro caça-palavras e quatro palavras cruzadas, por região.
 - Fichas dos jogos de palavras em PDF, com o gabarito em arquivo separado.

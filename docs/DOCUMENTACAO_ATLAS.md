@@ -3,7 +3,7 @@
 **Versão:** 1.0  
 **Data de atualização:** 24/11/2026  
 **Repositório:** https://github.com/carlospatrickds/quilombos-pernambuco-projeto  
-**Publicação:** https://carlospatrickds.github.io/quilombos-pernambuco-projeto/
+**Publicação:** https://quilombosdepernambuco.com.br/ (GitHub Pages; o endereço antigo, carlospatrickds.github.io/quilombos-pernambuco-projeto/, encaminha para ele)
 
 ## 1. Objetivo
 

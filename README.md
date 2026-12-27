@@ -137,7 +137,7 @@ MapLibre GL JS 4.7.1, carregada por CDN. O projeto não utiliza framework ou bui
 4. Escolha a branch `main` e a pasta `/ (root)`; salve.
 5. Aguarde o GitHub informar o endereço publicado.
 
-O projeto usa caminhos relativos (`./css`, `./js`, `./data`), adequados a um site de projeto no formato `https://usuario.github.io/nome-do-repositorio/`. Não renomeie nem mova isoladamente as pastas `css`, `js` e `data`.
+O projeto usa caminhos relativos (`./css`, `./js`, `./data`), adequados a um site de projeto no formato `https://usuario.github.io/nome-do-repositorio/` e também a um domínio próprio, como `https://quilombosdepernambuco.com.br`. O arquivo `CNAME`, criado pelo GitHub quando o domínio é configurado, não deve ser apagado. Não renomeie nem mova isoladamente as pastas `css`, `js` e `data`.
 
 Se abrir no GitHub o código-fonte do repositório, isso não é o site publicado. Use o endereço exibido em **Settings → Pages**. Para diagnosticar o endereço público específico, é necessário conferir a URL do repositório e a URL do Pages.
 
