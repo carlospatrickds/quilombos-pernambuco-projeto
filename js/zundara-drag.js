@@ -1,4 +1,4 @@
-/* Zundara arrastável — v208
+/* Zundara arrastável — v263
    Movimentação livre temporária: não grava posição no localStorage.
    A área completa do widget permanece dentro da janela, com margem de 8 px.
 */
@@ -107,6 +107,8 @@
       suppressClick = false;
     }, true);
 
+    // Impede que o navegador arraste a imagem ou uma seleção de texto no lugar da mascote.
+    launcher.addEventListener('mousedown', (event) => event.preventDefault());
     launcher.addEventListener('dragstart', (event) => event.preventDefault());
 
     window.addEventListener('resize', () => {

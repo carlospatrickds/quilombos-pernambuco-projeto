@@ -9,7 +9,7 @@
 
 Desenvolver um atlas territorial interativo dos municípios de Pernambuco, com foco na presença, história, memória e identidade das comunidades quilombolas. O mapa municipal em 3D é a interface de exploração; os dados estatísticos, registros comunitários, referências históricas e imagens devem ser apresentados com fonte, ano de referência e data de consulta.
 
-O atlas é um produto educacional em desenvolvimento. Não substitui cadastros oficiais, processos de certificação, reconhecimento ou titulação.
+O atlas compõe, com o e-book, um produto educacional em desenvolvimento. Não substitui cadastros oficiais, processos de certificação, reconhecimento ou titulação.
 
 ## 2. Estado atual do projeto
 

@@ -1,6 +1,6 @@
 // Atlas sem internet: guarda no aparelho uma cópia do site e das malhas do IBGE.
 // Ao publicar uma versão nova, mude VERSAO para o aparelho baixar a cópia de novo.
-const VERSAO = 'v262';
+const VERSAO = 'v263';
 const COPIA = 'atlas-quilombos-' + VERSAO;
 const COPIA_IBGE = 'atlas-quilombos-ibge';
 const BASE = new URL('./', self.location).href;

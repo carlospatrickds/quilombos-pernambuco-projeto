@@ -1,3 +1,11 @@
+## v263 — Zundara arrastável em todas as páginas (27/12/2026)
+- Zundara só podia ser arrastada na tela inicial. Agora pode em todas as páginas em que aparece.
+- O navegador não interrompe mais o movimento ao tentar arrastar a imagem ou um texto selecionado.
+- O menu sanduíche de "Entenda os reconhecimentos" estava sem estilo e aparecia como uma seta. Foi corrigido.
+- Os créditos passam a dizer que o Atlas compõe, com o e-book, o produto educacional.
+- Arquivos alterados: todas as páginas `.html`, `js/relatorios.js`, `css/reconhecimentos.css`, `css/zundara-drag.css`, `js/zundara-drag.js`, `sw.js`.
+- Base: v262.
+
 ## v262 — Preparação para o domínio próprio (27/12/2026)
 - O botão da tela inicial e o da Biblioteca audiovisual deixam de depender da pasta `/quilombos-pernambuco-projeto`. O site funciona no endereço antigo e em quilombosdepernambuco.com.br.
 - As fichas e os gabaritos em PDF trazem o endereço novo.

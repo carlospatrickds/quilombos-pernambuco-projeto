@@ -18,3 +18,7 @@
 .atlas-guide.is-dragging .atlas-guide__controlbar{
   pointer-events:none;
 }
+.atlas-guide__launcher img{
+  -webkit-user-drag:none;
+  user-select:none;
+}

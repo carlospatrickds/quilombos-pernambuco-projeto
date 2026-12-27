@@ -45,3 +45,27 @@
 .recognition-sources>p{color:#705F4B;font-size:10px;line-height:1.6}
 .recognition-back{margin:20px 0 36px}
 @media(max-width:720px){.recognition-nav a{font-size:11px}.recognition-hero{margin:0 0 30px}.recognition-cards{grid-template-columns:1fr}.recognition-card{min-height:0;padding:17px}.recognition-card h2{font-size:19px}.recognition-section{padding:18px 15px;margin-bottom:16px}.recognition-section-heading{gap:10px}.recognition-section h2{font-size:24px}.recognition-section>p{font-size:12px}.reading-table{grid-template-columns:1fr}.official-links{display:grid;gap:11px}}
+
+/* Menu sanduíche: a página não carrega guia.css nem biblioteca.css. */
+.topbar .site-menu{position:relative;margin-left:auto;z-index:50;flex:0 0 auto}
+.topbar .site-menu>summary{list-style:none;width:42px;height:42px;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer;background:rgba(251,248,241,.72)}
+.topbar .site-menu>summary::-webkit-details-marker{display:none}
+.topbar .site-menu>summary::marker{content:""}
+.topbar .site-menu>summary span{width:19px;height:2px;background:var(--terra);display:block;transition:transform .18s ease,opacity .18s ease}
+.topbar .site-menu[open]>summary span:first-child{transform:translateY(7px) rotate(45deg)}
+.topbar .site-menu[open]>summary span:nth-child(2){opacity:0}
+.topbar .site-menu[open]>summary span:last-child{transform:translateY(-7px) rotate(-45deg)}
+.topbar .site-menu>nav{position:absolute;right:0;top:calc(100% + 9px);width:min(270px,calc(100vw - 112px));padding:8px;background:var(--surface);border:1px solid var(--line);box-shadow:0 14px 35px rgba(61,37,0,.2);display:none}
+.topbar .site-menu[open]>nav{display:block}
+.topbar .site-menu>nav a{display:block;padding:13px 12px;color:var(--text);text-decoration:none;border-bottom:1px solid var(--line);font-size:13px;line-height:1.4;overflow-wrap:anywhere}
+.topbar .site-menu>nav a:last-child{border:0}
+.topbar .site-menu>nav a[aria-current=page]{color:var(--terra);font-weight:700;background:#F3EBDD}
+@media(max-width:650px){
+.topbar{position:sticky;top:0;z-index:1000;gap:10px}
+.topbar .site-menu>summary{width:40px;height:40px}
+.topbar .site-menu>nav{right:0;top:calc(100% + 8px);width:min(270px,calc(100vw - 112px));max-height:min(70vh,430px);overflow-y:auto}
+.topbar .site-menu>nav a{font-size:12px;padding:12px 10px}
+}
+.topbar .topbar-quick-actions{margin-left:auto;margin-right:10px;flex:0 0 auto}
+.topbar .site-menu{margin-left:0}
+@media(max-width:720px){.topbar .topbar-quick-actions{margin-right:3px}}
