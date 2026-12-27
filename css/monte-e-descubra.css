@@ -1,0 +1,38 @@
+/* v261 — Monte e descubra */
+.monte{--bg:#F3EBDD;--ink:#292B28;--soft:#66523f;--line:#cdb898;--terra:#783F32;--on:#fff8ec;--table:#5a2b20;max-width:none;padding:10px 0 0;color:var(--ink);font:17px/1.55 var(--font-interface)}
+.monte .jogos-voltar{margin:0 0 0 max(16px,3vw)}
+.monte *{box-sizing:border-box;min-width:0}
+.monte h1,.monte h2,.monte h3{font-family:Fraunces,Georgia,serif;line-height:1.08;margin:0;text-wrap:balance}
+.monte a{color:var(--terra)}
+.monte .pad{padding-inline:max(16px,3vw)}
+.monte .monte-topo{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between;padding-block:14px}
+.monte h1{font-size:clamp(25px,3.2vw,36px);font-weight:650}
+.monte h1 span{display:block;font:500 17px/1.3 "DM Sans",system-ui,sans-serif;color:var(--soft);margin-top:4px}
+.monte .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.monte button,.monte .lv span{font:600 16px/1 "DM Sans",system-ui,sans-serif;min-height:44px;padding:0 15px;border-radius:9px;border:1.5px solid var(--line);background:none;color:var(--ink);cursor:pointer}
+.monte button:hover,.monte .lv label:hover span{border-color:var(--terra)}
+.monte button[aria-pressed=true],.monte .lv input:checked+span,.monte .main{background:var(--terra);border-color:var(--terra);color:var(--on)}
+.monte :focus-visible,.monte .lv input:focus-visible+span{outline:3px solid #d99a2b;outline-offset:2px}
+.monte .lv{display:flex;gap:6px;border:0;margin:0;padding:0}.monte .lv input{position:absolute;opacity:0;width:1px}.monte .lv span{display:grid;place-items:center}
+.monte .lv legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.monte #pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding-bottom:14px;max-width:1000px}
+.monte #pics button{display:flex;align-items:center;gap:12px;padding:6px;text-align:left;line-height:1.2}
+.monte #pics img{width:84px;height:60px;object-fit:cover;border-radius:5px;flex:none}.monte #pics small{display:block;font-weight:400;font-size:14px;margin-top:4px}
+.monte #stage{background:var(--table);color:#fbeedd;position:relative}
+.monte #talk{display:flex;align-items:center;gap:12px;padding-block:8px;min-height:80px}
+.monte #talk img{width:64px;height:64px;flex:none}
+.monte #talk p{margin:0;flex:1;line-height:1.35}
+.monte #count{font:650 24px/1 Fraunces,Georgia,serif;font-variant-numeric:tabular-nums;white-space:nowrap}
+.monte canvas{display:block;width:100%;outline-offset:-4px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.monte section{padding-block:clamp(30px,4.5vw,60px)}
+.monte h2{font-size:clamp(27px,3.4vw,40px);font-weight:650}
+.monte .top{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center;margin-bottom:26px}
+.monte #story{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:26px 34px}
+.monte h3{font-size:22px;font-weight:650;margin-bottom:8px}
+.monte #story p{margin:0;max-width:65ch}.monte #story .shut{color:var(--soft)}
+.monte .ask{background:#d9b78c;color:#2b1a10}
+.monte .ask ol{margin:20px 0 0;padding-left:1.3em;font-size:19px;display:grid;gap:12px;max-width:62ch}
+.monte .monte-creditos{padding-block:26px 40px;font-size:15px;color:var(--soft)}.monte .monte-creditos p{max-width:85ch;margin:0 0 10px;overflow-wrap:anywhere}
+@media(max-width:600px){.monte #pics{gap:8px}.monte #pics button{flex-direction:column;align-items:stretch;gap:7px;font-size:14px}.monte #pics img{width:100%;height:62px}.monte #pics small{font-size:13px}.monte .monte-topo .bar>*{flex:1 1 auto}.monte .lv span{padding:0 11px}.monte .lv label{flex:1}}
+
+.monte h1,.monte h1 span{letter-spacing:0}

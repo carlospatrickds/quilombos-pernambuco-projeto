@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#5F6B45">
+<title>Monte e descubra | Quilombolas em Pernambuco</title><link rel="icon" href="favicon.ico?v=v258" sizes="48x48"><link rel="icon" type="image/png" sizes="32x32" href="assets/icones/favicon-32.png?v=v258"><link rel="icon" type="image/svg+xml" href="assets/icones/favicon.svg?v=v258"><link rel="apple-touch-icon" href="assets/icones/apple-touch-icon.png?v=v259"><link rel="manifest" href="manifest.webmanifest"><meta name="apple-mobile-web-app-title" content="Quilombos PE">
+
+<link href="css/fontes.css?v=v260" rel="stylesheet"><link href="css/offline.css?v=v260" rel="stylesheet"><script src="js/offline.js?v=v260" defer></script>
+<link href="css/style.css?v=v261" rel="stylesheet"><link href="css/guia.css?v=v212-abertura-compacta" rel="stylesheet"><link href="css/jogos.css?v=v261" rel="stylesheet">
+<link href="css/monte-e-descubra.css?v=v261" rel="stylesheet">
+</head>
+<body class="jogos-page"><div class="app-shell">
+<header class="topbar"><a class="brand" href="index.html" aria-label="Voltar ao Atlas"><span class="brand-mark"><img src="assets/icones/favicon.svg?v=v258" alt="" width="38" height="38"></span><span><small>ATLAS TERRITORIAL</small><strong>Quilombolas em Pernambuco</strong></span></a>
+<div class="topbar-quick-actions" role="group" aria-label="Navegação rápida"><a class="topbar-quick-button" href="index.html" aria-label="Voltar ao Atlas territorial" title="Voltar ao Atlas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg></a></div>
+<details class="site-menu"><summary aria-label="Abrir menu de navegação"><span></span><span></span><span></span></summary><nav aria-label="Menu principal"><a href="index.html">Atlas territorial</a><a href="como-ler-o-atlas.html">Como ler o Atlas</a><a href="reconhecimentos.html">Entenda os reconhecimentos</a><a href="biblioteca.html">Biblioteca visual</a><a href="biblioteca-documental.html">Biblioteca documental</a><a href="biblioteca-audiovisual.html">Biblioteca audiovisual</a><a href="relatorios.html">Relatórios inteligentes</a><a href="jogos.html" aria-current="page">Jogos</a></nav></details></header>
+<main class="monte"><a class="jogos-voltar" href="jogos.html">← Todos os jogos</a>
+<div class="monte-topo pad"><h1>Monte e descubra<span>Quilombos de Pernambuco</span></h1>
+<div class="bar"><fieldset class="lv" id="lv"><legend>Número de peças</legend>
+<label><input type="radio" name="n" id="n12" value="12"><span>12 peças</span></label><label><input type="radio" name="n" id="n24" value="24"><span>24 peças</span></label><label><input type="radio" name="n" id="n48" value="48"><span>48 peças</span></label></fieldset>
+<button id="guide" aria-pressed="true">Foto de fundo</button><button id="edges" aria-pressed="false">Só as bordas</button><button id="tidy">Espalhar peças</button><button id="again">Recomeçar</button></div></div>
+<div class="pad"><div id="pics" role="group" aria-label="Escolha a foto"></div></div>
+<div id="stage"><div id="talk" class="pad"><img id="zu" alt="Zundara, mascote do Atlas" src="assets/zundara/zundara-aponta.png"><p id="msg" aria-live="polite"></p><span id="count" aria-label="Peças encaixadas"></span></div>
+<canvas id="cv" tabindex="0" role="application" aria-label="Tabuleiro do quebra-cabeça. Barra de espaço escolhe uma peça solta, as setas movem a peça."></canvas></div>
+<section class="pad"><div class="top"><h2 id="name"></h2><button id="all">Ler a história toda</button></div><div id="story"></div></section>
+<section class="pad ask"><h2>Para conversar em sala</h2><ol id="ask"></ol></section>
+<div class="monte-creditos pad"><p id="credit"></p><p id="src"></p></div>
+</main>
+<footer class="site-footer"><span>QUILOMBOLAS EM PERNAMBUCO</span><span>Autoria: Joana D’Arc Alves Cardoso</span><span>Jogos do Atlas · Produto educacional em desenvolvimento</span></footer>
+</div><script src="js/monte-e-descubra.js?v=v261"></script>
+</body></html>

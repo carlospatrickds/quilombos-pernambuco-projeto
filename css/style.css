@@ -1153,7 +1153,7 @@ body::after{
 
 
 /* Capa editorial do Atlas: fotografia da Comunidade Quilombola Lambedor. */
-.intro-photo-cover{position:relative;isolation:isolate;min-height:410px;align-items:center;gap:clamp(24px,5vw,64px);margin:0 0 8px;padding:clamp(34px,5vw,68px);overflow:hidden;background:#30251d url("https://commons.wikimedia.org/wiki/Special:FilePath/Comunidade_Quilombola_Lambedor_-_Vista_A%C3%A9rea_02.jpg") center 48%/cover no-repeat}
+.intro-photo-cover{position:relative;isolation:isolate;min-height:410px;align-items:center;gap:clamp(24px,5vw,64px);margin:0 0 8px;padding:clamp(34px,5vw,68px);overflow:hidden;background:#30251d url("../assets/jogos/lambedor.jpg") center 48%/cover no-repeat}
 .intro-photo-cover::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(28,22,17,.88) 0%,rgba(28,22,17,.68) 48%,rgba(28,22,17,.30) 100%)}
 .intro-photo-cover .intro-copy{max-width:760px;flex:1 1 640px}
 .intro-photo-cover .eyebrow{color:#E8C9A6}

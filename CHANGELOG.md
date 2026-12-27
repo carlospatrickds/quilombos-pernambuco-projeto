@@ -1,3 +1,12 @@
+## v261 — Jogos do Atlas (27/12/2026)
+- Página nova de jogos: "Monte e descubra", com três fotografias, quatro caça-palavras e quatro palavras cruzadas, por região.
+- Fichas dos jogos de palavras em PDF, com o gabarito em arquivo separado.
+- Os nomes e municípios vêm da lista do Censo 2022 usada no Atlas. Os jogos e as fichas funcionam sem internet.
+- A fotografia da capa passa a ficar no próprio site e também aparece sem internet.
+- Arquivos novos: `jogos.html`, `monte-e-descubra.html`, `caca-palavras.html`, `palavras-cruzadas.html`, os arquivos de mesmo nome em `js` e `css`, `data/jogos.js` e a pasta `assets/jogos`.
+- Arquivos alterados: todas as páginas `.html`, `css/style.css`, `js/mascote-atlas.js`, `sw.js`.
+- Base: v260.
+
 ## v260 — Atlas sem internet (24/12/2026)
 - Depois de aberto uma vez com conexão, o Atlas guarda uma cópia no aparelho: mapas, dados, busca, histórias, relatórios e Zundara funcionam sem internet.
 - Um aviso aparece quando não há conexão e explica as limitações. No lugar dos vídeos, que ficam no YouTube, há uma explicação.
