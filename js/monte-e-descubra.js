@@ -19,14 +19,19 @@ src:[["entrevista com Pai Ivo de Xambá","https://www.youtube.com/watch?v=WphIGZ
 story:[["Origem", "A memória da comunidade conta que os antepassados chegaram há mais de 300 anos, depois da destruição de Palmares. Eles seguiram caminhos próximos ao rio Mundaú e escolheram áreas altas, que lembravam a Serra da Barriga."], ["Território e trabalho", "O cultivo da mandioca atravessa gerações. Na casa de farinha, o trabalho das mulheres foi fundamental para alimentar as famílias e garantir renda nas feiras."], ["Organização e cultura", "Em 2015 surgiu o grupo Guerreiras Quilombolas do Castainho, que retomou a luta de mulheres como Marinete e Dalta. Elas defendem saúde, educação, infraestrutura e participação nas decisões. O samba e a memória das antigas parteiras também fazem parte dessa história."], ["Reconhecimento", "Certificada em 2005 e parcialmente titulada, com títulos do Incra e do governo do estado. O título estadual, entregue em 2020, foi o primeiro concedido por Pernambuco a um quilombo."]],
 ask:["O que a foto mostra sobre o lugar onde fica a casa de farinha?","Que trabalhos e encontros acontecem numa casa de farinha e não aparecem na foto?","A foto é de 2008. O que pode ter mudado de lá para cá?"],
 credit:["Fotografia: Alex Santos, 2008. Casa da Farinha do Quilombo Castainho. ",["Wikimedia Commons",WM+"Casa_da_Farinha.jpg"],", ",["CC BY 4.0",CC+"by/4.0/deed.pt_BR"],". Imagem com as bordas cortadas e recortada em peças para o jogo."],
-src:[["documentário Guerreiras Quilombolas do Castainho","https://www.youtube.com/watch?v=MbYvdlrYGCc"],["Comissão Pró-Índio de São Paulo","https://cpisp.org.br/castainho/"],["notícia do Incra sobre o título de 2020","https://www.gov.br/incra/pt-br/assuntos/noticias/comunidade-quilombola-recebe-titulo-de-regularizacao-de-terras-em-pernambuco"],PAL,INC]}];
+src:[["documentário Guerreiras Quilombolas do Castainho","https://www.youtube.com/watch?v=MbYvdlrYGCc"],["Comissão Pró-Índio de São Paulo","https://cpisp.org.br/castainho/"],["notícia do Incra sobre o título de 2020","https://www.gov.br/incra/pt-br/assuntos/noticias/comunidade-quilombola-recebe-titulo-de-regularizacao-de-terras-em-pernambuco"],PAL,INC]},
+{id:"riacho",name:"Riacho dos Porcos",of:"de Riacho dos Porcos",full:"Comunidade Quilombola Riacho dos Porcos",place:"Sertânia",where:"em Sertânia, no Sertão de Pernambuco",img:"assets/jogos/riacho-dos-porcos.jpg",
+story:[["Onde fica", "A comunidade fica no distrito de Albuquerque Né, em Sertânia, no Sertão do Moxotó. Em Custódia, município vizinho, há outra comunidade com o mesmo nome. Esta história é a de Sertânia."], ["Água e resistência", "Em dezembro de 2026, a sede da associação recebeu um seminário organizado por um grupo de pesquisa da UFPE. Moradores de quilombos e assentamentos desenharam mapas dos seus territórios. Eles conversaram sobre a seca, o solo que fica salgado e a disputa pelo acesso à água, que continua mesmo com a Transposição do rio São Francisco."], ["Organização e trabalho", "Em 2023, a associação quilombola convidou o público para a primeira feira agrícola e cultural, com produtos, alimentos, animais e apresentações. Em 2026, os próprios moradores trabalhavam na construção de dez casas para famílias da comunidade."], ["Reconhecimento", "Certificada pela Fundação Cultural Palmares em 19 de setembro de 2013. Não consta na lista de títulos do Incra de junho de 2026. O Atlas ainda não encontrou uma fonte sobre a origem da comunidade. Quem pode contar essa parte são os seus moradores."]],
+ask:["O que a carroça, a cerca e a vegetação contam sobre o lugar? O que a foto não mostra?","Por que conversar sobre a água é tão importante para quem vive no Sertão?","A origem desta comunidade ainda não está contada aqui. Que perguntas você faria aos moradores mais velhos?"],
+credit:["Fotografia: Karine Coimbra, 26 maio 2011. ",["Wikimedia Commons",WM+"Patrim%C3%B4nio_Natural_e_Hist%C3%B3rico_de_Pernambuco.jpg"],", ",["CC BY-SA 4.0",CC+"by-sa/4.0/deed.pt_BR"],". Imagem com a borda direita cortada e recortada em peças para o jogo, sob a mesma licença."],
+src:[["Blog do Nill Júnior, sobre o seminário de 2026","https://nilljunior.com.br/sertania-sedia-seminario-sobre-saberes-locais-territorio-e-resiliencia-climatica-em-comunidade-quilombola/"],["Tribuna do Moxotó, sobre a feira de 2023","https://tribunadomoxoto.com/novosite/1ofeira-agricola-quilombolas-do-riacho-dos-porcos-em-albuquerque-ne-sera-neste-domingodia-26-a-partir-das-8-horas/"],["Blog Ponto de Vista, sobre as casas","https://blogpontodevista.com/pollyanna-abreu-acompanha-obras-de-moradias-e-reforca-acoes-voltadas-a-comunidades-quilombolas-em-sertania/"],["iPatrimônio, sobre a certificação","https://www.ipatrimonio.org/sertania-quilombo-riacho-dos-porcos/"],INC]}];
 let S=SET[0],STORY=S.story,by={},A=4/3;
 const GRID={12:[4,3],24:[6,4],48:[8,6]},KEY="quebra-cabeca-quilombos-1";
 const $=i=>document.getElementById(i),cv=$("cv"),g=cv.getContext("2d"),IM={};
-let img,n=12,seed=1,P=[],guide=true,edges=false,all=false,W=0,H=0,D=1,side=null,B={},T={},drag=null,sel=null,open=0,fade=0;
+let img,n=12,seed=1,P=[],guide=true,edges=false,all=false,hid=false,W=0,H=0,D=1,side=null,B={},T={},drag=null,sel=null,open=0,fade=0;
 const rnd=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const done=()=>P.filter(p=>p.ok).length;
-const state=()=>({n,seed,guide,all,side,p:P.map(p=>[+(p.x/W).toFixed(4),+(p.y/H).toFixed(4),p.ok?1:0]),z:P.map(p=>p.i)});
+const state=()=>({n,seed,guide,all,hid,side,p:P.map(p=>[+(p.x/W).toFixed(4),+(p.y/H).toFixed(4),p.ok?1:0]),z:P.map(p=>p.i)});
 const whole=()=>{by[S.id]=state();return{cur:S.id,by}};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(whole()))}catch{}};
 // x,y = canto da célula da peça na tela
@@ -97,10 +102,13 @@ function tell(){
   const d=done();$("count").textContent=`${d} / ${n}`;open=STORY.filter((_,i)=>d>=need(i)).length;
   $("story").replaceChildren(...STORY.map(([h,t],i)=>{const e=document.createElement("article"),a=document.createElement("h3"),b=document.createElement("p"),ok=all||i<open;
     a.textContent=h;b.textContent=ok?t:`Este trecho abre com ${need(i)} peças encaixadas.`;if(!ok)b.className="shut";e.append(a,b);return e}));
-  $("all").hidden=all||open==4;
+  $("all").hidden=hid||all||open==STORY.length;$("story").hidden=$("back").hidden=hid;
+  $("hide").textContent=hid?"Mostrar história":"Ocultar história";$("hide").setAttribute("aria-expanded",!hid);
 }
 function lock(p){
   p.x=p.cx;p.y=p.cy;p.ok=true;if(sel==p)sel=null;const was=open;tell();
+  // Um trecho novo ou a foto completa reabre a história que estava oculta.
+  if(hid&&(done()==n||open>was&&!all)){hid=false;tell()}
   if(done()==n){edges=false;$("edges").setAttribute("aria-pressed",false);say("fe",`Foto completa! Você montou a foto ${S.of}, ${S.where}. A história está logo abaixo.`);finish()}
   else if(open>was&&!all)say("ac",`Novo trecho aberto: ${STORY[open-1][0]}. Leia logo abaixo do tabuleiro.`);
   else if(edges&&!P.some(p=>p.edge&&!p.ok)){edges=false;$("edges").setAttribute("aria-pressed",false);say("ac","Borda completa! Agora faltam as peças do meio.")}
@@ -114,7 +122,7 @@ function start(k){
 function load(s){
   if(!s||!GRID[s.n]||s.p?.length!=s.n||s.z?.length!=s.n||new Set(s.z).size!=s.n||!s.z.every(i=>i>=0&&i<s.n))return start(12);
   sel=drag=null;fade=0;edges=false;$("edges").setAttribute("aria-pressed",false);
-  n=s.n;seed=s.seed|0;guide=s.guide!==false;all=!!s.all;P=s.z.map((i,k)=>({i,ok:!!s.p[k][2]}));
+  n=s.n;seed=s.seed|0;guide=s.guide!==false;all=!!s.all;hid=!!s.hid;P=s.z.map((i,k)=>({i,ok:!!s.p[k][2]}));
   $("n"+n).checked=true;$("guide").setAttribute("aria-pressed",guide);side=layout();cut();
   P.forEach((p,k)=>{if(p.ok){p.x=p.cx;p.y=p.cy}else{p.x=s.p[k][0]*W;p.y=s.p[k][1]*H;hold(p)}});
   if(side!=s.side)scatter();tell();hello();
@@ -144,6 +152,13 @@ $("tidy").addEventListener("click",()=>{scatter();draw();save()});
 $("guide").addEventListener("click",()=>{guide=!guide;$("guide").setAttribute("aria-pressed",guide);draw();save()});
 $("edges").addEventListener("click",()=>{edges=!edges;sel=null;$("edges").setAttribute("aria-pressed",edges);draw()});
 $("all").addEventListener("click",()=>{all=true;tell();save()});
+// Ocultar a história leva de volta ao tabuleiro. As peças continuam onde estavam.
+function hide(){
+  hid=true;tell();save();
+  $("stage").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth",block:"start"});cv.focus({preventScroll:true});
+}
+$("hide").addEventListener("click",()=>{if(!hid)return hide();hid=false;tell();save()});
+$("back").addEventListener("click",hide);
 let lw=0,lh=0;
 const ro=new ResizeObserver(()=>{if(!P.length||cv.clientWidth==lw)return;fit()});
 function fit(){lw=cv.clientWidth;lh=innerHeight;const w=W,h=H,was=side;drag=null;side=layout();cut();
@@ -155,8 +170,8 @@ function choose(id){
   S=SET.find(x=>x.id==id)||SET[0];STORY=S.story;img=IM[S.id];A=img.width/img.height;
   for(const b of $("pics").children)b.setAttribute("aria-pressed",b.id=="pic-"+S.id);
   $("name").textContent=S.full;$("ask").replaceChildren(...S.ask.map(t=>{const e=document.createElement("li");e.textContent=t;return e}));
-  $("credit").replaceChildren(...link(S.credit));$("src").replaceChildren("Fontes da história, conforme o Atlas digital dos quilombos de Pernambuco: ",...link(S.src.flatMap((x,i)=>i?[", ",x]:[x])),".");
-  all=false;load(by[S.id]);save();
+  $("credit").replaceChildren(...link(S.credit));$("src").replaceChildren("Fontes da história: ",...link(S.src.flatMap((x,i)=>i?[", ",x]:[x])),".");
+  all=hid=false;load(by[S.id]);save();
 }
 $("pics").append(...SET.map(x=>{const b=document.createElement("button"),i=IM[x.id]=new Image(),t=document.createElement("span"),m=document.createElement("small");
   b.id="pic-"+x.id;i.src=x.img;i.alt="";t.textContent=x.name;m.textContent=x.place;t.append(m);b.append(i,t);b.addEventListener("click",()=>{if(S!=x){save();choose(x.id)}});return b}));

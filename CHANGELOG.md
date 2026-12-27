@@ -1,3 +1,19 @@
+## v265 — Quarta foto do "Monte e descubra" (27/12/2026)
+- Entra a fotografia da comunidade Riacho dos Porcos, de Sertânia, de Karine Coimbra (CC BY-SA 4.0), guardada no próprio site.
+- A história usa notícias e o registro da certificação. Falta uma fonte sobre a origem da comunidade.
+- Arquivos novos: `assets/jogos/riacho-dos-porcos.jpg` e `assets/jogos/riacho-dos-porcos-mini.jpg`.
+- Arquivos alterados: `index.html`, as páginas dos jogos, `js/monte-e-descubra.js`, `css/jogos.css`, `css/monte-e-descubra.css`, `sw.js`.
+- Base: v264.
+
+## v264 — Zundara sempre visível (27/12/2026)
+- A mascote sumia no canto da tela quando o balão abria depois de ela ser arrastada. Agora ela, os botões e o balão ficam inteiros na área visível, também ao girar, redimensionar ou ampliar a tela.
+- Em telas baixas, o balão encolhe e ganha rolagem.
+- No "Monte e descubra", a história pode ser ocultada e mostrada de novo, sem perder as peças montadas.
+- "Todos os jogos" virou um botão mais visível no alto dos três jogos e se repete no fim da história ou da página.
+- O menu não encosta mais na borda em celulares estreitos.
+- Arquivos alterados: todas as páginas `.html`, `js/monte-e-descubra.js`, `css/monte-e-descubra.css`, `css/jogos.css`, `css/guia.css`, `css/reconhecimentos.css`, `js/mascote-atlas.js`, `js/zundara-drag.js`, `css/mascote-atlas.css`, `sw.js`.
+- Base: v263.
+
 ## v263 — Zundara arrastável em todas as páginas (27/12/2026)
 - Zundara só podia ser arrastada na tela inicial. Agora pode em todas as páginas em que aparece.
 - O navegador não interrompe mais o movimento ao tentar arrastar a imagem ou um texto selecionado.

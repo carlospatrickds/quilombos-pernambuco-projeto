@@ -1,6 +1,6 @@
 // Atlas sem internet: guarda no aparelho uma cópia do site e das malhas do IBGE.
 // Ao publicar uma versão nova, mude VERSAO para o aparelho baixar a cópia de novo.
-const VERSAO = 'v263';
+const VERSAO = 'v265';
 const COPIA = 'atlas-quilombos-' + VERSAO;
 const COPIA_IBGE = 'atlas-quilombos-ibge';
 const BASE = new URL('./', self.location).href;
@@ -46,6 +46,8 @@ const ARQUIVOS = [
   'assets/jogos/lambedor.jpg',
   'assets/jogos/portao-mini.jpg',
   'assets/jogos/portao.jpg',
+  'assets/jogos/riacho-dos-porcos-mini.jpg',
+  'assets/jogos/riacho-dos-porcos.jpg',
   'assets/maplibre/maplibre-gl.css',
   'assets/maplibre/maplibre-gl.js',
   'assets/mascote-atlas.png',

@@ -173,3 +173,8 @@
 .zundara-tour__option small{color:#6d5a46;font-size:12px}
 .zundara-tour__button:focus-visible,.zundara-tour__option:focus-visible,.zundara-tour__search input:focus-visible{outline:3px solid #b86a4b;outline-offset:1px}
 @media(min-width:701px){.atlas-guide.is-docked-left{left:92px;right:auto}}
+
+/* v264 — balão sempre dentro da tela; a ponta acompanha a mascote */
+.atlas-guide .atlas-guide__panel:after,.atlas-guide.is-panel-left .atlas-guide__panel:after{right:auto;left:var(--zundara-tail,calc(100% - 44px))}
+.atlas-guide.is-tight .atlas-guide__panel{overflow-y:auto}
+.atlas-guide.is-tight .atlas-guide__panel:after{display:none}

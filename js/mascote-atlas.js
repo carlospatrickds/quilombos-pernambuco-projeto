@@ -398,29 +398,75 @@
   });
   document.body.appendChild(root);
 
-  // v210: mantém o balão dentro da janela, abrindo para o lado com mais espaço.
+  // v264: a mascote, os botões e o balão ficam sempre inteiros dentro da área visível.
+  // "chosenSpot" guarda o canto da mascote escolhido no arraste. O balão pode empurrá-la
+  // enquanto está aberto; ao fechar, ela volta para o lugar escolhido.
+  let chosenSpot = null;
+  const between = (value, min, max) => Math.min(Math.max(value, min), Math.max(min, max));
+  const visibleArea = () => {
+    const view = window.visualViewport;
+    if (view && view.scale > 1.01) {
+      return { left: view.offsetLeft + 8, top: view.offsetTop + 8, right: view.offsetLeft + view.width - 8, bottom: view.offsetTop + view.height - 8, zoomed: true };
+    }
+    const edge = window.innerWidth <= 700 ? 12 : 24;
+    return { left: edge, top: edge, right: document.documentElement.clientWidth - edge, bottom: window.innerHeight - edge, zoomed: false };
+  };
   const positionSpeechPanel = () => {
     if (!root.isConnected) return;
-    const launcherRect = launcher.getBoundingClientRect();
-    const centerX = launcherRect.left + launcherRect.width / 2;
-    const opensRight = centerX < window.innerWidth / 2;
-    if (opensRight === root.classList.contains('is-panel-left')) return;
-    const previousOffset = launcher.offsetLeft;
-    root.classList.toggle('is-panel-left', opensRight);
-    // Depois de arrastada, a mascote fica onde foi solta: só o balão muda de lado.
-    if (root.style.left) {
-      const maxLeft = Math.max(24, window.innerWidth - root.offsetWidth - 24);
-      const left = parseFloat(root.style.left) - (launcher.offsetLeft - previousOffset);
-      root.style.left = `${Math.min(Math.max(left, 24), maxLeft)}px`;
+    const area = visibleArea();
+    const bar = root.querySelector('.atlas-guide__controlbar');
+    // Com a mascote escondida, a referência é o botão "Chamar Zundara".
+    const anchor = launcher.offsetWidth ? launcher : bar;
+    if (!anchor) return;
+
+    panel.style.maxWidth = area.zoomed ? `${area.right - area.left}px` : '';
+    panel.style.maxHeight = '';
+    root.classList.remove('is-tight');
+    root.style.left = root.style.top = root.style.right = root.style.bottom = '';
+    let spot = chosenSpot;
+    if (!spot) {
+      const rect = root.getBoundingClientRect();
+      spot = { left: rect.left + anchor.offsetLeft, top: rect.top + anchor.offsetTop };
     }
+    const left = between(spot.left, area.left, area.right - anchor.offsetWidth);
+    root.classList.toggle('is-panel-left', left + anchor.offsetWidth / 2 < (area.left + area.right) / 2);
+
+    // Tela baixa: o balão encolhe e ganha rolagem, para a mascote não sair da tela.
+    const excess = root.offsetHeight - (area.bottom - area.top);
+    if (excess > 0 && !panel.hidden) {
+      root.classList.add('is-tight');
+      panel.style.maxHeight = `${Math.max(72, panel.offsetHeight - excess)}px`;
+    }
+    if (chosenSpot || area.zoomed || excess > 0) {
+      const top = between(spot.top - anchor.offsetTop, area.top, area.bottom - root.offsetHeight);
+      root.style.right = root.style.bottom = 'auto';
+      root.style.top = `${top}px`;
+      root.style.left = `${left - anchor.offsetLeft}px`;
+    }
+    const rootLeft = root.getBoundingClientRect().left;
+    [panel, bar].forEach(part => {
+      if (!part || !part.offsetWidth) return;
+      const natural = rootLeft + part.offsetLeft;
+      const fitted = between(natural, area.left, area.right - part.offsetWidth);
+      part.style.translate = Math.abs(fitted - natural) > .5 ? `${fitted - natural}px` : '';
+      if (part === panel) {
+        const tail = rootLeft + anchor.offsetLeft + anchor.offsetWidth / 2 - fitted - 8;
+        panel.style.setProperty('--zundara-tail', `${between(tail, 14, panel.offsetWidth - 31)}px`);
+      }
+    });
   };
+  root.addEventListener('zundara:move', event => { chosenSpot = event.detail; positionSpeechPanel(); });
   positionSpeechPanel();
   window.addEventListener('resize', positionSpeechPanel, { passive: true });
+  window.addEventListener('orientationchange', positionSpeechPanel, { passive: true });
+  window.addEventListener('pageshow', positionSpeechPanel, { passive: true });
+  window.visualViewport?.addEventListener('resize', positionSpeechPanel, { passive: true });
+  window.visualViewport?.addEventListener('scroll', () => { if (window.visualViewport.scale > 1.01 || root.style.left) positionSpeechPanel(); }, { passive: true });
   if (window.ResizeObserver) {
     const zundaraResizeObserver = new ResizeObserver(positionSpeechPanel);
     zundaraResizeObserver.observe(root);
+    zundaraResizeObserver.observe(panel);
   }
-  launcher.addEventListener('pointerup', () => requestAnimationFrame(positionSpeechPanel));
 
 
   // Interação especial: ao abrir o painel do Censo, Zundara explica a metodologia

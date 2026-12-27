@@ -1,9 +1,9 @@
-/* Zundara arrastável — v263
+/* Zundara arrastável — v264
    Movimentação livre temporária: não grava posição no localStorage.
-   A área completa do widget permanece dentro da janela, com margem de 8 px.
+   Este arquivo só acompanha o dedo ou o mouse. Quem mantém a mascote e o balão
+   dentro da tela é positionSpeechPanel, em mascote-atlas.js.
 */
 (() => {
-  const EDGE = 24;
   const DRAG_THRESHOLD = 5;
 
   function initializeZundaraDrag() {
@@ -20,22 +20,8 @@
     let offsetY = 0;
     let moved = false;
     let suppressClick = false;
-    let originalTouchAction = launcher.style.touchAction;
 
-    const clamp = (value, min, max) => Math.min(Math.max(value, min), Math.max(min, max));
-
-    const setPosition = (left, top) => {
-      const rect = root.getBoundingClientRect();
-      const maxLeft = window.innerWidth - rect.width - EDGE;
-      const maxTop = window.innerHeight - rect.height - EDGE;
-      const safeLeft = clamp(left, EDGE, maxLeft);
-      const safeTop = clamp(top, EDGE, maxTop);
-
-      root.style.left = `${safeLeft}px`;
-      root.style.top = `${safeTop}px`;
-      root.style.right = 'auto';
-      root.style.bottom = 'auto';
-    };
+    const moveTo = (left, top) => root.dispatchEvent(new CustomEvent('zundara:move', { detail: { left, top } }));
 
     const onPointerDown = (event) => {
       if (event.button !== undefined && event.button !== 0) return;
@@ -47,8 +33,8 @@
       startY = event.clientY;
 
       const rect = root.getBoundingClientRect();
-      offsetX = event.clientX - rect.left;
-      offsetY = event.clientY - rect.top;
+      offsetX = event.clientX - rect.left - launcher.offsetLeft;
+      offsetY = event.clientY - rect.top - launcher.offsetTop;
       moved = false;
 
       launcher.setPointerCapture?.(event.pointerId);
@@ -68,11 +54,7 @@
       }
 
       event.preventDefault();
-      // O balão troca de lado no meio da tela, sem tirar a mascote de baixo do cursor.
-      const previousOffset = launcher.offsetLeft;
-      root.classList.toggle('is-panel-left', event.clientX < window.innerWidth / 2);
-      offsetX += launcher.offsetLeft - previousOffset;
-      setPosition(event.clientX - offsetX, event.clientY - offsetY);
+      moveTo(event.clientX - offsetX, event.clientY - offsetY);
     };
 
     const finishPointer = (event) => {
@@ -110,13 +92,6 @@
     // Impede que o navegador arraste a imagem ou uma seleção de texto no lugar da mascote.
     launcher.addEventListener('mousedown', (event) => event.preventDefault());
     launcher.addEventListener('dragstart', (event) => event.preventDefault());
-
-    window.addEventListener('resize', () => {
-      if (root.style.left && root.style.top) {
-        const rect = root.getBoundingClientRect();
-        setPosition(rect.left, rect.top);
-      }
-    });
 
     return true;
   }
