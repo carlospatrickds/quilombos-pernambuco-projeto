@@ -1,3 +1,11 @@
+## v268 — Vídeo do tutorial no próprio site (27/12/2026)
+- O vídeo toca sem depender do YouTube, que em algumas redes pede login. O YouTube continua como segunda opção.
+- O arquivo tem 14 MB e só é baixado quando a pessoa toca para assistir. Ele não entra na cópia para uso sem internet.
+- Entra o arquivo `CNAME`, que guarda o domínio quilombosdepernambuco.com.br.
+- Arquivos novos: `assets/video/tutorial.mp4`, `assets/tutorial/video-capa.webp` e `CNAME`.
+- Arquivos alterados: `tutorial.html`, `css/tutorial.css`, `js/tutorial.js`, `index.html`, `sw.js`.
+- Base: v267.
+
 ## v267 — Vídeo na página Tutorial (27/12/2026)
 - Entra o tutorial em vídeo, com um botão em cada passo para assistir só àquela parte.
 - Arquivos alterados: `tutorial.html`, `index.html`, `sw.js`.

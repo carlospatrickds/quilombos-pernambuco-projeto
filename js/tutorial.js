@@ -22,40 +22,80 @@
   }));
 })();
 
-// Vídeo do tutorial. O link do YouTube fica em data-youtube, na seção #video de tutorial.html.
-// Sem link, a seção do vídeo e os botões de cada passo não aparecem.
+// Vídeo do tutorial. O arquivo fica no próprio site e só é baixado quando a pessoa toca para assistir.
+// O YouTube (data-youtube, na seção #video) é a segunda opção.
 (() => {
   const section = document.getElementById('video');
-  const link = section?.dataset.youtube.trim() || '';
-  const id = /^[\w-]{11}$/.test(link) ? link : link.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/)?.[1];
-  if (!id) return;
+  if (!section) return;
   const player = section.querySelector('.tutorial-player');
+  const video = player.querySelector('video');
+  const link = section.dataset.youtube.trim();
+  const id = /^[\w-]{11}$/.test(link) ? link : link.match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/|\/live\/)([\w-]{11})/)?.[1];
+  let youtube = false;
 
-  function show(start = 0, autoplay = false) {
-    player.replaceChildren();
-    if (window.atlasSemInternet?.()) {
-      const notice = document.createElement('div');
-      notice.className = 'video-sem-internet';
-      const title = document.createElement('strong');
-      title.textContent = 'Este vídeo precisa de internet';
-      const text = document.createElement('p');
-      text.textContent = 'Ele fica no YouTube e não é guardado no aparelho. O tutorial escrito continua disponível aqui. Quando a conexão voltar, o vídeo aparece neste espaço.';
-      notice.append(title, text);
-      player.append(notice);
-      return;
-    }
+  function notice(titleText, bodyText) {
+    const box = document.createElement('div');
+    box.className = 'video-sem-internet';
+    const title = document.createElement('strong');
+    title.textContent = titleText;
+    const text = document.createElement('p');
+    text.textContent = bodyText;
+    box.append(title, text);
+    video.pause();
+    player.replaceChildren(box);
+  }
+
+  function showYoutube(start, autoplay) {
     const iframe = document.createElement('iframe');
     iframe.src = `https://www.youtube-nocookie.com/embed/${id}?rel=0&start=${start}${autoplay ? '&autoplay=1' : ''}`;
-    iframe.title = 'Tutorial do Atlas em vídeo';
+    iframe.title = 'Tutorial do Atlas em vídeo, no YouTube';
     iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
     iframe.referrerPolicy = 'strict-origin-when-cross-origin';
     iframe.allowFullscreen = true;
-    player.append(iframe);
+    video.pause();
+    player.replaceChildren(iframe);
   }
 
-  section.hidden = false;
+  // Sem "start", só mostra o vídeo, sem baixar nada.
+  function show(start) {
+    if (window.atlasSemInternet?.()) {
+      notice('Este vídeo precisa de internet', 'Ele não é guardado no aparelho. O tutorial escrito continua disponível aqui. Quando a conexão voltar, o vídeo aparece neste espaço.');
+      return;
+    }
+    if (youtube) { showYoutube(start ?? 0, start !== undefined); return; }
+    if (video.parentNode !== player) player.replaceChildren(video);
+    if (start === undefined) return;
+    if (video.error) video.load();
+    const seek = () => { video.currentTime = start; };
+    if (video.readyState) seek();
+    else video.addEventListener('loadedmetadata', seek, { once: true });
+    video.play().catch(() => {});
+  }
+
+  video.addEventListener('error', () => {
+    if (youtube || window.atlasSemInternet?.()) { show(); return; }
+    notice('O vídeo não abriu', id ? 'Tente de novo mais tarde ou use o botão abaixo para assistir pelo YouTube.' : 'Tente de novo mais tarde. O tutorial escrito continua disponível aqui.');
+  });
+
+  // Não interrompe quem já está assistindo ao que foi baixado.
+  document.addEventListener('atlas:conexao', () => {
+    if (!youtube && video.parentNode === player && !video.paused) return;
+    show();
+  });
+
+  if (id) {
+    const choice = document.createElement('button');
+    choice.type = 'button';
+    choice.className = 'tutorial-assistir';
+    choice.textContent = 'Assistir pelo YouTube';
+    choice.addEventListener('click', () => {
+      youtube = !youtube;
+      choice.textContent = youtube ? 'Voltar ao vídeo do Atlas' : 'Assistir pelo YouTube';
+      show();
+    });
+    player.after(choice);
+  }
   show();
-  document.addEventListener('atlas:conexao', () => show());
 
   document.querySelectorAll('.tutorial-passo').forEach(step => {
     const button = document.createElement('button');
@@ -64,7 +104,7 @@
     button.textContent = '▶ Assistir a esta parte';
     button.setAttribute('aria-label', `Assistir a esta parte: ${step.querySelector('h2').textContent}`);
     button.addEventListener('click', () => {
-      show(Number(step.dataset.inicio), true);
+      show(Number(step.dataset.inicio));
       section.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     });
     step.querySelector('h2').after(button);

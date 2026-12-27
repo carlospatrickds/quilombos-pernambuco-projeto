@@ -1,6 +1,6 @@
 // Atlas sem internet: guarda no aparelho uma cópia do site e das malhas do IBGE.
 // Ao publicar uma versão nova, mude VERSAO para o aparelho baixar a cópia de novo.
-const VERSAO = 'v267';
+const VERSAO = 'v268';
 const COPIA = 'atlas-quilombos-' + VERSAO;
 const COPIA_IBGE = 'atlas-quilombos-ibge';
 const BASE = new URL('./', self.location).href;
@@ -66,6 +66,7 @@ const ARQUIVOS = [
   'assets/tutorial/reconhecimentos.webp',
   'assets/tutorial/recortes.webp',
   'assets/tutorial/relatorio.webp',
+  'assets/tutorial/video-capa.webp',
   'assets/tutorial/zundara.webp',
   'assets/zundara/zundara-04-encantada.webp',
   'assets/zundara/zundara-06-comemorando.png',
@@ -249,6 +250,8 @@ self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
   if (IBGE.includes(url.href)) { event.respondWith(doIbge(event)); return; }
+  // O vídeo do tutorial é grande: vem sempre da internet e não é guardado no aparelho.
+  if (url.pathname.endsWith('.mp4')) return;
   if (!url.href.startsWith(BASE) || url.searchParams.has('sem-copia')) return;
   event.respondWith(doAtlas(event, url));
 });

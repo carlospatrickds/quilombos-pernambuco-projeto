@@ -5,7 +5,8 @@
 .tutorial-video h2{font:clamp(28px,4vw,38px) Fraunces,Georgia,serif;color:var(--brown-deep);margin:7px 0 10px}
 .tutorial-video>p{font-size:15px;line-height:1.7;margin:0 0 16px}
 .tutorial-player{position:relative;width:100%;max-width:960px;aspect-ratio:16/9;background:#171411}
-.tutorial-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.tutorial-player video,.tutorial-player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.tutorial-video .tutorial-assistir{margin-top:14px}
 .guide-section.tutorial-passo p,.guide-section.tutorial-passo li{font-size:16px;line-height:1.7}
 .tutorial-passo ol{margin:14px 0;padding:0;list-style:none;counter-reset:passo}
 .tutorial-passo ol li{counter-increment:passo;position:relative;padding:5px 0 5px 42px}
