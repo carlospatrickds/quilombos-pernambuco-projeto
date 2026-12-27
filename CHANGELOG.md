@@ -1,3 +1,11 @@
+## v266 — Página Tutorial (27/12/2026)
+- Página nova, com o passo a passo de cada parte do Atlas, em imagens. Ela entra no menu de todas as páginas e funciona sem internet.
+- O lugar do vídeo está pronto. Basta colar o link do YouTube em `data-youtube`, em `tutorial.html`. Sem link, essa parte não aparece.
+- "Como ler o Atlas" passa a citar os botões atuais da Zundara.
+- Arquivos novos: `tutorial.html`, `css/tutorial.css`, `js/tutorial.js` e a pasta `assets/tutorial`.
+- Arquivos alterados: todas as páginas `.html`, `js/mascote-atlas.js`, `sw.js`.
+- Base: v265.
+
 ## v265 — Quarta foto do "Monte e descubra" (27/12/2026)
 - Entra a fotografia da comunidade Riacho dos Porcos, de Sertânia, de Karine Coimbra (CC BY-SA 4.0), guardada no próprio site.
 - A história usa notícias e o registro da certificação. Falta uma fonte sobre a origem da comunidade.

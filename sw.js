@@ -1,6 +1,6 @@
 // Atlas sem internet: guarda no aparelho uma cópia do site e das malhas do IBGE.
 // Ao publicar uma versão nova, mude VERSAO para o aparelho baixar a cópia de novo.
-const VERSAO = 'v265';
+const VERSAO = 'v266';
 const COPIA = 'atlas-quilombos-' + VERSAO;
 const COPIA_IBGE = 'atlas-quilombos-ibge';
 const BASE = new URL('./', self.location).href;
@@ -51,6 +51,22 @@ const ARQUIVOS = [
   'assets/maplibre/maplibre-gl.css',
   'assets/maplibre/maplibre-gl.js',
   'assets/mascote-atlas.png',
+  'assets/tutorial/biblioteca.webp',
+  'assets/tutorial/busca.webp',
+  'assets/tutorial/caca-palavras.webp',
+  'assets/tutorial/celular.webp',
+  'assets/tutorial/cruzadas.webp',
+  'assets/tutorial/ficha.webp',
+  'assets/tutorial/mapa.webp',
+  'assets/tutorial/menu.webp',
+  'assets/tutorial/monte.webp',
+  'assets/tutorial/numeros.webp',
+  'assets/tutorial/passeio.webp',
+  'assets/tutorial/ranking.webp',
+  'assets/tutorial/reconhecimentos.webp',
+  'assets/tutorial/recortes.webp',
+  'assets/tutorial/relatorio.webp',
+  'assets/tutorial/zundara.webp',
   'assets/zundara/zundara-04-encantada.webp',
   'assets/zundara/zundara-06-comemorando.png',
   'assets/zundara/zundara-acena.png',
@@ -85,6 +101,7 @@ const ARQUIVOS = [
   'css/reconhecimentos.css',
   'css/relatorios.css',
   'css/style.css',
+  'css/tutorial.css',
   'css/zundara-drag.css',
   'data/amostra-piloto-populacao-quilombola-censo-2022.json',
   'data/biblioteca-audiovisual.js',
@@ -123,12 +140,14 @@ const ARQUIVOS = [
   'js/panel.js',
   'js/relatorios.js',
   'js/roteiro-zundara.js',
+  'js/tutorial.js',
   'js/zundara-drag.js',
   'manifest.webmanifest',
   'monte-e-descubra.html',
   'palavras-cruzadas.html',
   'reconhecimentos.html',
-  'relatorios.html'
+  'relatorios.html',
+  'tutorial.html',
 ];
 
 // Os mesmos endereços usados em js/config.js e js/mapa.js.
